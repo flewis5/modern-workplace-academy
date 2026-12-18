@@ -2,7 +2,7 @@
 
 Names follow the UK version of the academy (contoso.co.uk, London and Manchester). Switch the academy to the US for contoso.com.
 
-17 short modules, in the order of the tutorial's stages. [Back to the documents](README.md).
+50 short modules, in the order of the tutorial's stages. [Back to the documents](README.md).
 
 ## Beginner
 
@@ -106,6 +106,166 @@ Check yourself:
 2. Where are the files in a Teams channel stored?
    <details><summary>Answer</summary>In the team's SharePoint site. Each team has a SharePoint site; channel files live in its document library.</details>
 
+### Tickets, priorities and SLAs
+
+Most of the job arrives as tickets. Knowing what kind of ticket you have, how urgent it really is, and how to write it up decides how fast it gets fixed and how much people trust IT.
+
+> **Think of it like this.** A hospital triage nurse: not first come, first served, but the most urgent and widespread first.
+
+- An incident is something broken ("Outlook will not open"). A service request is something wanted ("a shared mailbox for Sales"). A problem is the underlying cause of repeated incidents. A change is anything that alters the live service.
+- Priority is impact times urgency: one person who cannot print is low; the whole finance team unable to sign in at month end is critical.
+- An SLA is the promise: how quickly you respond and how quickly you resolve each priority. Watch the clock, and update the person before it runs out.
+- Good ticket notes say what you saw, what you tried, what worked and what the person was told. The next engineer, or you in three months, should not have to start again.
+- Close the loop: confirm the fix with the person before closing, and link repeat incidents to a problem so the cause gets fixed once.
+- Never reset a password or MFA method for a caller you have not verified. Call back on a known number or check photo ID on a video call.
+
+Check yourself:
+
+1. The whole sales team cannot sign in on the last day of the quarter. What priority is it?
+   <details><summary>Answer</summary>Critical or high: high impact and very urgent. Priority comes from impact (a whole team) and urgency (the last day of the quarter). Both are high.</details>
+2. Five people report the same VPN error every Monday. What should you raise alongside the incidents?
+   <details><summary>Answer</summary>A problem record to find the root cause. Repeated incidents with one cause are a problem. Fix the cause once and the Monday tickets stop.</details>
+
+### Guests and external sharing
+
+Work happens with people outside the company: partners, auditors, clients. Microsoft 365 lets you invite them as guests or share files with them, and the tenant settings decide how safe that is.
+
+> **Think of it like this.** Visitor badges at reception: visitors get in, but only to the rooms they need, for as long as they need, and you know who they are.
+
+- A guest is a person from outside who is given an account in your directory so they can join teams, sites and apps. They sign in with their own organisation's account.
+- External collaboration settings in Entra decide who can invite guests, what guests can see in your directory, and which domains can be invited at all.
+- An allow list of partner domains is safer than a deny list: it blocks everything you did not choose, including personal email addresses typed by mistake.
+- SharePoint and OneDrive have their own sharing levels, from "Anyone" links to "Only people in your organization". OneDrive can never be more open than SharePoint.
+- Teams external access (chat with other organisations) is different from guest access (being a member of your team). Both need deciding on purpose.
+- Guests should not stay for ever: access reviews or group expiration remove the ones nobody needs any more.
+
+Check yourself:
+
+1. Why is an allow list of domains safer than a deny list for guest invitations?
+   <details><summary>Answer</summary>It blocks every domain you did not choose, including personal email. A deny list only blocks what someone thought of. An allow list blocks everything else by default.</details>
+2. A partner wants to chat with your staff in Teams, without joining any team. Which setting controls that?
+   <details><summary>Answer</summary>Teams external access. External access (federation) controls chat and calls with other organisations. Guest access is for membership of your teams.</details>
+
+### Passwords, resets and passkeys
+
+Passwords are still everywhere, and they are still the weakest part of most sign-ins. Self-service password reset cuts the calls, and passkeys and Windows Hello start replacing passwords altogether.
+
+> **Think of it like this.** Moving from a key under the doormat to a fingerprint lock, with a locksmith on call for the transition.
+
+- Self-service password reset (SSPR) lets people reset their own password at aka.ms/sspr after proving who they are with registered methods.
+- Require two methods and leave out security questions: a stolen phone alone should not be enough, and the answers to security questions are often online.
+- In a hybrid company, password writeback lets a cloud reset update Active Directory, so synced users can reset too.
+- A Temporary Access Pass is a time-limited code that counts as strong authentication. It is how a new starter sets up passwordless methods without ever being given a password.
+- Passkeys, in Microsoft Authenticator or on a security key, and Windows Hello for Business cannot be phished: they only work with the real site and the real device.
+- Since 30 September 2025, which methods can be used is managed in one place: the Authentication methods policy in Entra.
+
+Check yourself:
+
+1. A company is hybrid. Self-service reset is on, but synced users are told their password cannot be reset here. What is missing?
+   <details><summary>Answer</summary>Password writeback. Synced users' passwords live in Active Directory. Without writeback, the cloud cannot change them.</details>
+2. Why can a passkey not be phished like a password?
+   <details><summary>Answer</summary>It only works with the real site it was created for. A passkey is bound to the real site's address, so a fake sign-in page cannot use it.</details>
+
+### Groups that manage themselves
+
+Almost everything in Microsoft 365 is given to groups, not people: apps, policies, licences, sites. Dynamic groups and group-based licensing keep all of that up to date with far less effort.
+
+> **Think of it like this.** A mailing list that adds people automatically when they join a department, instead of someone copying names in by hand.
+
+- Assigned groups are managed by hand. Dynamic groups use a rule, such as (user.department -eq "Finance"), and update themselves. They need Entra ID P1.
+- Device groups can use Autopilot data: the group tag is stored as [OrderID]:tag, so a rule can pick up laptops before they even have a name.
+- Test every rule with Validate Rules before saving. A typo can empty a group, and every policy assigned to it, within minutes.
+- Group-based licensing assigns a licence to everyone in a group, and frees it when they leave. Turn off service plans, such as Viva Engage, for the whole group at once.
+- A naming standard (USR-, DEV-, LIC-) and named owners make groups understandable years later.
+- Microsoft 365 groups are for people working together (mailbox, site, team). Security groups are for access, policies, devices and licences.
+
+Check yourself:
+
+1. Which rule picks up Autopilot laptops registered with the group tag UK-Laptops?
+   <details><summary>Answer</summary>(device.devicePhysicalIds -any (_ -eq "[OrderID]:UK-Laptops")). Autopilot writes the group tag into the device's physical IDs as [OrderID]:tag.</details>
+2. What happens to a group-assigned licence when someone leaves the group?
+   <details><summary>Answer</summary>It is freed and returns to the pool. With group-based licensing, membership is the licence. Leaving the group frees it.</details>
+
+### How email finds its way
+
+Email feels instant, but every message passes through DNS lookups, checks and rules on its way. Knowing the route is how you answer "why did my email bounce?" in minutes.
+
+> **Think of it like this.** The postal service: the address tells the sorting office where to go, the postmark proves where it came from, and returned letters say exactly why.
+
+- MX records tell the world which server receives your domain's mail: for Microsoft 365, Exchange Online Protection.
+- SPF lists who may send as your domain, DKIM signs each message, and DMARC tells receivers what to do when those checks fail. Together they stop people forging your domain.
+- Start DMARC at p=none to collect reports, then move to quarantine and reject once your real senders all pass.
+- Bounces (non-delivery reports) carry a code that names the cause: 5.1.1 means the recipient does not exist, 5.7.133 means a distribution list refused an outside sender.
+- Message trace shows where a message went. In PowerShell, Get-MessageTraceV2 searches up to 10 days per query across the last 90 days.
+- Mail flow rules (transport rules) act on messages in transit: external warnings, disclaimers, blocking attachments.
+
+Check yourself:
+
+1. A customer's email to a distribution list bounces with 5.7.133. What is the likely fix?
+   <details><summary>Answer</summary>Allow people outside the organisation to send to the list. 5.7.133 means the list only accepts authenticated, internal senders.</details>
+2. Which record tells other mail servers what to do when a message fails SPF and DKIM checks?
+   <details><summary>Answer</summary>DMARC. DMARC publishes your policy (none, quarantine or reject) and where to send reports.</details>
+
+### Shared mailboxes, lists and rooms
+
+Three of the most common requests look similar and are not. Picking the right one first time saves a rebuild later.
+
+> **Think of it like this.** A shared office in-tray, a photocopier that sends everyone a copy, and a meeting room with its own diary.
+
+- A shared mailbox is one inbox several people work from, such as info@. It needs no licence under 50 GB, and people get Full Access and Send As permissions.
+- A distribution list sends a copy of each message to every member's own inbox. It has no inbox of its own, so nobody can see who answered.
+- A Microsoft 365 group adds a shared inbox, calendar, SharePoint site and often a team. Use it when people are actually working together.
+- A room mailbox books itself: auto accept, conflicts declined, a booking window and a maximum duration. Room lists make it appear in Room Finder.
+- Distribution lists refuse outside senders by default. If customers or suppliers must email it, that is one tick to change.
+- Ask what people will do with the mail: work it together (shared mailbox), each read a copy (list), or collaborate around it (Microsoft 365 group).
+
+Check yourself:
+
+1. Support wants info@ so that several people can answer customers and see who replied. What should you create?
+   <details><summary>Answer</summary>A shared mailbox. A shared mailbox is one inbox the team works from together, so replies are visible to everyone.</details>
+2. Two meetings keep being accepted for the same room. Which setting is wrong?
+   <details><summary>Answer</summary>Allow conflicts is on. With conflicts allowed, the room accepts overlapping meetings.</details>
+
+### Remote support, done safely
+
+Seeing someone's screen fixes problems fast, and pretending to be IT is one of the oldest attacks there is. Good remote support protects both sides.
+
+> **Think of it like this.** A locksmith who shows ID before coming in, and leaves a record of every visit.
+
+- Use a tool where both sides sign in with company accounts, such as Intune Remote Help, so every session has a named helper, a named person and a log.
+- The person must accept the session. Unattended control, with nobody accepting, is only for devices nobody is sitting at.
+- Give the desk the least it needs: Help Desk Operator scoped to its region, not Global Administrator.
+- Protect helper accounts with MFA through Conditional Access: a helper's stolen password should not let an attacker start "support" sessions.
+- Teach people that real IT never asks for their password or MFA code, and that they can always hang up and call the desk back.
+- Verify every caller before a reset: call back on a known number, or check photo ID on a video call.
+
+Check yourself:
+
+1. Which role gives the service desk everything Remote Help needs, and no more?
+   <details><summary>Answer</summary>Help Desk Operator, with a scope tag. Help Desk Operator includes the Remote Help permissions; a scope tag limits which devices.</details>
+2. A caller says they are the finance director and needs an MFA reset urgently. What do you do first?
+   <details><summary>Answer</summary>Verify who they are through a known channel. Urgency and seniority are classic social engineering. Verify first, every time.</details>
+
+### Windows on day one: OneDrive and Windows Hello
+
+Two settings change the first day, and every day after it: files that are backed up without anyone thinking about it, and sign-in without a password.
+
+> **Think of it like this.** A desk whose drawers are copied to a safe every night, with a door that recognises your face.
+
+- OneDrive folder backup (Known Folder Move) moves Desktop, Documents and Pictures into OneDrive silently, so a dead laptop loses nothing.
+- Silent sign-in signs OneDrive in with the Windows account, which is what makes the move happen without anyone doing anything.
+- Files On-Demand keeps files online until opened, and Storage Sense can turn old ones back into placeholders so small disks do not fill.
+- Windows Hello for Business replaces the password with a PIN or face that only works on that laptop, with the key held in the TPM chip.
+- Long PINs beat complex ones: the TPM limits guessing, so 6 digits with no expiry is strong and easy to remember.
+- Roll both out to a pilot first, and tell people what will change before it does.
+
+Check yourself:
+
+1. Why is a Windows Hello PIN safer than a password, even if it is shorter?
+   <details><summary>Answer</summary>It only works on that one device and the TPM limits guessing. A stolen PIN is useless without the laptop, and the TPM locks out repeated guesses.</details>
+2. Folder backup is "on" but a dead laptop lost its Desktop. Which setting is the usual culprit?
+   <details><summary>Answer</summary>Silent sign-in was off, or Desktop was not included. Without silent sign-in nothing moves, and without Desktop in the list the Desktop stays local.</details>
+
 ## Engineer
 
 ### Windows Autopilot and the first day
@@ -208,6 +368,226 @@ Check yourself:
 2. How should a scheduled script sign in?
    <details><summary>Answer</summary>With an app registration and a certificate, or a managed identity. Automation needs its own identity with only the permissions it needs.</details>
 
+### Enrolling every kind of device
+
+Every device enters management through one door or another. Decide which doors are open for which devices, and close the rest.
+
+> **Think of it like this.** A building with a staff entrance, a goods entrance and a visitors' desk, each checking different things.
+
+- Windows: Autopilot or device preparation for company laptops, which count as corporate. Block personally owned Windows if personal PCs should only use the browser.
+- iPhone and iPad: Apple Business Manager with automated device enrollment for company devices; app protection without enrolment for personal ones.
+- Android: Android Enterprise (fully managed, dedicated or work profile). Device administrator mode is deprecated, and Intune ended support for it on devices with Google Mobile Services at the end of 2024.
+- Enrollment restrictions set which platforms, ownership types and how many devices per person (5 by default, 15 at most).
+- A device enrollment manager account can enrol up to 1,000 devices, such as a loan pool, without raising everyone's limit.
+- Error 0x80180014 on Windows usually means an enrollment restriction blocked the device. Check ownership before anything else.
+
+Check yourself:
+
+1. A technician needs to enrol 40 loan laptops. What is the right approach?
+   <details><summary>Answer</summary>Use a device enrollment manager account. A DEM account enrols up to 1,000 devices without changing the limit for anyone else.</details>
+2. Which Android management mode should you block?
+   <details><summary>Answer</summary>Device administrator. Device administrator is the deprecated legacy mode.</details>
+
+### Apple devices in Intune
+
+Apple devices bring their own vocabulary: Apple Business Manager, supervision, push certificates and tokens. Each has a renewal date, and missing one is a bad week.
+
+> **Think of it like this.** A car lease with three separate keys and three MOT dates, all of which must be renewed with the same paperwork.
+
+- The Apple MDM push certificate lets Intune talk to every Apple device. It expires every 365 days. Renew it with the same Apple ID: a new certificate from a different Apple ID means re-enrolling every device.
+- Apple Business Manager links bought devices to your Intune enrollment program token, which also needs renewing every year, as does the Apps and Books (VPP) token.
+- Automated device enrollment profiles set user affinity, supervision, locked enrollment and which Setup Assistant screens to hide. Supervision can only be set during setup.
+- Setup Assistant with modern authentication asks for the Entra sign-in and MFA during setup, and Await final configuration holds the device until key policies arrive.
+- Apps from Apps and Books can be licensed to the device, so nobody needs an Apple ID to install company apps.
+- Apple is moving update management to declarative device management (DDM). Intune's DDM software update settings let you set a target version and date.
+
+Check yourself:
+
+1. The Apple MDM push certificate is about to expire. What must you do?
+   <details><summary>Answer</summary>Renew it with the same Apple ID used before. Renewing with the same Apple ID keeps every device connected. A different Apple ID breaks them all.</details>
+2. When can supervision be turned on for an iPhone?
+   <details><summary>Answer</summary>Only during setup. Supervision is set in Setup Assistant. Changing it later means wiping the device.</details>
+
+### Targeting with groups and filters
+
+Every app and policy is assigned to someone. Groups decide who; filters narrow it further when a device checks in. Getting targeting right is most of avoiding accidents.
+
+> **Think of it like this.** Sending a letter to a department, then telling the post room to hand it only to people on the third floor.
+
+- Assign to user groups when something follows the person, and device groups when it belongs to the hardware.
+- Filters sit on top of an assignment: include filtered devices, or exclude them. They are evaluated at check-in, so they act fast without waiting for group membership to update.
+- Filter properties include ownership, manufacturer, model, OS version, device name and enrollment profile name. Values must match exactly, such as "Microsoft Corporation".
+- Preview a filter before using it. A filter that matches nothing makes an app silently install nowhere.
+- Use "All devices" or "All users" with a filter instead of building another group just to narrow one assignment.
+- Exclusions win over inclusions. Keep exclusion groups for real exceptions, and document why.
+
+Check yourself:
+
+1. A filter rule says device.model -eq "Surface Laptop". Why does it match nothing?
+   <details><summary>Answer</summary>Model names include the generation, such as "Surface Laptop 7". -eq needs the whole string to match. -startsWith matches every generation.</details>
+2. When are assignment filters evaluated?
+   <details><summary>Answer</summary>When the device checks in. Filters are checked at check-in, which is why they are fast.</details>
+
+### App upgrades without tears
+
+Deploying an app is the easy part. Keeping it upgraded across a thousand laptops, version after version, is where most app work actually goes.
+
+> **Think of it like this.** Replacing every office chair: you need to know which chairs are old, take them away, and bring the new ones without anyone standing all morning.
+
+- Supersedence tells Intune a new app replaces an old one. Devices with the old version upgrade automatically, and the old one stops installing on new devices.
+- Uninstall previous version is for installers that cannot upgrade in place. Leave it off for installers that upgrade cleanly.
+- Detection rules must prove the new version is there: a file version, a registry version or an MSI product code. "File exists" is often true for the old version too.
+- Dependencies install prerequisites, such as a Visual C++ runtime, first. Automatically install means Intune adds it where it is missing.
+- Return codes decide restarts: 0 is success, 3010 means a soft restart is needed. Avoid forcing restarts in the working day.
+- Pilot every upgrade on IT's own devices for a few days before it goes to everyone.
+
+Check yourself:
+
+1. An upgrade reports success everywhere, but every laptop still runs the old version. What is the likely cause?
+   <details><summary>Answer</summary>The detection rule is true for the old version too. If detection already passes, Intune decides the app is installed and does nothing.</details>
+2. Which return code means the install worked but a restart is needed?
+   <details><summary>Answer</summary>3010. 3010 is a soft reboot: success, restart pending. 1603 is a fatal MSI error and 1618 means another install is running.</details>
+
+### Microsoft Store apps and winget
+
+Some apps need no packaging at all. The Microsoft Store app type in Intune installs Store apps with winget and keeps them updated by themselves.
+
+> **Think of it like this.** Ordering stationery from an approved supplier who also restocks it, instead of buying it yourself every time.
+
+- Microsoft Store app (new) installs apps from the Store catalogue through winget, in System or User context.
+- Search by name and check the publisher: the Company Portal comes from Microsoft Corporation.
+- Turn off the Store application blocks people browsing the Store and installing from it with winget, but Intune can still install Store apps and built-in apps still update.
+- Old Microsoft Store for Business policies, such as Require Private Store Only, can break Store app installs with 0x800704EC. Remove them.
+- Allow apps from the Microsoft app store to auto update keeps Store apps patched without repackaging.
+- For apps not in the Store, Enterprise App Management (in Microsoft 365 E5 from July 2026) offers a catalogue of ready-packaged Win32 apps.
+
+Check yourself:
+
+1. You turn off the Store application for everyone. What happens to Store apps deployed by Intune?
+   <details><summary>Answer</summary>They still install and update. The policy blocks people, not Intune. Built-in apps keep updating too.</details>
+2. Store app installs fail with 0x800704EC. What should you look for?
+   <details><summary>Answer</summary>An old Require Private Store Only policy. Forcing the old private store can block Microsoft Store app (new) installs.</details>
+
+### The browser is the new front door
+
+People spend most of the day in the browser, and attackers know it: fake sign-in pages, malicious extensions and stolen session cookies. Browser policy is security policy.
+
+> **Think of it like this.** A receptionist who checks every visitor, and does not let anyone bring their own keys to the building.
+
+- SmartScreen blocks known phishing and malware sites. Prevent bypassing turns the warning into a wall people cannot click through.
+- Extensions can read every page you visit. Block all extensions with * and allow an approved list.
+- Force browser sign-in so Edge always runs as the work profile, where policies, sync and Conditional Access apply.
+- Passwords saved in the browser are a favourite target for information-stealing malware. Use passkeys or a managed password manager.
+- Session cookies can be stolen and replayed. Short sign-in frequency for risky apps and compliant-device requirements reduce what a stolen cookie is worth.
+- Manage Edge through the settings catalog, and start from the Microsoft Edge security baseline.
+
+Check yourself:
+
+1. Which policy turns a SmartScreen warning into a block?
+   <details><summary>Answer</summary>Prevent bypassing Microsoft Defender SmartScreen prompts for sites. Without it, people can click "Continue to the unsafe site".</details>
+2. What is the standard way to control extensions?
+   <details><summary>Answer</summary>Block * and allow an approved list. Blocking all and approving a few means new risky extensions are blocked by default.</details>
+
+### Defender Antivirus in practice
+
+Microsoft Defender Antivirus is on every Windows device. The job is making sure it is configured properly and that nobody can quietly switch parts of it off.
+
+> **Think of it like this.** A security guard who checks every bag at the door, phones head office about anything unusual, and cannot be sent home by staff.
+
+- Real-time protection scans files as they are opened. Cloud protection checks unknown files against Microsoft's cloud and catches brand-new malware.
+- A High cloud block level and an extended timeout of up to 50 seconds let the cloud decide more often before a file runs.
+- PUA protection blocks adware and bundled installers. Network protection blocks connections to known bad sites from any app.
+- Tamper protection stops anyone switching protection off locally. It is set in the Windows Security Experience profile.
+- Disable local admin merge so only exclusions set in Intune apply, not ones added on the laptop.
+- Audit modes are for pilots. Leaving a setting in audit mode looks like protection and is not.
+
+Check yourself:
+
+1. What stops a local administrator turning off real-time protection?
+   <details><summary>Answer</summary>Tamper protection. Tamper protection locks Defender's security settings against local changes.</details>
+2. Developers keep adding their own Defender exclusions. Which setting stops them taking effect?
+   <details><summary>Answer</summary>Disable Local Admin Merge. With local admin merge disabled, only exclusions from Intune apply.</details>
+
+### Drivers, firmware and Office updates
+
+Windows updates get the attention, but drivers and Office updates cause just as many Monday mornings. Both can be put on a timetable you control.
+
+> **Think of it like this.** A delivery schedule: routine supplies arrive automatically, anything unusual waits for someone to sign for it.
+
+- Driver update policies approve recommended drivers automatically, after a delay you choose, and leave firmware and optional drivers for review.
+- Give the pilot ring 0 days and the broad ring about a week, using a profile per ring.
+- Driver management needs Windows diagnostic data: turn on the tenant's Windows data setting and make sure devices send at least required data.
+- Microsoft 365 Apps update by channel. Monthly Enterprise Channel takes new features on the second Tuesday of each month; Current Channel can change any day; Semi-Annual Enterprise Channel twice a year.
+- Keep a small group on Current Channel to see next month's features, and add-in problems, before everyone else.
+- Let Office update from Microsoft's CDN. An old network share as the update path freezes Office and only works in the office.
+
+Check yourself:
+
+1. A driver policy shows no drivers at all. What should you check first?
+   <details><summary>Answer</summary>Windows diagnostic data settings. Driver management depends on diagnostic data. Without it the policy has nothing to show.</details>
+2. Which Office channel changes features on a predictable monthly date?
+   <details><summary>Answer</summary>Monthly Enterprise Channel. Monthly Enterprise Channel updates on the second Tuesday of each month.</details>
+
+### Windows Autopilot device preparation
+
+Device preparation is the newer Autopilot: no hardware hash, one policy, and only the apps and scripts you choose install before the desktop.
+
+> **Think of it like this.** A new-starter pack that only contains the essentials, with everything else delivered to the desk later.
+
+- There is no hardware hash to register: the person signs in during setup and the policy assigned to them applies. It supports Microsoft Entra join only.
+- During setup each device is added to the policy's device group (enrollment time grouping), so apps and scripts target it straight away.
+- The device group must be an assigned security group owned by the Intune Provisioning Client service principal (app ID f1346770-5b25-470b-88bd-d5744ab7952c). This is the most common cause of failures.
+- Choose up to 25 apps and 10 scripts to install before the desktop. Each must also be assigned to the device group.
+- Set a realistic timeout (60 minutes is the default), a custom error message with the desk's number, and do not let people skip to an empty desktop.
+- Use classic Autopilot when you need hybrid join, pre-provisioning or self-deploying kiosks; device preparation when you want simplicity.
+
+Check yourself:
+
+1. Every device stalls on "Installing required apps" and nothing installs. What is the most likely cause?
+   <details><summary>Answer</summary>The device group is not owned by the Intune Provisioning Client. Without that owner, devices are never added to the group, so nothing targets them.</details>
+2. Which join type does device preparation support?
+   <details><summary>Answer</summary>Microsoft Entra join. Device preparation is for Microsoft Entra joined devices.</details>
+
+### Reading the logs on a Windows device
+
+Most device problems are answered on the device itself. Knowing where the logs are turns guessing into reading.
+
+> **Think of it like this.** A car's service history and its dashboard warning lights: the answer is usually written down somewhere.
+
+- Intune app installs and scripts log to C:\ProgramData\Microsoft\IntuneManagementExtension\Logs. App installs are in AppWorkload.log.
+- MDM policy errors are in Event Viewer under Applications and Services Logs > Microsoft > Windows > DeviceManagement-Enterprise-Diagnostics-Provider > Admin.
+- dsregcmd /status shows whether the device is Entra joined and has a Primary Refresh Token, which explains most single sign-on problems.
+- mdmdiagnosticstool.exe, or Collect diagnostics from Intune, gathers the logs into one file you can read later.
+- The Settings app, Accounts > Access work or school > Info, shows the last sync and lets you sync now.
+- Read the error code first. 0x80180014 points at enrollment restrictions; 0x87D1041C means the app was not detected after install.
+
+Check yourself:
+
+1. Single sign-on fails on an Entra joined laptop. Which command shows whether it has a Primary Refresh Token?
+   <details><summary>Answer</summary>dsregcmd /status. dsregcmd /status shows the join state and AzureAdPrt.</details>
+2. Where are Win32 app install details logged on the device?
+   <details><summary>Answer</summary>AppWorkload.log in the IntuneManagementExtension Logs folder. App installs from Intune are logged in AppWorkload.log.</details>
+
+### Exchange Online: tracing and fixing mail
+
+"I never got the email" is a daily ticket. Message trace, the bounce code and a few rules answer almost all of them.
+
+> **Think of it like this.** Tracking a parcel: every depot scan is recorded, and a failed delivery card says exactly why.
+
+- Start with message trace in the Exchange admin centre or Get-MessageTraceV2: was it received, delivered, quarantined or failed?
+- Get-MessageTraceV2 needs Exchange Online PowerShell module 3.7.0 or later and searches up to 10 days per query, over the last 90 days.
+- Quarantine holds messages caught as spam, phishing or malware. Check it, and the quarantine policy, before blaming the sender.
+- Bounce codes name the cause: 5.1.1 unknown recipient, 5.7.133 a list refusing outside senders, 5.7.509 failed DMARC with a reject policy.
+- Mail flow rules can add warnings, block attachments or redirect messages. Test new rules before enforcing them.
+- Mailbox forwarding and inbox rules are where compromised accounts hide. Check them in every incident.
+
+Check yourself:
+
+1. A message bounces with 5.1.1. What does that usually mean?
+   <details><summary>Answer</summary>The recipient address does not exist. 5.1.1 is a bad destination address, often a typo or a deleted mailbox.</details>
+2. How far back can message trace search?
+   <details><summary>Answer</summary>90 days. Message trace covers the last 90 days, up to 10 days per query.</details>
+
 ## Senior
 
 ### Hardening Windows
@@ -290,6 +670,166 @@ Check yourself:
 2. Which keeps a leaver's mail for seven years?
    <details><summary>Answer</summary>A retention policy or hold. Retention keeps content even if someone deletes it.</details>
 
+### Responding to a compromised account
+
+Sooner or later someone types their password into a fake page. What you do in the first hour decides whether it stays one account or becomes the whole company.
+
+> **Think of it like this.** Changing the locks, checking every window, and finding out what was taken, in that order.
+
+- Contain first: reset the password, revoke all sessions (Revoke-MgUserSignInSession), and block sign-in while you investigate.
+- Remove what the attacker added: MFA methods they registered, inbox rules, mailbox forwarding and app consents.
+- Check the sign-in logs for where and how they got in, and the audit log for what they did: mail read, files downloaded, rules created.
+- If the account sent phishing, it may be restricted from sending. Release it from Restricted entities in the Defender portal only after it is clean.
+- Tell the person, their manager and anyone who received phishing from them. Record a timeline as you go.
+- Then fix the cause: phishing-resistant MFA, Conditional Access gaps, external forwarding left on.
+
+Check yourself:
+
+1. You reset a compromised user's password. Why must you also revoke sessions?
+   <details><summary>Answer</summary>Existing tokens keep working until revoked. A password reset does not end sessions the attacker already has. Revoking does.</details>
+2. Which item is most often added by attackers to keep reading mail quietly?
+   <details><summary>Answer</summary>An inbox rule or forwarding. Forwarding and inbox rules let them read mail for months unnoticed.</details>
+
+### Life without local admin
+
+Removing local admin rights is one of the most effective security changes there is. Endpoint Privilege Management (EPM) is what makes it stick.
+
+> **Think of it like this.** A building where staff no longer carry master keys, but facilities will open any door you have a good reason to enter.
+
+- EPM lets standard users run approved files elevated, using rules, without being administrators.
+- The default elevation response covers every file without a rule. Use Require support approval or Deny all requests; Require user confirmation lets anyone elevate anything.
+- Rule types: Automatic, User confirmed, Support approved and Elevate as current user. User confirmed can ask for a business reason and Windows sign-in.
+- Match files by hash and certificate, not name. A name rule elevates anything renamed to match.
+- Report all endpoint elevations to find which apps people still elevate the old way, then write rules for them.
+- EPM is an Intune Suite capability, included in Microsoft 365 E5 from July 2026.
+
+Check yourself:
+
+1. Which default elevation response is effectively local admin by another name?
+   <details><summary>Answer</summary>Require user confirmation. Any file can be elevated after one click.</details>
+2. Why match an elevation rule by file hash?
+   <details><summary>Answer</summary>A renamed file cannot match it. A hash identifies the exact file. A name can be copied by anything.</details>
+
+### Emergency patching and hotpatch
+
+Most months the update rings do their job. A few times a year something is exploited in the wild and waiting a week is not an option.
+
+> **Think of it like this.** An ambulance lane: the normal traffic rules stay, but one urgent vehicle goes straight through.
+
+- An expedite policy installs a chosen quality update as fast as possible on devices below it, ignoring the ring's deferral, without changing the rings.
+- Pick the update that contains the fix, aim it at every affected device, and set how many days before a restart is forced.
+- Watch the expedited update report daily and chase devices that are off, broken or out of space.
+- Hotpatch applies monthly security updates without a restart on eligible Windows 11 Enterprise devices (24H2 and later, with virtualization-based security on). Baseline months, once a quarter, still restart.
+- Hotpatch has been on by default since the May 2026 security update for eligible devices not in a quality update policy; a policy or the tenant setting can opt out.
+- Write the emergency process down before you need it: who decides, how you communicate, how you report.
+
+Check yourself:
+
+1. What does an expedite policy change?
+   <details><summary>Answer</summary>It installs one chosen update fast on devices below it. Expediting is for one urgent update; the rings carry on as normal.</details>
+2. What must be running for a device to receive hotpatch updates?
+   <details><summary>Answer</summary>Virtualization-based security. Hotpatch requires VBS. Without it the device falls back to normal updates.</details>
+
+### Retention, holds and legal requests
+
+Sooner or later Legal will ask you to keep something, find something, or prove something was deleted. Retention and holds are how you answer with confidence.
+
+> **Think of it like this.** An archive with rules: what goes in, how long it stays, and when it is shredded, applied the same way to everyone.
+
+- A retention policy keeps content for a period, even if people delete it, and can delete it at the end. "Only delete" policies remove old content but keep nothing.
+- Retention can count from creation or last modification. Legal rules usually count from creation.
+- Static policies need Teams chats and channels in their own policy, separate from Exchange, SharePoint and OneDrive.
+- A litigation hold keeps everything in a mailbox for a case. When a held or retained user is deleted, the mailbox becomes an inactive mailbox instead of disappearing.
+- Deleted content under retention moves to hidden locations (Recoverable Items for mail, the Preservation Hold library for sites) where eDiscovery can still find it.
+- Retention labels go further: they apply to individual items and can mark records that cannot be edited or deleted.
+
+Check yourself:
+
+1. A retention policy is set to "Only delete items when they reach a certain age". What does it do when someone deletes an email today?
+   <details><summary>Answer</summary>Nothing stops the deletion. "Only delete" policies clean up old content but do not retain anything.</details>
+2. What happens to a mailbox on litigation hold when the user is deleted?
+   <details><summary>Answer</summary>It becomes an inactive mailbox. Holds and retention keep deleted users' mailboxes as inactive mailboxes.</details>
+
+### Investigating with the audit log
+
+"Who deleted it?", "who shared it?", "who changed that policy?" The unified audit log answers, if you ask the right question.
+
+> **Think of it like this.** CCTV for the whole tenant: useful only if you know which camera, which day and what you are looking for.
+
+- Search Purview Audit with a date range around the event, the specific activities (such as Deleted folder) and the site or item.
+- Leave the Users box empty until you know who did it. Searching only your suspect finds only what you already believe.
+- Audit (Standard) keeps most records for 180 days. Audit (Premium) keeps them for a year, longer with add-ons.
+- Sign-in logs in Entra are kept for 30 days with Entra ID P1 or P2 (7 days without), so export or stream them if you need longer.
+- Intune has its own audit log under Tenant administration for who changed which policy.
+- Get the work back first (SharePoint keeps deleted items for 93 days), then investigate, then export the evidence.
+
+Check yourself:
+
+1. How long does Audit (Standard) keep most records?
+   <details><summary>Answer</summary>180 days. Audit (Standard) retention is 180 days.</details>
+2. A manager insists a colleague deleted a folder. How should you search?
+   <details><summary>Answer</summary>All users, the right dates and the Deleted folder activity. Search for what happened and let the evidence name who.</details>
+
+### Teams governance and external collaboration
+
+Teams grows fast: teams nobody owns, channels with partners, chats with strangers. Governance keeps it useful without turning every request into a ticket.
+
+> **Think of it like this.** A town planner: people can build, but within rules about where, what and who is responsible.
+
+- External access (federation) lets your people chat and call other organisations. An allow list of partner domains is safer than allowing everyone.
+- Unmanaged Teams accounts are personal accounts. Turn communication with them off unless the business needs it, and block trial-only tenants.
+- Guest access makes people from outside members of your teams. Shared channels use B2B direct connect instead, with no guest account, controlled by cross-tenant access settings.
+- A group expiration policy asks owners to renew teams they still use; owners are notified 30, 15 and 1 day before, and expired groups can be restored for 30 days.
+- Naming policies and sensitivity labels for teams set privacy, guest access and sharing when a team is created.
+- Every team needs at least two owners, so one leaver does not orphan it.
+
+Check yourself:
+
+1. A partner joins a shared channel. How do they get in?
+   <details><summary>Answer</summary>Through B2B direct connect with their own account. Shared channels use B2B direct connect, not guest accounts.</details>
+2. Why block communication with Teams trial-only tenants?
+   <details><summary>Answer</summary>Attackers create them to send convincing chats. Throwaway trial tenants are a common route for Teams phishing.</details>
+
+### Certificates, Wi-Fi and Cloud PKI
+
+Certificate-based Wi-Fi and VPN are far stronger than shared passwords, and Microsoft Cloud PKI means you no longer need your own certificate servers to do it.
+
+> **Think of it like this.** Swapping a door code everyone knows for personal ID cards that can be cancelled one at a time.
+
+- Devices get certificates through SCEP or PKCS profiles in Intune. The Wi-Fi or VPN profile then uses that certificate to authenticate, with EAP-TLS for Wi-Fi.
+- A trusted certificate profile deploys the root (and issuing) CA certificate, so devices trust the network's server certificate.
+- Microsoft Cloud PKI runs the root and issuing certificate authorities in Intune, with SCEP profiles, and no servers or connectors to maintain. It is included in Microsoft 365 E5 from July 2026.
+- You can also bring your own root CA and let Cloud PKI issue from an Intune-hosted issuing CA.
+- Plan validity periods, renewal and revocation: a certificate that expires on 2,000 laptops at once is a very bad Monday.
+- The RADIUS server (such as a cloud RADIUS service or NPS) must trust the issuing CA and check revocation.
+
+Check yourself:
+
+1. Which EAP type uses device or user certificates for Wi-Fi?
+   <details><summary>Answer</summary>EAP-TLS. EAP-TLS authenticates with certificates on both sides, with no shared password.</details>
+2. What does Microsoft Cloud PKI remove the need for?
+   <details><summary>Answer</summary>Your own certificate authority servers and connectors. Cloud PKI hosts the CAs in the cloud.</details>
+
+### Managing Macs with Intune
+
+Macs are now a normal part of most estates, and Intune manages them properly: enrolment, single sign-on, encryption, updates and scripts.
+
+> **Think of it like this.** Running a second office in another country: same company rules, different local customs.
+
+- Company Macs enrol through Apple Business Manager with automated device enrollment, with Await final configuration and supervision just like iPhones.
+- Platform SSO signs people in to the Mac with their Entra account. It is set with the Extensible Single Sign On settings: extension identifier com.microsoft.CompanyPortalMac.ssoextension, team identifier UBF8T346G9, and a method such as Secure Enclave key.
+- FileVault encrypts the disk; Intune escrows the personal recovery key so the desk can help a locked-out user.
+- Shell scripts and custom attributes fill the gaps, such as setting a wallpaper or reading a setting for reporting.
+- Software updates move to declarative device management (DDM), with a target version and a deadline.
+- Microsoft Defender for Endpoint on macOS needs system extension, full disk access and network filter approvals deployed before the app.
+
+Check yourself:
+
+1. What signs people in to a Mac with their Entra account?
+   <details><summary>Answer</summary>Platform SSO. Platform SSO uses the Microsoft Enterprise SSO extension to sign in with Entra ID.</details>
+2. A user is locked out of an encrypted Mac. What can the desk use?
+   <details><summary>Answer</summary>The FileVault personal recovery key escrowed in Intune. Intune keeps the FileVault personal recovery key for exactly this.</details>
+
 ## Architect
 
 ### Designing Zero Trust for Microsoft 365
@@ -351,4 +891,124 @@ Check yourself:
    <details><summary>Answer</summary>The Message center in the Microsoft 365 admin centre. The Message center lists upcoming changes, retirements and required actions.</details>
 2. What should every change have before it goes live?
    <details><summary>Answer</summary>A pilot, a record and a rollback plan. Tested, recorded and reversible changes keep the estate stable.</details>
+
+### Licensing strategy after the July 2026 changes
+
+From 1 July 2026, Microsoft 365 E3 and E5 gained capabilities that used to be paid add-ons. An architect re-plans what the company buys, and what it can stop paying for elsewhere.
+
+> **Think of it like this.** Your phone contract suddenly includes the extras you were paying separately for: check what you can cancel.
+
+- Microsoft 365 E3 now includes Intune Plan 2, Remote Help, Advanced Analytics and Defender for Office 365 Plan 1.
+- Microsoft 365 E5 now adds Endpoint Privilege Management, Enterprise App Management, Cloud PKI and Security Copilot.
+- Map each capability to tools you pay for today: third-party remote support, a certificate server, an app packaging service, an email filter.
+- Licensing decides architecture: features you own are features you can design in. Features on a separate SKU need a business case.
+- Group-based licensing with service plans lets you switch new capabilities on for a pilot group before everyone.
+- Keep a licence register: what you own, who has it, what it is used for, and when it renews.
+
+Check yourself:
+
+1. Which of these was added to Microsoft 365 E3 from July 2026?
+   <details><summary>Answer</summary>Remote Help. Remote Help joined E3; EPM, Cloud PKI and Security Copilot joined E5.</details>
+2. What is the first architect task after a licensing change like this?
+   <details><summary>Answer</summary>Map new capabilities to tools you already pay for. The saving and the design changes come from knowing what overlaps.</details>
+
+### Designing pooled desktops
+
+Pooled virtual desktops are a service: profiles that follow people, capacity that follows demand, and support that works remotely. Each needs designing.
+
+> **Think of it like this.** Hot-desking with your own locker: any desk works, your things are always in the locker, and the lights go off in empty rooms.
+
+- FSLogix profile containers keep each profile in a VHDX on Azure Files; with Microsoft Entra Kerberos, Entra joined session hosts can use identity-based access to the share.
+- Size the share for IOPS at peak sign-in time, not just capacity. Premium file shares suit busy sign-in storms.
+- Autoscale cuts cost: breadth-first ramp-up, depth-first ramp-down, forced sign-out with a warning, and a minimum left for out-of-hours. It needs the Desktop Virtualization Power On Off Contributor role.
+- Build images in a pipeline and store them in Azure Compute Gallery; patch by replacing hosts with a fresh image instead of fixing them in place.
+- Choose Windows 365 when each person needs their own desktop with a predictable price; Azure Virtual Desktop when many people share hosts.
+- Measure the experience: Azure Virtual Desktop Insights shows sign-in time, connection reliability and round-trip time.
+
+Check yourself:
+
+1. Which load balancing helps hosts empty so they can switch off in the evening?
+   <details><summary>Answer</summary>Depth-first. Depth-first fills hosts that are on, so others drain.</details>
+2. Why patch pooled hosts by replacing them with a new image?
+   <details><summary>Answer</summary>Every host stays identical and known-good. Replacing from a tested image avoids drift between hosts.</details>
+
+### From hybrid to cloud-native identity
+
+Most companies still sync from Active Directory. The architect's question is what still needs it, and how to retire each dependency safely.
+
+> **Think of it like this.** Moving house room by room: the old house stays open until the last room is empty.
+
+- Microsoft Entra Connect Sync and Cloud Sync both sync users from Active Directory; Cloud Sync uses lightweight agents and suits most new and multi-forest designs.
+- Password hash sync is the simplest and most resilient sign-in method, and enables leaked credential detection.
+- New Windows devices should be Microsoft Entra joined, not hybrid joined. Windows Hello cloud Kerberos trust gives them access to on-premises file shares.
+- List what still needs AD: file servers, legacy apps, printers, Wi-Fi. Move each one (SharePoint, app proxy, Universal Print, certificates) before cutting the dependency.
+- Groups and attributes should be mastered in one place. HR-driven provisioning can feed Entra directly.
+- The end state for many companies is cloud-only accounts, with AD kept only for the few systems that cannot move.
+
+Check yourself:
+
+1. Which join type should new Windows laptops use in a modern design?
+   <details><summary>Answer</summary>Microsoft Entra join. Entra join removes the dependency on line of sight to a domain controller.</details>
+2. What lets Entra joined devices reach on-premises file shares with Windows Hello?
+   <details><summary>Answer</summary>Cloud Kerberos trust. Windows Hello for Business cloud Kerberos trust issues Kerberos tickets for on-premises resources.</details>
+
+### Designing passwordless and phishing-resistant MFA
+
+MFA by text message stops most attacks but not phishing kits that relay codes. The target state is phishing-resistant sign-in for everyone, and no passwords at all.
+
+> **Think of it like this.** Replacing PIN codes on the door with keycards that only open your building, not a copy of it.
+
+- Phishing-resistant methods are bound to the real site or device: passkeys (in Microsoft Authenticator or on FIDO2 keys), Windows Hello for Business and certificate-based authentication.
+- Conditional Access authentication strengths require phishing-resistant MFA for admins first, then everyone.
+- Onboard with a Temporary Access Pass so people never need a password to register a passkey or Windows Hello.
+- Recovery needs designing too: a lost phone or key should lead to verified identity and a new pass, not a password reset over the phone.
+- Disable weak methods (SMS, voice) once people have stronger ones, and watch the registration reports.
+- Plan for shared devices, frontline workers and people without smartphones: security keys and passkeys on shared devices fill the gaps.
+
+Check yourself:
+
+1. Which of these is phishing-resistant?
+   <details><summary>Answer</summary>A passkey. A passkey only works with the real site it was created for.</details>
+2. What lets a new starter set up a passkey without ever having a password?
+   <details><summary>Answer</summary>A Temporary Access Pass. A Temporary Access Pass counts as strong authentication for registering methods.</details>
+
+### Measuring the estate
+
+You cannot run what you cannot see. An architect defines the handful of numbers that show whether the estate is healthy, secure and getting better.
+
+> **Think of it like this.** A car dashboard: a few gauges you check every time, and warning lights for the rest.
+
+- Compliance rate, patch currency (devices on the latest quality update), encryption coverage and MFA registration are the core security numbers.
+- Endpoint analytics and Advanced Analytics (in Microsoft 365 E3 from July 2026) show startup times, app reliability, battery health and anomalies.
+- Microsoft Secure Score tracks recommended controls; treat it as a to-do list, not a target to game.
+- Service numbers matter too: ticket volume by category, first-time fix rate, time to provision a new starter.
+- Report trends monthly, not snapshots: the direction matters more than the number.
+- Every number needs an owner and an action when it goes the wrong way.
+
+Check yourself:
+
+1. What is the best way to use Microsoft Secure Score?
+   <details><summary>Answer</summary>As a prioritised list of controls to consider. It is guidance: some actions may not suit your organisation, and that is fine if decided on purpose.</details>
+2. Which shows app crashes and startup performance across Windows devices?
+   <details><summary>Answer</summary>Endpoint analytics. Endpoint analytics reports startup and application reliability.</details>
+
+### Getting data ready for Copilot
+
+Microsoft 365 Copilot can only see what the person using it can already see. If permissions are too broad, Copilot will find the overshared salary spreadsheet in seconds.
+
+> **Think of it like this.** Giving everyone a very fast research assistant: brilliant, unless the filing cabinets were never locked.
+
+- Copilot respects existing permissions. The risk is oversharing that already exists: "Everyone except external users" access, Anyone links and abandoned sites.
+- Find overshared content with Purview Data Security Posture Management for AI and SharePoint Advanced Management reports, then fix the worst sites first.
+- Sensitivity labels with encryption limit who can open content, and Copilot follows them.
+- Data loss prevention can stop labelled content being used in Copilot responses.
+- Clean up: site access reviews, expiring sharing links, archiving inactive sites and owner attestation.
+- Pilot with a small group, watch what Copilot surfaces, and fix permissions before a wide rollout.
+
+Check yourself:
+
+1. What can Microsoft 365 Copilot see?
+   <details><summary>Answer</summary>Only what the person using it already has permission to see. Copilot works within the user's existing permissions, which is why oversharing matters.</details>
+2. What is the first step before a wide Copilot rollout?
+   <details><summary>Answer</summary>Find and fix overshared content. Fixing oversharing first stops Copilot surfacing content people should never have had.</details>
 

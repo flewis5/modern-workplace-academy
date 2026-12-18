@@ -2,16 +2,16 @@
 
 Names follow the UK version of the academy (contoso.co.uk, London and Manchester). Switch the academy to the US for contoso.com.
 
-86 client briefs, from service desk to architect. Start a mission in the Missions tab, work in the tab it names, and the checklist ticks itself. Hints and worked solutions are in the academy. [Back to the documents](README.md).
+148 client briefs, from service desk to architect. Start a mission in the Missions tab, work in the tab it names, and the checklist ticks itself. Hints and worked solutions are in the academy. [Back to the documents](README.md).
 
 | Level | Missions |
 |---|---|
-| Beginner | 22 |
-| Engineer | 34 |
-| Senior | 22 |
-| Architect | 8 |
+| Beginner | 34 |
+| Engineer | 60 |
+| Senior | 40 |
+| Architect | 14 |
 
-## Beginner (22)
+## Beginner (34)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -37,6 +37,18 @@ Names follow the UK version of the academy (contoso.co.uk, London and Manchester
 | 20 | Right size, right place | Cloud PC & VDI | Marketing agency, London, 40 staff |
 | 21 | The service desk can do its job | Admin roles | Housing association, Manchester, 260 staff |
 | 22 | Your first Graph commands | PowerShell lab | Accountancy firm, London, 80 staff |
+| 23 | Stop the password reset calls | Identity | Retail chain, London, 1,400 staff |
+| 24 | Laptops that group themselves | Identity | Charity, London, 120 staff |
+| 25 | Only company devices | Devices | Estate agents, London, 85 staff |
+| 26 | Never lose a Desktop again | Devices | Architecture practice, London, 60 staff |
+| 27 | Passwordless Windows | Devices | Marketing agency, London, 95 staff |
+| 28 | The Company Portal everywhere | Apps | Hotel group, London, 900 staff |
+| 29 | Office on a predictable date | Updates | Accountants, London, 150 staff |
+| 30 | One address for the alerts | Collaboration | Data centre operator, London, 200 staff |
+| 31 | The bounce at 3am | Collaboration | Web agency, Manchester, 45 staff |
+| 32 | A boardroom that books itself | Collaboration | Professional services firm, London, 300 staff |
+| 33 | Who deleted the folder? | Security & data | Engineering firm, London, 260 staff |
+| 34 | Remote support with a log | Cloud PC & VDI | Retail chain, London, 2,500 staff |
 
 ### A new starter on Monday
 
@@ -342,7 +354,193 @@ The brief:
 
 > Ask only for the scopes you need, and ask for properties explicitly.
 
-## Engineer (34)
+### Stop the password reset calls
+
+_Beginner, Identity. Retail chain, London, 1,400 staff._
+
+A third of the desk's calls are forgotten passwords. Turn on self-service password reset for everyone, make people register when they next sign in, and let resets write back to Active Directory.
+
+The brief:
+
+- Enabled for all
+- Registration required at sign-in
+- Password writeback on
+- Users told when their password changes
+- Saved
+
+> Self-service reset only works if people registered before they needed it, and if writeback can change the on-premises password.
+
+### Laptops that group themselves
+
+_Beginner, Identity. Charity, London, 120 staff._
+
+A technician adds every new laptop to the build group by hand, and forgets some. Make a dynamic device group that picks up every Autopilot laptop with the company's group tag.
+
+The brief:
+
+- Security group
+- Dynamic Device membership
+- Rule matches the group tag
+- Not role-assignable
+- Created
+
+> Autopilot writes the group tag into the device as [OrderID]:tag, which a dynamic rule can match before the device has a name.
+
+### Only company devices
+
+_Beginner, Devices. Estate agents, London, 85 staff._
+
+People have been enrolling home PCs and getting the company Wi-Fi certificate. Block personal Windows enrolment, block the legacy Android mode, and set a sensible device limit.
+
+The brief:
+
+- Personal Windows blocked
+- Android device administrator blocked
+- Device limit 5 or fewer
+- Saved
+
+> Autopilot, bulk enrollment and device enrollment managers count as corporate, so blocking personal Windows never blocks your own laptops.
+
+### Never lose a Desktop again
+
+_Beginner, Devices. Architecture practice, London, 60 staff._
+
+A designer lost three years of work when her laptop died. Back up everyone's Desktop, Documents and Pictures to OneDrive without anyone having to do anything.
+
+The brief:
+
+- Folders moved silently
+- All three folders
+- Silent sign-in
+- Pilot group first
+- Created
+
+> Silent sign-in is what makes the folder move happen without anyone opening OneDrive.
+
+### Passwordless Windows
+
+_Beginner, Devices. Marketing agency, London, 95 staff._
+
+The agency wants to stop typing passwords into laptops. Turn on Windows Hello for Business for every new laptop, with the key in the TPM.
+
+The brief:
+
+- Windows Hello for Business enabled
+- TPM required
+- Biometrics allowed
+- Saved
+
+> A Windows Hello PIN only works on that one laptop, which is why it beats a password.
+
+### The Company Portal everywhere
+
+_Beginner, Apps. Hotel group, London, 900 staff._
+
+New laptops arrive without the Company Portal and people cannot install anything. Deploy it from the Store to every laptop, for the device.
+
+The brief:
+
+- The Store app, not a web link
+- System context
+- Required for all devices
+- Created
+
+> Available apps appear in the Company Portal, so the Company Portal itself must be Required.
+
+### Office on a predictable date
+
+_Beginner, Updates. Accountants, London, 150 staff._
+
+Office features land on random days and broke the finance add-in at month end. Move everyone to Monthly Enterprise Channel and keep updates on.
+
+The brief:
+
+- Automatic updates on
+- Monthly Enterprise Channel
+- Updates from the CDN
+- Created
+
+> Monthly Enterprise Channel changes once a month, on the second Tuesday, so add-ins can be tested first.
+
+### One address for the alerts
+
+_Beginner, Collaboration. Data centre operator, London, 200 staff._
+
+Monitoring services need one address that reaches the five infrastructure engineers. Create a distribution list that outsiders can email.
+
+The brief:
+
+- A distribution list
+- The five engineers only
+- Team leads own it
+- Outside senders allowed
+- Created
+
+> Distribution lists reject outside senders by default: the one tick that makes alerts arrive.
+
+### The bounce at 3am
+
+_Beginner, Collaboration. Web agency, Manchester, 45 staff._
+
+An outage alert bounced with 550 5.7.133 and nobody woke up. Fix the list so outside senders reach it.
+
+The brief:
+
+- Outside senders allowed
+- Every rule green
+
+> 5.7.133 means the list only accepts mail from authenticated, internal senders.
+
+### A boardroom that books itself
+
+_Beginner, Collaboration. Professional services firm, London, 300 staff._
+
+Set up the new boardroom so people book it from Outlook, get an answer in seconds, and can find it in Room Finder.
+
+The brief:
+
+- Capacity set
+- Auto accept
+- No double bookings
+- In the room list
+- Created
+
+> Auto accept with conflicts off means the room manages itself.
+
+### Who deleted the folder?
+
+_Beginner, Security & data. Engineering firm, London, 260 staff._
+
+The Finance "Year end" folder vanished last week. Get it back, then find out who deleted it, without assuming the answer.
+
+The brief:
+
+- Folder restored first
+- Last week's dates
+- Deleted folder activity
+- Nobody in the Users box
+- Exported
+- Searched
+
+> Recover the work, search the window, search the activity, and let the evidence name the person.
+
+### Remote support with a log
+
+_Beginner, Cloud PC & VDI. Retail chain, London, 2,500 staff._
+
+The desk uses a free screen-sharing tool with no sign-in. Replace it with Remote Help for managed devices, with the right role for the desk.
+
+The brief:
+
+- Remote Help enabled
+- Enrolled devices only
+- Help Desk Operator role
+- App deployed
+- Saved
+
+> Every Remote Help session has a signed-in helper and a signed-in person, and leaves a record.
+
+## Engineer (60)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -380,6 +578,32 @@ The brief:
 | 32 | A shared mailbox from PowerShell | PowerShell lab | Logistics company, London, 300 staff |
 | 33 | A leaver from PowerShell | PowerShell lab | Recruitment agency, London, 120 staff |
 | 34 | Device detective | PowerShell lab | Engineering firm, Manchester, 350 staff |
+| 35 | Guests on our terms | Identity | Engineering consultancy, London, 160 staff |
+| 36 | The mother's maiden name problem | Identity | Housing association, Manchester, 300 staff |
+| 37 | The server that got the laptop build | Identity | Manufacturer, Manchester, 700 staff |
+| 38 | Licences by group | Identity | Insurance broker, London, 220 staff |
+| 39 | The loan pool and the limit | Devices | Logistics firm, Manchester, 600 staff |
+| 40 | Sixty iPhones on Monday | Devices | Pharmaceutical sales, London, 140 staff |
+| 41 | Backed up on paper only | Devices | Accountancy firm, Manchester, 110 staff |
+| 42 | PIN rules people can live with | Devices | Building society, Manchester, 520 staff |
+| 43 | The antivirus policy the auditor wants | Devices | Dental group, London, 230 staff |
+| 44 | Surface Laptops only | Devices | University, London, 2,000 staff |
+| 45 | Laptops with no hardware hash | Devices | New subsidiary, Manchester, 40 staff |
+| 46 | Error 0x800704EC | Apps | School trust, Manchester, 650 staff |
+| 47 | Version 5.0 for 900 laptops | Apps | Wholesaler, London, 900 staff |
+| 48 | A browser that blocks phishing | Apps | Solicitors, London, 70 staff |
+| 49 | A zero-day on Tuesday | Updates | Local council, London, 1,800 staff |
+| 50 | Drivers on our timetable | Updates | Call centre, London, 700 staff |
+| 51 | Up to date, according to Office | Updates | Construction firm, Manchester, 400 staff |
+| 52 | Two meetings, one room | Collaboration | Media company, Manchester, 500 staff |
+| 53 | After the phishing run | Collaboration | Property management, London, 180 staff |
+| 54 | A warning on every outside email | Collaboration | Manufacturer, London, 450 staff |
+| 55 | Chat with partners, not strangers | Collaboration | Accountancy network, London, 400 staff |
+| 56 | Seven years, then gone | Security & data | Financial adviser network, London, 350 staff |
+| 57 | The manager is sure it was Tom | Security & data | Charity, Manchester, 140 staff |
+| 58 | Profiles that follow people | Cloud PC & VDI | Contact centre, London, 400 seats |
+| 59 | The scaling plan that does nothing | Cloud PC & VDI | Travel company, Manchester, 250 agents |
+| 60 | Global Administrator to share a screen | Cloud PC & VDI | Building society, Manchester, 800 staff |
 
 ### Fix a copy-and-paste joiner
 
@@ -894,7 +1118,408 @@ The brief:
 
 > dsregcmd /status, manage-bde -status and MdmDiagnosticsTool are the first three things to run.
 
-## Senior (22)
+### Guests on our terms
+
+_Engineer, Identity. Engineering consultancy, London, 160 staff._
+
+The board has signed contracts with a partner firm and an audit firm. Today anyone can invite anyone and guests can browse the whole directory. Open the door to those two firms only.
+
+The brief:
+
+- Guests restricted to their own directory objects
+- Members can invite, guests cannot
+- Allow list: the partner and the auditors
+- No self-service sign-up
+- Saved
+
+> An allow list of partner domains turns guest access from a risk into a two-minute job.
+
+### The mother's maiden name problem
+
+_Engineer, Identity. Housing association, Manchester, 300 staff._
+
+Self-service reset is on, but with one method and security questions, and a tenant's account was taken over using answers found on social media. Make it two strong methods.
+
+The brief:
+
+- Two methods required
+- No security questions
+- Microsoft Authenticator available
+- Nothing red
+
+> Security questions are the weakest method there is. Two methods means a stolen phone is not enough.
+
+### The server that got the laptop build
+
+_Engineer, Identity. Manufacturer, Manchester, 700 staff._
+
+A file server restarted at 10am because it landed in the laptop group: the rule matched every Windows device. Fix the rule, test it, and give the group an owner who can explain it.
+
+The brief:
+
+- Rule matches the group tag only
+- Rule validated
+- Owned by the team
+- Every rule green
+
+> A broad rule is a broad blast radius. Validate Rules shows exactly what a rule will catch before it catches it.
+
+### Licences by group
+
+_Engineer, Identity. Insurance broker, London, 220 staff._
+
+Licences are assigned by hand and nobody trusts the numbers. Move E3 to a licence group with Viva Engage switched off, set usage locations first, and tidy the old direct licences.
+
+The brief:
+
+- LIC-M365-E3, not All Company
+- Microsoft 365 E3
+- Viva Engage off, core services on
+- Usage locations set
+- Direct licences removed
+- Saved
+
+> With group-based licensing the group is the only thing anyone changes, and the licence follows.
+
+### The loan pool and the limit
+
+_Engineer, Devices. Logistics firm, Manchester, 600 staff._
+
+To fit the loan laptop pool, someone raised everyone's device limit to 15. Put the limit back and enrol the loan pool the right way.
+
+The brief:
+
+- Limit back to 5 or fewer
+- Loan pool on a device enrollment manager account
+- Every rule green
+
+> A device enrollment manager account enrols up to 1,000 devices without changing anyone else's limit.
+
+### Sixty iPhones on Monday
+
+_Engineer, Devices. Pharmaceutical sales, London, 140 staff._
+
+Sixty iPhones arrive through Apple Business Manager. Each belongs to one rep. They must be supervised, locked into management, and ask for Entra sign-in during setup.
+
+The brief:
+
+- User affinity
+- Setup Assistant with modern authentication
+- Supervised
+- Locked enrollment
+- Await final configuration
+- Created
+
+> Supervision can only be set during setup. Getting it wrong means wiping every phone to fix it.
+
+### Backed up on paper only
+
+_Engineer, Devices. Accountancy firm, Manchester, 110 staff._
+
+The folder backup policy has been "on" for months, yet a lost laptop took its Desktop with it. Find out why and fix it.
+
+The brief:
+
+- Desktop included
+- Silent sign-in on
+- Nothing red
+
+> A policy that is "on" is not the same as files that are protected. Check what it actually moves.
+
+### PIN rules people can live with
+
+_Engineer, Devices. Building society, Manchester, 520 staff._
+
+An auditor copied password rules into the Windows Hello PIN: complexity required, 4 digits, expiry every 42 days. People are writing PINs on sticky notes. Make the rules work for people.
+
+The brief:
+
+- At least 6 digits
+- Complexity allowed, not required
+- No expiry
+- Every rule green
+
+> The TPM limits guessing, so PIN length matters more than complexity, and expiry only makes PINs predictable.
+
+### The antivirus policy the auditor wants
+
+_Engineer, Devices. Dental group, London, 230 staff._
+
+Cyber Essentials needs anti-malware that is on and up to date. Real-time protection was switched off on some laptops. Build the policy properly.
+
+The brief:
+
+- Real-time protection on
+- Cloud protection on, High
+- Network protection in block mode
+- Daily quick scan at midday
+- Created
+
+> Cloud protection catches malware that signatures do not know yet.
+
+### Surface Laptops only
+
+_Engineer, Devices. University, London, 2,000 staff._
+
+A firmware tool must reach the corporate Surface Laptops and nothing else. Build a filter and use it on the app's All devices assignment.
+
+The brief:
+
+- Windows platform
+- Corporate ownership
+- Microsoft Corporation, model starts with Surface Laptop
+- Include filtered devices
+- Created
+
+> Filters compare text exactly: check the real values in a device's hardware properties first.
+
+### Laptops with no hardware hash
+
+_Engineer, Devices. New subsidiary, Manchester, 40 staff._
+
+The subsidiary's retailer cannot register hardware hashes. Set them up with Autopilot device preparation: standard users, essentials before the desktop, a clear error message.
+
+The brief:
+
+- Device group owned by Intune Provisioning Client
+- Standard users
+- Office and VPN during setup
+- Desk number in the error message
+- Subsidiary only
+- Created
+
+> Device preparation adds each device to the group during setup, so the group's owner is what makes everything else work.
+
+### Error 0x800704EC
+
+_Engineer, Apps. School trust, Manchester, 650 staff._
+
+Store app installs fail with 0x800704EC and deployed Store apps are months out of date. An old Store for Business policy is still assigned. Fix the Store settings without opening the Store to everyone.
+
+The brief:
+
+- No private store policy
+- Store apps auto-update
+- Store app still turned off for people
+- Every rule green
+
+> Turn off the Store application blocks people but not Intune. The old private store policy blocks the wrong thing.
+
+### Version 5.0 for 900 laptops
+
+_Engineer, Apps. Wholesaler, London, 900 staff._
+
+The CRM vendor released 5.0 with security fixes, and it cannot install over 4.2. Make the upgrade happen by itself, safely.
+
+The brief:
+
+- Supersedes 4.2 and uninstalls it
+- Detection by file version
+- Runtime installed automatically
+- Pilot first
+- Saved
+
+> Supersedence does the upgrade; detection proves it happened.
+
+### A browser that blocks phishing
+
+_Engineer, Apps. Solicitors, London, 70 staff._
+
+Two staff entered passwords into fake sign-in pages this year. Make Edge block phishing sites with no way past, and lock down extensions.
+
+The brief:
+
+- SmartScreen enabled
+- No bypassing SmartScreen
+- Block all extensions, approved list only
+- Sign-in forced
+- Created
+
+> A warning people can click through is a speed bump. Prevent bypassing makes it a wall.
+
+### A zero-day on Tuesday
+
+_Engineer, Updates. Local council, London, 1,800 staff._
+
+The December security update fixes a vulnerability being exploited right now. Get it to every Windows 11 device in days, not weeks.
+
+The brief:
+
+- Expedite the December update
+- Every Windows 11 device
+- Restart enforced after one day
+- Report checked daily
+- Created
+
+> Expediting skips the ring's deferral for one urgent update, without changing the rings.
+
+### Drivers on our timetable
+
+_Engineer, Updates. Call centre, London, 700 staff._
+
+A touchpad driver broke 40 laptops. Approve recommended drivers automatically a week after the pilot, and review everything else by hand.
+
+The brief:
+
+- Recommended drivers approved automatically
+- Held back about a week
+- Other drivers reviewed
+- Diagnostic data on
+- Created
+
+> Only recommended drivers are approved automatically: firmware and optional drivers always wait for a person.
+
+### Up to date, according to Office
+
+_Engineer, Updates. Construction firm, Manchester, 400 staff._
+
+Office says every laptop is up to date, yet the version is from 2024 and site managers never come into the office. Find the setting that froze them.
+
+The brief:
+
+- No old update path
+- Every rule green
+
+> An update path to a share nobody maintains freezes Office, and only in the office.
+
+### Two meetings, one room
+
+_Engineer, Collaboration. Media company, Manchester, 500 staff._
+
+Twice this month two groups turned up for the same room, and one team holds it every Monday for the next year. Fix the booking rules.
+
+The brief:
+
+- Conflicts declined
+- Booked no more than 90 days ahead
+- No bookings over 8 hours
+- Every rule green
+
+> Booking rules are the room's etiquette, enforced by Exchange so nobody has to argue about it.
+
+### After the phishing run
+
+_Engineer, Collaboration. Property management, London, 180 staff._
+
+A compromised mailbox sent 9,000 phishing emails overnight. Make sure the next one is stopped within the hour and stays stopped, and that nobody can forward mail to Gmail.
+
+The brief:
+
+- External forwarding off
+- Standard sending limits
+- Restrict the user from sending mail
+- Security notified
+- Saved
+
+> Forwarding rules and mass sending are an attacker's first two moves. This one policy stops both.
+
+### A warning on every outside email
+
+_Engineer, Collaboration. Manufacturer, London, 450 staff._
+
+Fake "CEO" emails keep reaching Finance. Finish the external warning rule and switch it on: outside senders only, warning at the top, and never lose an email.
+
+The brief:
+
+- Outside senders to inside recipients
+- Prepended warning with text
+- Fallback: Wrap
+- Enforced
+- Saved
+
+> A banner works when it only appears on mail that deserves it.
+
+### Chat with partners, not strangers
+
+_Engineer, Collaboration. Accountancy network, London, 400 staff._
+
+Anyone in the world can start a Teams chat with your people. Limit it to the partner firm and the auditors, and stop personal Teams accounts.
+
+The brief:
+
+- Allow only the two domains
+- Unmanaged accounts off
+- Trial-only tenants blocked
+- Saved
+
+> An allow list means a brand-new attacker tenant cannot even start the conversation.
+
+### Seven years, then gone
+
+_Engineer, Security & data. Financial adviser network, London, 350 staff._
+
+Legal want email and OneDrive kept for 7 years from creation, for everyone, then deleted automatically. Build the policy.
+
+The brief:
+
+- Exchange and OneDrive
+- All mailboxes
+- Retain for 7 years
+- From creation
+- Delete at the end
+- Created
+
+> Retain-then-delete protects evidence and limits risk in one policy.
+
+### The manager is sure it was Tom
+
+_Engineer, Security & data. Charity, Manchester, 140 staff._
+
+A colleague searched today's records for Tom Hughes only, found nothing, and told the manager it "must have been deleted another way". Run the search properly.
+
+The brief:
+
+- The right dates
+- All users
+- Every rule green
+
+> Search for what happened, not for who you suspect.
+
+### Profiles that follow people
+
+_Engineer, Cloud PC & VDI. Contact centre, London, 400 seats._
+
+Agents land on a different host every day and lose their settings each time. Set up FSLogix profile containers on Azure Files.
+
+The brief:
+
+- Containers enabled on Azure Files
+- Dynamic VHDX
+- No temporary profiles
+- Share permissions
+- Created
+
+> The container is the profile: it attaches at sign-in on whichever host people land on.
+
+### The scaling plan that does nothing
+
+_Engineer, Cloud PC & VDI. Travel company, Manchester, 250 agents._
+
+A scaling plan was created last month, but the bill has not moved and every host is still running. The schedule looks fine. Find what is missing.
+
+The brief:
+
+- Power On Off Contributor assigned
+- Every rule green
+
+> Autoscale acts through the Azure Virtual Desktop service principal. Without the role it saves happily and does nothing.
+
+### Global Administrator to share a screen
+
+_Engineer, Cloud PC & VDI. Building society, Manchester, 800 staff._
+
+To get Remote Help working quickly, the desk was made Global Administrator with unattended control. Take it back to least privilege and protect helper sign-ins.
+
+The brief:
+
+- Help Desk Operator, scoped
+- No unattended control
+- MFA for helpers
+- Every rule green
+
+> Remote access tools are what attackers want most. Give the desk exactly what it needs, scoped to its region.
+
+## Senior (40)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -920,6 +1545,24 @@ The brief:
 | 20 | Where did that email go? | PowerShell lab | Wholesaler, Manchester, 200 staff |
 | 21 | Autopilot and LAPS from the shell | PowerShell lab | Media company, London, 220 staff |
 | 22 | Tenant settings from the shell | PowerShell lab | Law firm, London, 140 staff |
+| 23 | A personal Gmail in the client team | Identity | Law firm, Manchester, 90 staff |
+| 24 | Six licences paying for nothing | Identity | Recruitment group, Manchester, 450 staff |
+| 25 | Before the next batch ships | Devices | Field engineering firm, Manchester, 380 staff |
+| 26 | The developers' exclusions | Devices | Software house, Manchester, 140 staff |
+| 27 | Installed everywhere, reported nowhere | Devices | Retail head office, Manchester, 800 staff |
+| 28 | Stuck on "Installing required apps" | Devices | Charity shop chain, London, 300 staff |
+| 29 | 900 successes, 900 old versions | Apps | Credit union, Manchester, 400 staff |
+| 30 | The extension that read the CRM | Apps | Fintech, Manchester, 260 staff |
+| 31 | Expedited to the wrong people | Updates | Hospital trust, Manchester, 6,000 staff |
+| 32 | The empty driver report | Updates | Logistics firm, Manchester, 1,100 staff |
+| 33 | A month of forwarded mail | Collaboration | Investment firm, Manchester, 120 staff |
+| 34 | The banner nobody reads | Collaboration | Law firm, Manchester, 200 staff |
+| 35 | The supplier who was not | Collaboration | Distributor, Manchester, 650 staff |
+| 36 | A policy that keeps nothing | Security & data | Insurer, Manchester, 1,200 staff |
+| 37 | Admin rights without admins | Security & data | Software company, London, 300 staff |
+| 38 | Local admin by another name | Security & data | Games studio, Manchester, 180 staff |
+| 39 | A day's work at sign-out | Cloud PC & VDI | Outsourcer, Manchester, 900 seats |
+| 40 | Stop paying for empty desktops | Cloud PC & VDI | Utilities call centre, London, 300 agents |
 
 ### A leaver going to a competitor
 
@@ -1225,7 +1868,272 @@ The brief:
 
 > Set-SPOTenant and Set-CsTeamsMeetingPolicy change the same settings the admin centres do.
 
-## Architect (8)
+### A personal Gmail in the client team
+
+_Senior, Identity. Law firm, Manchester, 90 staff._
+
+An associate invited a client's personal Gmail address into a matter team, and a deny list was set up afterwards "to stop it happening again". Replace it with what should have been there from the start.
+
+The brief:
+
+- An allow list, not a deny list
+- Only the two agreed domains
+- Guests cannot invite guests
+- Every rule green
+
+> A deny list only blocks what you already thought of. An allow list blocks everything you did not choose.
+
+### Six licences paying for nothing
+
+_Senior, Identity. Recruitment group, Manchester, 450 staff._
+
+Finance found E3 licences on shared mailboxes and meeting rooms, and leavers still licensed. Clean the licence group and make sure licences leave when people do.
+
+The brief:
+
+- People only in the licence group
+- Direct licences removed
+- Every rule green
+
+> Shared mailboxes under 50 GB and rooms need no licence. Direct licences are the ones that outlive the person.
+
+### Before the next batch ships
+
+_Senior, Devices. Field engineering firm, Manchester, 380 staff._
+
+The last batch of iPhones shipped unsupervised with the passcode screen hidden, and they can pair with home computers. Fix the policy before the next 200 are assigned to it.
+
+The brief:
+
+- Supervised
+- Passcode screen shown
+- No pairing with computers
+- Every rule green
+
+> Enrollment policies only apply when a device is set up. Fix the policy first, then decide whether the last batch needs wiping.
+
+### The developers' exclusions
+
+_Senior, Devices. Software house, Manchester, 140 staff._
+
+Developers have been adding their own Defender exclusions as local admins, and network protection is stuck in audit mode from a pilot two years ago. Close both gaps.
+
+The brief:
+
+- Local exclusions ignored
+- Network protection blocking
+- PUA protection on
+- Every rule green
+
+> Audit modes are for pilots. Leaving them on looks like protection and is not.
+
+### Installed everywhere, reported nowhere
+
+_Senior, Devices. Retail head office, Manchester, 800 staff._
+
+The firmware tool shows as "not applicable" on every Surface Laptop. Someone wrote the filter from memory. Fix the rules so they match real devices, and preview them this time.
+
+The brief:
+
+- Manufacturer exactly Microsoft Corporation
+- Model starts with Surface Laptop
+- Previewed
+- Every rule green
+
+> A filter that matches nothing fails silently. Preview devices before you trust it.
+
+### Stuck on "Installing required apps"
+
+_Senior, Devices. Charity shop chain, London, 300 staff._
+
+Every new laptop sits on "Installing required apps" for 15 minutes, then fails, and people skip to an empty desktop. The apps are fine. Find what is really wrong.
+
+The brief:
+
+- Device group owner fixed
+- A realistic timeout
+- No skipping to an empty desktop
+- Every rule green
+
+> Most device preparation failures are the device group: without the Intune Provisioning Client as owner, devices are never added and nothing installs.
+
+### 900 successes, 900 old versions
+
+_Senior, Apps. Credit union, Manchester, 400 staff._
+
+The report says the 5.0 upgrade succeeded on every laptop, yet everyone still runs 4.2. Find why Intune believes it, and fix it.
+
+The brief:
+
+- Detection that tells the versions apart
+- Every rule green
+
+> If detection is true before the install, Intune never installs. Detection must prove the new version, not just the file.
+
+### The extension that read the CRM
+
+_Senior, Apps. Fintech, Manchester, 260 staff._
+
+A "coupon finder" extension was quietly reading every page, including the CRM. Close extensions down to an approved list and keep passwords out of the browser.
+
+The brief:
+
+- Block all extensions
+- Coupon finder not approved
+- Password manager allowed
+- Passwords not saved in Edge
+- Every rule green
+
+> Extensions see everything in the browser. Block them all and approve the few you trust.
+
+### Expedited to the wrong people
+
+_Senior, Updates. Hospital trust, Manchester, 6,000 staff._
+
+A colleague expedited the November update to the IT pilot group. The vulnerability is fixed in December, and the wards are still exposed. Put it right, and stop the monthly restarts while you are there.
+
+The brief:
+
+- The December update
+- Every device
+- Hotpatch allowed
+- Every rule green
+
+> An expedite is only as good as the update you pick and the devices you aim it at.
+
+### The empty driver report
+
+_Senior, Updates. Logistics firm, Manchester, 1,100 staff._
+
+The driver policy has been live for a month and shows no drivers at all. The policy itself looks right. Find what it is missing.
+
+The brief:
+
+- Windows data enabled in the tenant
+- Required diagnostic data from devices
+- Every rule green
+
+> Driver management depends on Windows diagnostic data. No data, no drivers, and no error to tell you why.
+
+### A month of forwarded mail
+
+_Senior, Collaboration. Investment firm, Manchester, 120 staff._
+
+An inbox rule sent the finance director's mail to Gmail for a month, and the sending limit only emails an alert. Close forwarding and make limits actually stop someone.
+
+The brief:
+
+- External forwarding off
+- Users restricted when they hit a limit
+- Every rule green
+
+> Alert only tells you about the damage; restricting the user stops it.
+
+### The banner nobody reads
+
+_Senior, Collaboration. Law firm, Manchester, 200 staff._
+
+The warning appears on every internal email too, so people ignore it, and encrypted client email bounces. Make it meaningful again.
+
+The brief:
+
+- Only outside senders
+- Encrypted mail wrapped, not bounced
+- Every rule green
+
+> A warning on everything is a warning on nothing.
+
+### The supplier who was not
+
+_Senior, Collaboration. Distributor, Manchester, 650 staff._
+
+A "supplier" on a brand-new trial tenant changed bank details over Teams chat. External access was left on Allow all. Close the route it used.
+
+The brief:
+
+- No longer Allow all
+- Trial-only tenants blocked
+- Every rule green
+
+> Chat feels more trusted than email, which is exactly why attackers moved there.
+
+### A policy that keeps nothing
+
+_Senior, Security & data. Insurer, Manchester, 1,200 staff._
+
+An auditor found the "7-year" policy only deletes old items and tried to include Teams chats in the same policy. Nothing stops early deletion. Fix it.
+
+The brief:
+
+- Retain, then delete
+- No Teams chats in this policy
+- Every rule green
+
+> "Only delete" is clean-up, not retention. Teams chats need their own static policy.
+
+### Admin rights without admins
+
+_Senior, Security & data. Software company, London, 300 staff._
+
+Local admin rights are gone and the desk is drowning. Set up Endpoint Privilege Management so the desk approves the odd request and developers can run the approved installer themselves.
+
+The brief:
+
+- EPM enabled
+- Default: support approval
+- All elevations reported
+- Rule by file hash
+- User confirmed with a reason
+- Created
+
+> The default response decides everything without a rule. Never let it be "confirm and go".
+
+### Local admin by another name
+
+_Senior, Security & data. Games studio, Manchester, 180 staff._
+
+EPM was set up in a hurry: any file can be elevated with one click, and the Visual Studio rule matches on file name. A renamed piece of malware would sail through. Tighten it.
+
+The brief:
+
+- No one-click elevation by default
+- Rule matched by file hash
+- Every rule green
+
+> A name is a label anyone can copy. A hash is the file itself.
+
+### A day's work at sign-out
+
+_Senior, Cloud PC & VDI. Outsourcer, Manchester, 900 seats._
+
+After a storage blip, agents worked all day on temporary profiles and lost everything at sign-out, and new starters cannot create containers at all. Fix both.
+
+The brief:
+
+- Temporary profiles blocked
+- Share permissions in place
+- Every rule green
+
+> A refused sign-in is a ticket. A temporary profile is lost work that nobody reports until it is too late.
+
+### Stop paying for empty desktops
+
+_Senior, Cloud PC & VDI. Utilities call centre, London, 300 agents._
+
+Twenty session hosts run around the clock. Build a scaling plan that is ready for the 08:00 shift and switches off what nobody uses, without anyone losing work.
+
+The brief:
+
+- Power role assigned
+- Ramp-up at 07:00, breadth-first
+- Ramp-down depth-first with forced sign-out
+- 30 minutes' warning
+- Hosts left for out-of-hours
+- Created
+
+> Breadth-first to spread the morning, depth-first to empty hosts at night.
+
+## Architect (14)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -1237,6 +2145,12 @@ The brief:
 | 6 | Desktops anywhere | Cloud PC & VDI | Outsourcing group, Manchester, 1,200 staff |
 | 7 | A leaver process that never fails | Identity + Collaboration | Bank, London, 3,000 staff |
 | 8 | Least privilege, everywhere | Admin roles + Identity | Government supplier, Manchester, 900 staff |
+| 9 | Stop the next invoice fraud | Collaboration | Construction group, London, 1,200 staff |
+| 10 | An endpoint baseline the insurer accepts | Devices + Security & data | Professional services, Manchester, 2,000 staff |
+| 11 | A mobile fleet done properly | Devices | Field services, London, 1,500 staff |
+| 12 | Run the call centre for less | Cloud PC & VDI | Outsourced contact centre, Manchester, 1,000 seats |
+| 13 | Every update under control | Updates | NHS supplier, London, 2,500 staff |
+| 14 | Identity hygiene before the audit | Identity | Public body, Manchester, 3,000 staff |
 
 ### A Zero Trust baseline
 
@@ -1348,4 +2262,93 @@ The brief:
 - Conditional Access: break-glass excluded, nothing red
 
 > Least privilege, just in time, with a tested way back in when everything else fails.
+
+### Stop the next invoice fraud
+
+_Architect, Collaboration. Construction group, London, 1,200 staff._
+
+Last year the group paid a fake invoice after a supplier's mailbox was compromised and the conversation moved to Teams chat. Design the controls across mail and chat so it cannot happen the same way again.
+
+The brief:
+
+- Outbound: forwarding off, users restricted at the limit
+- Mail: external warning enforced
+- Teams: allow list, trial tenants blocked
+- Nothing red anywhere
+
+> Invoice fraud crosses channels. The defence has to as well.
+
+### An endpoint baseline the insurer accepts
+
+_Architect, Devices + Security & data. Professional services, Manchester, 2,000 staff._
+
+The cyber insurer wants anti-malware that cannot be switched off, passwordless sign-in and no standing admin rights. Design the Windows baseline.
+
+The brief:
+
+- Defender: real-time and cloud protection, local exclusions ignored
+- Windows Hello for Business with a TPM
+- EPM: support approval by default, hash rules
+- Every rule green on all three
+
+> Protection, identity and privilege: an endpoint baseline needs all three.
+
+### A mobile fleet done properly
+
+_Architect, Devices. Field services, London, 1,500 staff._
+
+Company iPhones come through Apple Business Manager; personal phones use app protection only. Design enrolment so each kind of device can only arrive the right way.
+
+The brief:
+
+- Personal enrolment blocked, no legacy Android
+- Company iPhones supervised, locked and signed in during setup
+- Every rule green on both
+
+> Decide how each kind of device should arrive, then make every other way impossible.
+
+### Run the call centre for less
+
+_Architect, Cloud PC & VDI. Outsourced contact centre, Manchester, 1,000 seats._
+
+The client wants pooled desktops that follow agents between hosts, cost far less at night, and can be supported remotely with a full audit trail.
+
+The brief:
+
+- FSLogix on Azure Files, no temporary profiles
+- Autoscale with permission and safe sign-outs
+- Remote Help with least privilege
+- Every rule green on all three
+
+> Profiles, power and support are the three things that make pooled desktops work as a service.
+
+### Every update under control
+
+_Architect, Updates. NHS supplier, London, 2,500 staff._
+
+Design patching for Windows, drivers and Office: urgent fixes in days, fewer restarts, no surprise drivers, and Office changing on a date the business can plan around.
+
+The brief:
+
+- Expedite and hotpatch set up
+- Drivers approved a week after the pilot, the rest reviewed
+- Office on Monthly Enterprise Channel from the CDN
+- Every rule green on all three
+
+> Rings for the routine, expedite for emergencies, reviews for the risky stuff.
+
+### Identity hygiene before the audit
+
+_Architect, Identity. Public body, Manchester, 3,000 staff._
+
+An external audit is in six weeks. Guests, password resets and licensing have all grown by accident. Put each on a footing you can explain to an auditor.
+
+The brief:
+
+- Guests: allow list and restricted access
+- Self-service reset: everyone, two methods, writeback
+- Licensing: one group, people only
+- Every rule green on all three
+
+> Auditors look for a rule you can state and evidence it is followed.
 

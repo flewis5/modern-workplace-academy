@@ -43,6 +43,16 @@ Facts in the academy were checked against Microsoft's documentation on 18 Decemb
 | Revoke-MgUserSignInSession | [Microsoft Graph PowerShell: Revoke-MgUserSignInSession](https://learn.microsoft.com/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession) |
 | Add-MailboxPermission and automapping | [Exchange PowerShell: Add-MailboxPermission](https://learn.microsoft.com/powershell/module/exchange/add-mailboxpermission) |
 | Get-LapsAADPassword | [Windows LAPS PowerShell: Get-LapsAADPassword](https://learn.microsoft.com/powershell/module/laps/get-lapsaadpassword) |
+| Autopilot device preparation: up to 25 apps, and the managed installer policy is supported during setup from April 2026 | [What's new in Windows Autopilot device preparation](https://learn.microsoft.com/autopilot/device-preparation/whats-new) |
+| Legacy MFA and self-service password reset method settings stopped working on 30 September 2025; the number of methods required to reset stays in the password reset settings | [Microsoft Entra: Manage authentication methods](https://learn.microsoft.com/entra/identity/authentication/concept-authentication-methods-manage) |
+| Hotpatch is on by default from the May 2026 security update for eligible devices with no quality update policy; a quality update policy or the tenant setting can opt out | [Intune: Hotpatch updates](https://learn.microsoft.com/intune/device-updates/windows/hotpatch) |
+| Endpoint Privilege Management default responses, and the recommendation to use Require support approval or Deny all requests | [Intune: Managing elevation settings with Endpoint Privilege Management](https://learn.microsoft.com/intune/epm/manage-elevation-settings) |
+| Teams external access domain options and unmanaged Teams accounts | [Teams: Manage external meetings and chat](https://learn.microsoft.com/microsoftteams/manage-external-access) |
+| Remote Help settings: Enable Remote Help, unenrolled devices and Disable chat; Help Desk Operator includes the Remote Help permissions | [Intune: Deploy Remote Help](https://learn.microsoft.com/intune/remote-help/deploy) |
+| Autoscale needs Desktop Virtualization Power On Off Contributor on the subscription; forced sign-out only happens in ramp-down | [Azure Virtual Desktop: Create an autoscale scaling plan](https://learn.microsoft.com/azure/virtual-desktop/autoscale-scaling-plan) |
+| Setup Assistant with modern authentication and Await final configuration are recommended for iPhones enrolled through Apple Business Manager | [Intune: Set up automated device enrollment for iOS/iPadOS](https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios) |
+| Turn off the Store application still lets Intune install Microsoft Store apps | [Windows: Configure access to the Microsoft Store app](https://learn.microsoft.com/windows/configuration/store/) |
+| Retention locations, and mailboxes need 10 MB of data before retention applies | [Microsoft Purview: Common settings for retention policies](https://learn.microsoft.com/purview/retention-settings) |
 
 The admin centres, the role checker and the terminal in the academy are simulations built from these sources. They show real setting names and real command syntax, but they do not cover every option, and nothing in the academy connects to a tenant or a device.
 

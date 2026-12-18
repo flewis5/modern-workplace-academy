@@ -5,13 +5,13 @@ Everything in the academy, as Markdown you can read on GitHub, print, or copy in
 | Document | What is in it |
 |---|---|
 | [Tutorial](tutorial.md) | The basics, the six guided lessons, and what to do at each level up to architect |
-| [Admin centre guide](admin-centre-guide.md) | All 22 simulated screens, setting by setting, with the answer and why |
+| [Admin centre guide](admin-centre-guide.md) | All 50 simulated screens, setting by setting, with the answer and why |
 | [Admin roles](admin-roles.md) | Least privilege: which role does which job, and a worked answer with PIM |
-| [Missions](missions.md) | 86 client briefs from service desk to architect |
+| [Missions](missions.md) | 148 client briefs from service desk to architect |
 | [Fault tickets](fault-tickets.md) | 50 real-world faults with the evidence, the cause and the fix |
 | [PowerShell](powershell.md) | 27 tasks with the answers, and cheat sheets |
 | [Runbooks](runbooks.md) | 16 day-to-day requests, admin centre steps and PowerShell |
 | [Handbook](handbook.md) | Admin centres, modules, logs, error codes, licensing, dates, playbooks, standards, tricks, glossary |
-| [Academy notes](academy.md) | 17 modules with quizzes |
+| [Academy notes](academy.md) | 50 modules with quizzes |
 | [Interview questions](interview-questions.md) | 56 questions with model answers |
 | [Sources](sources.md) | The Microsoft pages every fact was checked against |

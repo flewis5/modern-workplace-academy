@@ -28,26 +28,26 @@ Nothing in the academy connects to Microsoft 365, a tenant or a device. Every ad
 |---|---|
 | Tutorial | Five stages from no experience to architect, with the next step always at the top |
 | Basics | Twelve plain-English steps, each with something to try |
-| Identity, Devices, Apps, Updates, Collaboration, Security & data, Cloud PC & VDI | 22 simulated admin centre screens with real setting names, unsafe starting values, live checks, and real-world events to test what you built |
+| Identity, Devices, Apps, Updates, Collaboration, Security & data, Cloud PC & VDI | 50 simulated admin centre screens with real setting names, unsafe starting values, live checks, and real-world events to test what you built |
 | Admin roles | Least privilege with Microsoft Entra and Intune roles, administrative units, scope tags and PIM, starting from the mess a previous admin left |
 | PowerShell lab | 27 tasks with Microsoft Graph, Exchange Online, on-device tools, Intune, SharePoint and Teams, checked like a reviewer would |
 | Handbook | The searchable reference: admin centres, PowerShell modules, where the logs are, error codes, licensing, dates and retirements, troubleshooting playbooks, naming standards, tricks and a glossary |
 | Day to day | 16 runbooks for the requests that fill the week, with the admin centre steps and the PowerShell, and the rhythm of daily to yearly checks |
-| Missions | 86 client briefs at four levels, and 50 fault tickets with the evidence, the cause and the fix |
-| Academy | 17 short modules with an analogy, the points that matter and a quiz |
+| Missions | 148 client briefs at four levels, and 50 fault tickets with the evidence, the cause and the fix |
+| Academy | 50 short modules with an analogy, the points that matter and a quiz, from tickets and SLAs to Copilot readiness |
 | Interview prep | 56 questions from service desk to architect, with model answers and the words to mention |
 
 ### The admin centre simulations
 
 | Area | Screens |
 |---|---|
-| Identity | New starter (with a Temporary Access Pass), leaver, Conditional Access, authentication methods |
-| Devices | Windows Autopilot profile, Enrollment Status Page, compliance policy, device hardening (BitLocker, attack surface reduction, Windows LAPS), lost device |
-| Apps | Win32 app, Microsoft 365 Apps, app protection for personal phones, Intune remediation |
-| Updates | Update ring, feature update to Windows 11, version 26H2 |
-| Collaboration | Shared mailbox, SharePoint and OneDrive external sharing, Teams meeting policy |
-| Security and data | Data loss prevention, sensitivity label |
-| Cloud PC and VDI | Windows 365 provisioning policy, Azure Virtual Desktop host pool |
+| Identity | New starter (with a Temporary Access Pass), leaver, Conditional Access, authentication methods, guest access, self-service password reset, dynamic group, group-based licensing |
+| Devices | Windows Autopilot profile, Enrollment Status Page, compliance policy, device hardening (BitLocker, attack surface reduction, Windows LAPS), lost device, Autopilot device preparation, enrollment restrictions, iPhones through Apple Business Manager, OneDrive folder backup, Windows Hello for Business, Defender Antivirus, assignment filter |
+| Apps | Win32 app, Microsoft 365 Apps, app protection for personal phones, Intune remediation, Microsoft Store app, app upgrade with supersedence, Microsoft Edge |
+| Updates | Update ring, feature update to Windows 11, version 26H2, expedited updates and hotpatch, driver updates, Microsoft 365 Apps update channel |
+| Collaboration | Shared mailbox, distribution list, room mailbox, external email warning, outbound spam and forwarding, SharePoint and OneDrive external sharing, Teams meeting policy, Teams external access |
+| Security and data | Data loss prevention, sensitivity label, retention policy, audit search, Endpoint Privilege Management |
+| Cloud PC and VDI | Windows 365 provisioning policy, Azure Virtual Desktop host pool, FSLogix profile containers, Azure Virtual Desktop autoscale, Remote Help |
 
 Each screen starts on the kind of values a busy team leaves behind. Fix them against the brief, save, then play out real events: a new starter's first sign-in, a laptop left on a train, a booby-trapped document, Patch Tuesday, a forwarded meeting invite, sixty agents signing in at 8am.
 

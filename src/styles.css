@@ -867,7 +867,7 @@ pre.mini{font:12.5px/1.5 var(--mono);color:var(--ink);background:var(--bg2);bord
 
 /* ===== Modern Workplace Academy additions ===== */
 :root{--m365:light-dark(#c2410c,#fb923c);--exo:light-dark(#0369a1,#38bdf8);--spo:light-dark(#0f766e,#2dd4bf);--teams:light-dark(#5b5fc7,#a5a8f5);--purview:light-dark(#9d174d,#f472b6)}
-.pdot.entra{background:var(--entra)}.pdot.m365{background:var(--m365)}.pdot.intune{background:var(--gcp)}.pdot.exo{background:var(--exo)}.pdot.spo{background:var(--spo)}.pdot.teams{background:var(--teams)}.pdot.purview{background:var(--purview)}.pdot.azure{background:var(--azure)}
+.pdot.entra{background:var(--entra)}.pdot.m365{background:var(--m365)}.pdot.intune{background:var(--gcp)}.pdot.exo{background:var(--exo)}.pdot.spo{background:var(--spo)}.pdot.teams{background:var(--teams)}.pdot.purview{background:var(--purview)}.pdot.azure{background:var(--azure)}.pdot.defender{background:#8a4fc7}
 .conbar b{display:inline-flex;align-items:center;gap:7px}
 .mcard.lv-beginner{border-top-color:var(--ok)}.mcard.lv-engineer{border-top-color:var(--brand)}.mcard.lv-senior{border-top-color:var(--acc)}.mcard.lv-architect{border-top-color:var(--gcp)}
 .lvbar>div small{line-height:1.3}

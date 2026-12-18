@@ -6,7 +6,7 @@ const optName = (opts, v) => { const o = opts.find(x => x[0] === v); return o ? 
 const R = (lvl, title, lines) => ({ lvl, title, lines });
 const has = (a, v) => (a || []).includes(v);
 const lst = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-const CON_GROUPS = { identity: ['id-new', 'id-leaver', 'id-ca', 'id-mfa'], devices: ['dev-ap', 'dev-esp', 'dev-comp', 'dev-hard', 'dev-lost'], apps: ['app-w32', 'app-m365', 'app-mam', 'app-rem'], updates: ['upd-ring', 'upd-feat'], collab: ['col-shmbx', 'col-share', 'col-teams'], security: ['sec-dlp', 'sec-label'], euc: ['euc-w365', 'euc-avd'] };
+const CON_GROUPS = { identity: ['id-new', 'id-leaver', 'id-ca', 'id-mfa', 'id-guest', 'id-sspr', 'id-dyn', 'id-lic'], devices: ['dev-ap', 'dev-esp', 'dev-comp', 'dev-hard', 'dev-lost', 'dev-prep', 'dev-enrol', 'dev-ade', 'dev-kfm', 'dev-whfb', 'dev-av', 'dev-filter'], apps: ['app-w32', 'app-m365', 'app-mam', 'app-rem', 'app-store', 'app-super', 'app-edge'], updates: ['upd-ring', 'upd-feat', 'upd-hot', 'upd-drv', 'upd-office'], collab: ['col-shmbx', 'exo-dl', 'exo-room', 'exo-rule', 'exo-out', 'col-share', 'col-teams', 'col-ext'], security: ['sec-dlp', 'sec-label', 'sec-ret', 'sec-audit', 'sec-epm'], euc: ['euc-w365', 'euc-avd', 'euc-fsl', 'euc-scale', 'euc-rh'] };
 const CON_ALL = Object.values(CON_GROUPS).reduce((a, g) => a.concat(g), []);
 const conGroupOf = p => Object.keys(CON_GROUPS).find(g => CON_GROUPS[g].includes(p));
 const CON = {};

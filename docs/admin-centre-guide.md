@@ -106,6 +106,87 @@ _Microsoft Entra admin centre: Entra ID > Authentication methods > Policies._
 
 The tests after you save it: An attacker moves Tom's number to a new SIM; MFA fatigue: 20 prompts at 2am; Priya drops her phone in the canal; Sam forgets his password.
 
+### Guest access
+
+_Microsoft Entra admin centre: Entra ID > External Identities > External collaboration settings._
+
+**The brief:** The board has agreed to work in Teams with the partner firm at fabrikam.co.uk and the auditors at tailspin-audit.co.uk. Today anyone can invite anyone, guests can browse the whole directory, and nobody has looked at these settings since the tenant was created. Let staff invite guests from those two domains only, keep guests to what they are invited to, and close every other door.
+
+**On the job:** Guest requests arrive every week: a partner needs a channel, an auditor needs a folder. Get the tenant-wide settings right once and each request becomes a two-minute job instead of a risk assessment. Access reviews then remove the guests nobody needs any more.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Guest user access | Guest user access restrictions | Guest user access is restricted to properties and memberships of their own directory objects (most restrictive) | With member-level access a guest can list every user, group and device in your directory: a ready-made phishing list. The most restrictive setting still lets guests work in the teams, sites and apps they are invited to. |
+| Guest invite settings | Guest invite restrictions | Member users and users assigned to specific admin roles can invite guest users including guests with member permissions | Staff should be able to invite the partners the business has agreed. Guests should not be able to invite more guests, or access spreads with nobody in the company deciding. |
+| Guest invite settings | Self-service sign up | Not ticked: Enable guest self-service sign up via user flows | Self-service sign-up lets anyone with the link create their own guest account for apps you publish. It is for customer-facing apps, not for working with two named partners. |
+| Guest invite settings | Leaving your organization | Ticked: Allow external users to remove themselves from your organization | Guests can leave your directory themselves from My Account, which is what privacy law expects and saves a ticket. Their access goes when they leave. |
+| Collaboration restrictions | Collaboration restrictions | Allow invitations only to the specified domains (most restrictive) | An allow list means a mistyped or personal address cannot be invited by accident. When the business agrees a new partner, add its domain. A deny list only blocks what someone thought of. |
+| Collaboration restrictions | Target domains | fabrikam.co.uk; tailspin-audit.co.uk | The domains the list applies to. Personal email domains on an allow list defeat the point of having one. |
+
+The tests after you save it: A sales rep invites her contact at fabrikam.co.uk; Someone invites a personal Gmail address; A guest tries to list everyone in the company.
+
+### Password reset
+
+_Microsoft Entra admin centre: Entra ID > Password reset > Properties._
+
+**The brief:** Password resets are a third of the service desk's calls, and last month a caller talked a technician into resetting a director's password. Turn on self-service password reset for everyone with two methods, make people register at their next sign-in, tell them when their password changes, and write reset passwords back to on-premises Active Directory, because the company is still hybrid.
+
+**On the job:** A forgotten password is the most common call any desk takes, and the one most open to social engineering: a caller who knows a name and a manager can often talk their way into a reset. Self-service reset with strong methods removes both the cost and the risk.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Properties | Self service password reset enabled | All | Selected limits reset to one group, which is how you pilot it. All turns it on for everyone. Administrators always have self-service reset, with stricter rules, whatever this says. |
+| Authentication methods | Number of methods required to reset | 2 | With one method, whoever holds the phone can reset the password. With two, an attacker needs two things. This setting stays here; which methods count is set in the Authentication methods policy, since the legacy password reset method settings were retired on 30 September 2025. |
+| Authentication methods | Methods enabled in the Authentication methods policy | Microsoft Authenticator; Email to an alternate address | Microsoft Authenticator is the strongest method. Email to a personal address is a reasonable second one, because a thief needs the phone and the inbox. Security questions are the weakest: answers are guessed or found on social media, and admins cannot use them at all. |
+| Registration | Require users to register when signing in? | Yes | Nobody can reset with methods they never registered. Yes prompts people at their next sign-in, when it is easy, instead of on the morning they are locked out. |
+| Registration | Number of days before users are asked to re-confirm their authentication information | 180 | People change phones and email addresses. Asking every 180 days keeps the methods current. 0 means they are never asked again. |
+| Notifications | Notify users on password resets? | Yes | An email when the password changes tells the real person at once if someone else reset it. |
+| Notifications | Notify all admins when other admins reset their password? | Yes | An admin password reset is worth knowing about: it is one of the first things an attacker does with a stolen admin's phone. |
+| On-premises integration | Enable password write back for synced users | Yes | In a hybrid company the password lives in Active Directory. Without writeback a reset in the cloud is refused for synced users, and they still call the desk. Writeback is set up in Microsoft Entra Connect or Cloud Sync. |
+| On-premises integration | Allow users to unlock accounts without resetting their password | Yes | Most lockouts are a few wrong guesses, not a forgotten password. Unlocking is quicker and keeps the password they know. |
+
+The tests after you save it: Monday 08:10: Sam has forgotten his password; Someone steals Sam's phone; Sam is locked out after five wrong tries.
+
+### Dynamic group
+
+_Microsoft Entra admin centre: Entra ID > Groups > All groups > New group._
+
+**The brief:** Every Autopilot laptop registered with the group tag UK-Laptops needs the UK build policies. Today a technician adds laptops to the group by hand, and some are always missed. Create a security group with dynamic device membership that picks up every Autopilot device with that tag, and nothing else. Name it to the house standard and give it an owner.
+
+**On the job:** Groups decide who and what gets every policy, app and licence. Dynamic groups keep themselves up to date from attributes, which removes a whole class of "it never got the policy" tickets, as long as the rule is right and tested.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Group | Group type | Security | Device groups must be Security groups. Microsoft 365 groups are for people working together: they come with a mailbox, a SharePoint site and often a team. |
+| Group | Group name | DEV-UK-Autopilot-Laptops | A naming standard (DEV- for devices, USR- for people, LIC- for licences) says what a group is for before anyone opens it, and makes it easy to find in assignments. |
+| Group | Role assignment | Not ticked: Microsoft Entra roles can be assigned to the group | Role-assignable groups are for admin roles only. They cannot have dynamic membership, and the setting cannot be changed after the group is created. |
+| Group | Membership type | Dynamic Device | Assigned means someone adds members by hand. Dynamic Device evaluates a rule against device attributes and keeps the membership up to date by itself. Dynamic groups need Microsoft Entra ID P1. |
+| Dynamic membership rules | Rule syntax | (device.devicePhysicalIds -any (_ -eq "[OrderID]:UK-Laptops")) | Autopilot stores the group tag in the device's physical IDs as [OrderID]:tag, so this rule picks up exactly the laptops registered with that tag, even before they have a name. [ZTDid] matches every Autopilot device, and name or OS rules catch things you never meant to include. |
+| Dynamic membership rules | Validate Rules | Ticked: Validate the rule against sample devices before saving | Validate Rules tests the rule against devices you pick and shows whether each would be a member. A typo here can empty a group, and every policy assigned to it, within minutes. |
+| Owners and description | Owners | Workplace Services team (2 named engineers) | An owner is accountable for the group. Named owners from the team outlive any one person: when you leave, someone still knows why the group exists. |
+| Owners and description | Group description | All Autopilot laptops with group tag UK-Laptops. Used by the UK build policies. | One sentence on what the group is and what uses it saves the next engineer an afternoon of detective work. |
+
+The tests after you save it: A new laptop is registered with tag UK-Laptops; A Windows server is joined to Entra ID; A laptop is registered with another country's tag.
+
+### Group licensing
+
+_Microsoft Entra admin centre: Entra ID > Groups > LIC-M365-E3 > Licenses > Assignments._
+
+**The brief:** The company is moving from direct licences to group-based licensing. Assign Microsoft 365 E3 to LIC-M365-E3 with every service on except Viva Engage, which has not been launched. Before you save: the group must only hold people who need E3, members without a usage location need one, and the old direct licences must go once the group licence is active.
+
+**On the job:** Licences are money, and messy licensing is where it leaks: leavers still licensed, shared mailboxes holding paid licences, the wrong product on the wrong people. Group-based licensing makes the group the only thing anyone needs to change.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Group | Group | LIC-M365-E3 (security group, assigned, 218 members) | A dedicated licence group means membership means one thing: this person gets E3. Adding and removing people then has no side effects on email lists or Teams. |
+| Group | Members to keep in LIC-M365-E3 | 212 people in office roles | Shared mailboxes under 50 GB and room mailboxes need no licence. In a licence group they quietly take paid licences every month. |
+| Licences | Product | Microsoft 365 E3 | The brief is E3. E5 costs far more and those licences were bought for the security team. F3 is for frontline staff and has no desktop Office apps. |
+| Licences | Services (service plans) | Exchange Online (Plan 2); SharePoint Online (Plan 2); Microsoft 365 Apps for enterprise; Microsoft Intune | Each licence is a bundle of service plans. Turning one off in the group assignment turns it off for every member at once, and turning it back on later is a single change. |
+| Before you save | Members without a usage location (3) | Set their usage location to United Kingdom first | Group-based licensing falls back to the tenant's country for members with no usage location. That is only right if they work there: usage location decides which services can legally be offered. |
+| Before you save | Direct licences | Ticked: Remove the direct E3 assignments once the group licence shows as active | A person with the same licence directly and from a group uses one licence, not two. But the direct one stays behind when they leave the group: that is the licence nobody notices. |
+
+The tests after you save it: A new analyst is added to the group; Someone moves to a role without E3; The licence report at month end.
+
 Other ways to do it: **Microsoft Graph PowerShell**, Create, update and offboard users in bulk: New-MgUser, Update-MgUser, Revoke-MgUserSignInSession. **Lifecycle workflows**, Run joiner, mover and leaver tasks on HR dates (Microsoft Entra ID Governance). **HR-driven provisioning**, Creates, updates and disables accounts from the HR system. **Conditional Access What If and insights**, Test a policy against a pretend sign-in, and see report-only results across everyone. **Sign-in logs**, Every sign-in, with its MFA and Conditional Access result and an error code.
 
 ## Devices
@@ -233,6 +314,153 @@ _Microsoft Intune admin centre: Devices > All devices > CTS-5CG24 > Remote actio
 
 The tests after you save it: The finder opens the laptop and tries to sign in; A week later the laptop connects to Wi-Fi; Someone opens Outlook on the iPhone; Tom wants to work this afternoon.
 
+### Autopilot device preparation
+
+_Microsoft Intune admin centre: Devices > Enrollment > Windows > Device preparation policies > Create > User-driven._
+
+**The brief:** A new subsidiary of 40 people gets laptops from a retailer that cannot register hardware hashes. Use Windows Autopilot device preparation: Microsoft Entra joined, standard users, the essential apps and scripts installed before the desktop, a sensible timeout, and an error message with the service desk number. It must only affect the subsidiary.
+
+**On the job:** Device preparation is the newer Autopilot: no hardware hash, one policy, and only the apps and scripts you pick install during setup. It shines for new tenants, subsidiaries and Windows 365. Most failures trace back to the device group, so check that first.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Device group | Device group | DEV-APDP-Subsidiary (assigned security group, owner: Intune Provisioning Client) | During setup each device is added to this group, so the selected apps and scripts target it straight away. It must be an assigned security group owned by the Intune Provisioning Client service principal (app ID f1346770-5b25-470b-88bd-d5744ab7952c, sometimes shown as Intune Autopilot ConfidentialClient). Dynamic groups cannot be used. |
+| Configuration | User account type | Standard User | Standard User keeps people out of the local Administrators group. Admin rights make malware and mistakes far worse; use Endpoint Privilege Management for the odd elevation. |
+| Out-of-box experience | Minutes allowed before showing installation error | 60 | Long enough for the selected apps and scripts on home broadband. Too short and setup fails on slow connections; 60 is the default. |
+| Out-of-box experience | Custom error message | Setup could not finish. Call the service desk on 0161 496 0123 and quote the code on this screen. | People see this message when setup fails. The desk's number saves a confused hunt for help. |
+| Out-of-box experience | Allow users to skip setup after multiple attempts | No | Skipping lands people on a desktop without the security apps and settings. On a brand-new laptop it is better to fail clearly and fix it. |
+| Out-of-box experience | Show link to diagnostics | Yes | Lets people collect logs when setup fails, so the desk reads the cause instead of guessing. |
+| Apps and scripts | Allowed Applications (up to 25) | Microsoft 365 Apps for enterprise; Company Portal; Contoso VPN client | Only the apps selected here install during setup; everything else installs after the desktop appears. Pick the essentials, and assign each one to the device group too or it is skipped. |
+| Apps and scripts | Allowed Scripts (up to 10) | Set-RegionalSettings.ps1 (English (United Kingdom)); Remove-ConsumerApps.ps1 | Scripts that must run before the person signs in, such as language and region. Like apps, each must also be assigned to the device group. |
+| Assignments | Included groups (users) | USR-Subsidiary-All (40 people) | Device preparation policies are assigned to users. All users would change how every new laptop in the company is set up, not just the subsidiary's. |
+
+The tests after you save it: A new starter switches on her laptop at home; Setup runs on slow hotel Wi-Fi; A laptop in the main company is reset.
+
+### Enrollment restrictions
+
+_Microsoft Intune admin centre: Devices > Enrollment > Device platform restriction and Device limit restriction._
+
+**The brief:** Staff have been enrolling their own Windows PCs, a few old Android phones enrolled with the legacy device administrator mode, and one technician has 11 devices against his name. Company laptops come through Autopilot and company iPhones through Apple Business Manager, so block personal enrolment, block the legacy Android mode, and set a sensible device limit. Personal phones use Outlook and Teams with app protection instead.
+
+**On the job:** Enrollment restrictions are set once and then show up in tickets for years: "my new laptop says 80180014", "I cannot add my phone". Knowing exactly what each restriction blocks, and what counts as corporate, is how you answer those in a minute.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Windows | Windows (MDM): personally owned devices | Block | Block stops personal Windows PCs enrolling. Company devices still enrol, because Windows Autopilot, bulk enrollment, co-management, corporate identifiers and device enrollment manager accounts all count as corporate. Personal PCs still reach Microsoft 365 in the browser, where Conditional Access and app protection apply. |
+| iOS and Android | iOS/iPadOS: personally owned devices | Block | Company iPhones enrol through Apple automated device enrollment and count as corporate, so they are not affected. Personal iPhones use Outlook and Teams with app protection, which protects company data without managing someone's own phone. |
+| iOS and Android | Android Enterprise (work profile): personally owned devices | Block | The brief is app protection for personal phones. A work profile is a good option for companies that want it, but it is a decision to make on purpose, not a default left on. |
+| iOS and Android | Android device administrator | Block | Device administrator is Android's legacy management mode. Google deprecated it, and Intune ended support for it on devices with access to Google Mobile Services on 31 December 2024. Keep it blocked. |
+| Device limit | Device limit | 5 | How many devices one person can enrol. Five covers a laptop, a phone, a tablet and a spare. Fifteen is the maximum and lets old devices pile up against people's names. |
+| Device limit | Device enrollment manager | Ticked: Make the technician's enrolment account a device enrollment manager (DEM) for the loan pool | A device enrollment manager account can enrol up to 1,000 devices without raising the limit for everyone. Use a dedicated account for it, not someone's everyday account. |
+
+The tests after you save it: Someone enrols their home PC; A new Autopilot laptop is switched on; The technician enrols his twelfth loan laptop.
+
+### iPhones (ADE)
+
+_Microsoft Intune admin centre: Devices > Enrollment > Apple > Enrollment program tokens > Contoso ABM > Profiles > Create profile > iOS/iPadOS._
+
+**The brief:** Sixty iPhones for the sales team arrive through Apple Business Manager next week. Each belongs to one person. They must arrive supervised and locked into management, ask for the person's Microsoft Entra sign-in and MFA during setup, wait for the company's Wi-Fi, apps and restrictions before reaching the home screen, never pair with a home computer, and be named so the desk can find them.
+
+**On the job:** Company phones are bought through Apple Business Manager so they enrol themselves when switched on. The enrollment policy decides what that first five minutes looks like, and some of it, such as supervision, can only be set at setup: get it wrong and every phone needs wiping.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Management settings | User affinity | Enroll with User Device Affinity | Each sales rep has their own iPhone, so it belongs to a user: that brings Conditional Access, their own apps and their mailbox. Without affinity is for shared and kiosk devices. |
+| Management settings | Select where users must authenticate | Setup Assistant with modern authentication | Setup Assistant with modern authentication asks for the Entra sign-in and MFA during setup itself. With Just in Time registration the Company Portal app is no longer needed. Microsoft recommends it for every policy with user affinity. |
+| Management settings | Await final configuration | Ticked: Await final configuration | The phone waits on a locked screen until the most important policies (Wi-Fi, restrictions, certificates) are installed, so nobody reaches the home screen half set up. Microsoft recommends Yes. |
+| Management settings | Supervised | Yes | Supervision unlocks what a company phone needs: silent app installs, preventing app removal, more restrictions and single app mode. It can only be turned on when the phone is set up, so get it right now. |
+| Management settings | Locked enrollment | Yes | Locked enrollment hides the button in Settings that removes the management profile, so a phone cannot quietly leave management. |
+| Naming and pairing | Sync with computers | Deny All | Deny All stops the phone pairing with a home computer, which could back up or copy company data off it. |
+| Naming and pairing | Device name template | SALES-{{SERIAL}} | A template such as SALES-{{SERIAL}} names every phone the same way, so the desk finds it in seconds. Supervised devices only. |
+| Setup Assistant | Setup Assistant screens to hide | Siri; Screen Time; Apple Pay | Hiding screens people do not need makes setup quicker. Never hide Passcode: the passcode is what encrypts company data on the phone. Location Services is needed by maps and travel apps. |
+
+The tests after you save it: A sales rep switches on her new iPhone; Someone tries to remove management; She plugs it into her home Mac.
+
+### OneDrive folder backup
+
+_Microsoft Intune admin centre: Devices > Configuration > Create > Windows 10 and later > Settings catalog > OneDrive._
+
+**The brief:** A laptop died last month and three years of someone's Desktop went with it. Move everyone's Desktop, Documents and Pictures into OneDrive silently, sign OneDrive in with their Windows account, stop people moving the folders back, and stop small disks filling up. Roll it out to a pilot group first.
+
+**On the job:** Known Folder Move (now called OneDrive folder backup) is the cheapest backup a company will ever buy. The work is in the rollout: tell people first, pilot it, watch for huge files and odd file types, then go wide in waves.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Known folders | Silently move Windows known folders to OneDrive | Ticked: Silently move Windows known folders to OneDrive | Moves Desktop, Documents and Pictures into OneDrive without asking, so they are backed up and follow the person to a new laptop. It needs your tenant ID. |
+| Known folders | Tenant ID | 7f3b2c1a-9d4e-4b6f-8a2c-5e1d0f9b3c7a | The move only happens for accounts in this tenant. Copy the tenant ID from the overview page of the Microsoft Entra admin centre. |
+| Known folders | Folders to move | Desktop; Documents; Pictures | Desktop is where people actually keep things. Moving only Documents misses exactly the files that were lost. |
+| Known folders | Notification | Ticked: Show notification to users after folders have been redirected | A one-off notification tells people why their files now show cloud icons, which saves a wave of tickets. |
+| Known folders | Prevent moving folders back | Ticked: Prevent users from redirecting their Windows known folders to their PC | Without it, people can move the folders back to the laptop and lose the protection without anyone knowing. |
+| Sign-in and disk space | Silent sign-in | Ticked: Silently sign in users to the OneDrive sync app with their Windows credentials | Signs OneDrive in with the Windows account automatically, so the move happens without anyone opening OneDrive. |
+| Sign-in and disk space | Storage Sense: Cloud Content Dehydration Threshold | 30 days | Files On-Demand is always on in current OneDrive versions, so files can be online-only. Storage Sense goes further: files nobody has opened for 30 days go back to online-only, so small disks do not fill up. It needs Storage Sense allowed on the device. |
+| Assignments | Included groups | DEV-KFM-Pilot (25 devices), then everyone in waves | Moving folders on every laptop at once uploads every Desktop at once: it can saturate the office connection and surprises people. A pilot finds the problems, such as huge files and blocked file types, first. |
+
+The tests after you save it: A laptop dies on Friday afternoon; She signs in to a replacement laptop; Someone tries to move their Desktop back.
+
+### Windows Hello for Business
+
+_Microsoft Intune admin centre: Devices > Enrollment > Windows > Windows Hello for Business._
+
+**The brief:** The company is going passwordless on Windows. Turn on Windows Hello for Business for every new laptop, with the key held in the TPM, a PIN of at least 6 digits that never expires and has no complexity rules, face and fingerprint with enhanced anti-spoofing, and security keys for the hot desks.
+
+**On the job:** Windows Hello for Business replaces the Windows password with a PIN or biometric tied to that one laptop. It is the foundation of passwordless: the PIN never leaves the device, so a phished password stops mattering.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Windows Hello for Business | Configure Windows Hello for Business | Enabled | Enabled makes Windows set up Windows Hello for Business during setup on every new device. Not configured leaves it to Windows defaults, so some devices get it and some do not. Disabled turns it off. |
+| Windows Hello for Business | Use a Trusted Platform Module (TPM) | Required | Required means the key is created inside the TPM chip and cannot be copied off the laptop. Preferred falls back to a software key on devices without a working TPM. |
+| PIN rules | Minimum PIN length | 6 | A Windows Hello PIN only works on that one laptop, and the TPM locks it after repeated wrong guesses. Six digits is strong without being hard to remember. |
+| PIN rules | Lowercase, uppercase letters and special characters in PIN | Allowed | Complexity makes PINs harder to remember without making them much safer, because the TPM already limits guessing. Allowed lets people use letters if they want to. |
+| PIN rules | PIN expiration (days) | 0 | 0 means it never expires. The PIN is never sent anywhere, so forcing changes only pushes people to predictable PINs. |
+| Biometrics and security keys | Allow biometric authentication | Yes | Face and fingerprint are faster than a PIN, and the biometric data never leaves the laptop. |
+| Biometrics and security keys | Use enhanced anti-spoofing, when available | Yes | Windows Hello face sign-in uses infrared cameras, which a printed photo does not fool. Enhanced anti-spoofing adds a further liveness check on hardware that supports it. |
+| Biometrics and security keys | Use security keys for sign-in | Enabled | FIDO2 security keys let people sign in to any shared laptop with the key and its PIN, without setting up Windows Hello on each one. |
+
+The tests after you save it: A new laptop is set up; Someone watches her type her PIN; A colleague signs in at a hot desk.
+
+### Defender Antivirus
+
+_Microsoft Intune admin centre: Endpoint security > Antivirus > Create policy > Windows > Microsoft Defender Antivirus._
+
+**The brief:** An audit found real-time protection switched off on some laptops by an old "performance fix", cloud protection not configured, and local admins adding their own exclusions. Build the antivirus policy the auditor expects: real-time and cloud protection on with a high block level, potentially unwanted apps blocked, network protection blocking, a daily quick scan while laptops are awake, and only Intune deciding the exclusions.
+
+**On the job:** Microsoft Defender Antivirus is on every Windows device. The question is whether it is configured, and whether anyone can quietly switch parts of it off. Pair this policy with tamper protection, set in the Windows Security Experience profile, so nobody can.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Protection | Allow Realtime Monitoring | Allowed. Turns on and runs the real-time monitoring service. | Real-time protection scans files as they are opened and downloaded. Turning it off "for performance" removes the main defence. |
+| Protection | PUA Protection | PUA Protection on | Potentially unwanted apps are adware, toolbars, crypto miners and bundled installers: not quite malware, but nothing a company laptop should run. |
+| Protection | Enable Network Protection | Enabled (block mode) | Network protection blocks connections to known phishing and malware sites from any app, not just the browser. Audit mode only logs them. |
+| Cloud protection | Allow Cloud Protection | Allowed. Turns on Cloud Protection. | Cloud protection checks suspicious files against Microsoft's cloud in milliseconds and catches new malware that local signatures do not know yet. |
+| Cloud protection | Cloud Block Level | High | High blocks more unknown files while keeping false positives low. High Plus and Zero Tolerance block more, including legitimate unknown tools, so pilot them first. |
+| Cloud protection | Cloud Extended Timeout (seconds) | 50 | Lets Defender hold a suspicious file for up to 50 more seconds while the cloud decides. Most decisions take far less. |
+| Cloud protection | Submit Samples Consent | Send safe samples automatically | Cloud protection works best when Defender can send suspicious files for analysis. Safe samples leaves out files likely to contain personal data, such as documents. |
+| Scans | Scan Parameter | Quick scan | A daily quick scan checks the places malware hides. With real-time protection on, a daily full scan mostly slows laptops down. |
+| Scans | Schedule Quick Scan Time | 12:00 | Laptops are usually asleep at 2am. Midday, when they are on, works better: quick scans are light enough not to be noticed. |
+| Local changes | Disable Local Admin Merge | Disable Local Admin Merge | With local admin merge disabled, exclusions and settings made on the laptop itself are ignored, so only Intune's apply. A local admin cannot quietly exclude a folder. |
+
+The tests after you save it: Someone downloads brand-new malware; An app connects to a known phishing site; A local admin excludes C:\Tools.
+
+### Assignment filter
+
+_Microsoft Intune admin centre: Tenant administration > Filters > Create > Managed devices._
+
+**The brief:** A Surface firmware tool must install only on corporate Surface Laptops: never on personal devices, and never on the Dell meeting-room PCs. The app is assigned as Required to All devices. Create a Windows filter that matches corporate devices made by Microsoft Corporation whose model starts with Surface Laptop, check it against real devices, and use it to include only those devices.
+
+**On the job:** Filters narrow an assignment without building another group. They are evaluated when the device checks in, so they are fast, but they compare text exactly: one wrong word and an app silently installs nowhere, or everywhere.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Basics | Platform | Windows 10 and later | A filter belongs to one platform, and an assignment can only use filters for the same platform as the app. |
+| Basics | Filter name | FLT-WIN-Corp-SurfaceLaptop | Filters are reused across assignments, so a clear name (FLT-platform-what) saves someone guessing what filter1 does. |
+| Rules | Rule 1: ownership | device.deviceOwnership -eq "Corporate" | Ownership is set when a device enrols; Autopilot devices are Corporate. Matching on it keeps personal devices out whatever else they match. |
+| Rules | Rule 2: manufacturer | device.manufacturer -eq "Microsoft Corporation" | Filters compare text exactly. Surface devices report their manufacturer as "Microsoft Corporation", so "Microsoft" alone matches nothing. Check the value in the device's hardware properties before you trust a rule. |
+| Rules | Rule 3: model | device.model -startsWith "Surface Laptop" | Model names include the generation, such as "Surface Laptop 7". -eq needs the whole string to match; -startsWith matches every generation. |
+| Rules | Preview devices | Ticked: Preview the devices that match before saving | Preview lists the devices that match right now. A filter that matches nothing stops the app installing anywhere, and nothing tells you. |
+| Assignment | Filter mode in the app assignment (Required, All devices) | Include filtered devices in assignment | A filter sits on top of a group assignment. Include means only devices that match get the app. Exclude means every device except those. |
+
+The tests after you save it: A corporate Surface Laptop 7 checks in; A Dell meeting-room PC checks in; A personal Surface Laptop 6 checks in.
+
 Other ways to do it: **Windows Autopilot device preparation**, The newer Autopilot: Entra join only, no hardware hash, and the apps and scripts chosen in the policy. **Settings catalog**, Every Windows setting Intune can manage, searchable in one place. **Security baselines**, Microsoft's recommended settings for Windows, Edge and Defender as one policy you can tune. **Remote Help**, Secure screen sharing and control for the service desk, with Entra sign-in and logging. In Microsoft 365 E3 from July 2026. **Device query and reports**, Live answers from a device, plus compliance, encryption and inventory reports. Advanced Analytics is in E3 from July 2026.
 
 ## Apps
@@ -330,6 +558,63 @@ _Microsoft Intune admin centre: Devices > Scripts and remediations > Remediation
 
 The tests after you save it: The first run on the pilot; Read the device status report; Run it now on one laptop (Run remediation); Roll it out to all devices.
 
+### Store app
+
+_Microsoft Intune admin centre: Apps > Windows > Add > Microsoft Store app (new)._
+
+**The brief:** Deploy the Company Portal from the Microsoft Store to every Windows laptop, installed for the device so it is there before anyone signs in. At the same time, stop people browsing the Store for games, without breaking the apps Intune installs from it or the updates that keep them patched. An old policy forcing the private store is still assigned.
+
+**On the job:** The Microsoft Store app (new) type uses winget behind the scenes: no packaging, and the app updates itself. Most problems come from old Store policies left over from the retired Microsoft Store for Business.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| App information | App | Company Portal, publisher Microsoft Corporation (Store ID 9WZDNCRFJ3PZ) | Search the Store by name and check the publisher. The Store app type installs the real package with winget and keeps it updated. A web link only opens a website. |
+| App information | Installation behavior | System | System installs the app once for the device, before anyone signs in and for everyone who uses it. User installs it per person after they sign in. |
+| Assignments | Assignment | Required: All devices | Required installs it on every device without anyone asking. Available shows it in the Company Portal, which is a problem when the app is the Company Portal. |
+| Store access (settings catalog) | Turn off the Store application | Enabled | Enabled blocks the Store app, and Store installs through winget, for people. Built-in apps still update and Intune can still install Microsoft Store app (new) apps. |
+| Store access (settings catalog) | Require Private Store Only | Not configured | The private store belonged to the retired Microsoft Store for Business. Forcing it can make some Microsoft Store app (new) installs fail with 0x800704EC. Turn off the Store application instead. |
+| Store access (settings catalog) | Allow apps from the Microsoft app store to auto update | Allowed | Store apps update themselves, which is how they stay patched. Turning it off means the apps you deployed slowly go out of date. |
+
+The tests after you save it: A new laptop finishes enrolment; Someone opens the Store to install a game; A new Company Portal version is released.
+
+### App upgrade
+
+_Microsoft Intune admin centre: Apps > Windows > Northwind CRM 5.0 (Win32) > Properties._
+
+**The brief:** Northwind CRM 4.2 is on 900 laptops. Version 5.0 is packaged as its own Win32 app, and the vendor says it cannot install over 4.2: the old version must be removed first. Make 5.0 replace 4.2 automatically, detect 5.0 properly (both versions use the same crm.exe path), install the Visual C++ runtime it needs where it is missing, avoid forced restarts, and pilot it with IT before everyone.
+
+**On the job:** Upgrades are most of app work: a new version every few months for every app in the estate. Supersedence, detection rules and dependencies are what make them hands-off, and detection is where most "it says installed but it is not" tickets come from.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Program | Device restart behavior | Determine behavior based on return codes | A forced restart reboots laptops in the middle of the day. Let the return codes decide: 3010 means a soft restart is needed, and Windows then prompts people to restart. |
+| Detection rules | Detection rule | File version of C:\Program Files\Northwind\CRM\crm.exe is greater than or equal to 5.0.0 | Detection is how Intune decides whether 5.0 is installed. Both versions use the same crm.exe, so "file exists" is true on a 4.2 laptop and Intune never installs 5.0. Check the file version, or the MSI product code if it has one. |
+| Dependencies | Microsoft Visual C++ 2015-2022 Redistributable (x64): Automatically install | Yes | With Automatically install, Intune installs the runtime first if it is missing. With No, 5.0 only installs where the runtime is already present, and fails everywhere else. |
+| Supersedence | Superseded app | Northwind CRM 4.2 (Win32) | Supersedence tells Intune that 5.0 replaces 4.2. Devices with 4.2 are upgraded automatically, and 4.2 is no longer offered to new devices. |
+| Supersedence | Uninstall previous version | Yes | The vendor says 5.0 cannot install over 4.2, so Yes runs 4.2's uninstall command first. No is for installers that upgrade in place. |
+| Assignments | Assignment | Required: DEV-IT-Pilot first, then All devices a week later | A week on IT's own laptops finds the broken add-in or the missing runtime before 900 people do. Available would leave the security fixes in 5.0 to whoever goes looking. |
+
+The tests after you save it: The upgrade reaches a laptop with 4.2; A new laptop without the runtime is enrolled; It installs during a Teams meeting.
+
+### Microsoft Edge
+
+_Microsoft Intune admin centre: Devices > Configuration > Create > Windows 10 and later > Settings catalog > Microsoft Edge._
+
+**The brief:** Edge is the company browser and most attacks now start in it. Make SmartScreen block phishing and malware sites with no way to click past, stop passwords being saved in the browser (the company uses passkeys and a managed password manager), block every extension except an approved list, and make Edge always run as the person's work account.
+
+**On the job:** People live in the browser, so browser policy is security policy. Extensions that read every page and session cookies stolen from the browser are now among the most common ways into Microsoft 365.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| SmartScreen | Configure Microsoft Defender SmartScreen | Enabled | SmartScreen checks sites and downloads against Microsoft's lists of phishing and malware. Enabled also stops people switching it off. |
+| SmartScreen | Prevent bypassing Microsoft Defender SmartScreen prompts for sites | Enabled | Without it, a warning is just a button people click through. Enabled turns the warning into a block. |
+| Passwords and sign-in | Enable saving passwords to the password manager | Disabled | The company uses passkeys and a managed password manager. Passwords saved in the browser sit outside that, and are a favourite target for malware that steals browser data. |
+| Passwords and sign-in | Browser sign-in settings | Force users to sign-in to use the browser | Forcing sign-in means Edge always runs as the work profile, so Conditional Access, sync and these policies apply. On Entra joined devices it signs in with the Windows account automatically. |
+| Extensions | Control which extensions cannot be installed | * (block all extensions) | Extensions can read every page you visit, company apps included, and some are bought by criminals after they become popular. Block * and allow an approved list. |
+| Extensions | Allow specific extensions to be installed | Company password manager; Approved PDF editor | Only extensions on this list can be installed. Each one is reviewed for what it can read, and who publishes it, before it goes on. |
+
+The tests after you save it: Someone clicks a link in a phishing email; Someone installs a "free PDF converter" extension; Edge offers to save a password.
+
 Other ways to do it: **Microsoft Win32 Content Prep Tool**, IntuneWinAppUtil.exe wraps an installer and its files into an .intunewin package. **Enterprise App Management**, A catalogue of ready-packaged apps that Intune keeps up to date. In Microsoft 365 E5 from July 2026. **Microsoft Store app (new)**, Deploy Store apps, which then update themselves through winget. **PowerShell App Deployment Toolkit**, A free, open-source wrapper for awkward installers: close-app prompts, deferrals and logs. **flewis5/intune-remediations**, Everyday Intune remediation scripts explained in plain English, on GitHub.
 
 ## Updates
@@ -380,6 +665,63 @@ _Microsoft Intune admin centre: Devices > Windows > Windows updates > Feature up
 
 The tests after you save it: Group 1 is offered the upgrade; A laptop with an incompatible audio driver; Head office network on the first day; Read the feature update report.
 
+### Expedite and hotpatch
+
+_Microsoft Intune admin centre: Devices > Windows updates > Quality updates > Create._
+
+**The brief:** The December security update fixes a Windows vulnerability that is being exploited right now, and the normal rings would not reach everyone for another week. Expedite it to every Windows 11 device, with a restart enforced after one day, and watch the report until it is done. Separately, keep hotpatch on for the Enterprise laptops so normal monthly updates do not need a restart.
+
+**On the job:** Most months the rings do their job. Two or three times a year something is being exploited and waiting is not an option. Expediting is the emergency lane; hotpatch is what makes the normal lane painless.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Expedite policy | Expedite installation of quality updates if device OS version less than | 2026.12 B Security Updates for Windows 10 and later (8 December 2026) | Devices below this update install it as fast as possible, ignoring the ring's deferral. Pick the update that contains the fix: anything older leaves the hole open. |
+| Restart | Number of days to wait before restart is enforced | 1 | The fix only works after a restart. One day gives people a chance to restart at a good moment; 0 restarts as soon as it installs. |
+| Hotpatch | When available, apply without restarting the device ("hotpatch") | Allow | Hotpatch applies monthly security updates on eligible Windows 11 Enterprise devices (24H2 and later) without a restart, apart from the quarterly baseline months. It has been on by default since May 2026 for devices with no quality update policy; a policy that blocks it overrides that. |
+| Hotpatch | Virtualization-based security | Ticked: Virtualization-based security is turned on for these devices | Hotpatch only applies where virtualization-based security (VBS) is running. Without it, devices quietly fall back to normal updates that need a restart. |
+| Assignments | Included groups | DEV-Win11-All (every Windows 11 device) | Pilot rings are how normal updates are tested, but an exploited vulnerability does not wait for a pilot. Expedite to everyone and watch the report. |
+| Assignments | Follow-up | Ticked: Check the expedited update report daily until every device is done | Some devices are off, broken or out of disk space. The report shows who is still exposed so you can chase them. |
+
+The tests after you save it: A laptop on the November update checks in; The restart deadline arrives; February's security update arrives.
+
+### Driver updates
+
+_Microsoft Intune admin centre: Devices > Windows updates > Driver updates > Create profile._
+
+**The brief:** A touchpad driver from Windows Update broke 40 laptops last quarter. Take control of drivers for the broad ring: approve recommended drivers automatically but only after 7 days, so the pilot ring (which has its own profile) sees them first; keep every other driver and firmware for someone to review; and make sure devices send the data the policy needs.
+
+**On the job:** Drivers and firmware are where updates hurt most: a bad one stops a touchpad, a dock or Wi-Fi on a whole model at once. A driver policy turns "Windows Update decided" into "we decided, a week after the pilot".
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Settings | Approval method | Automatically approve all recommended driver updates | Recommended drivers are the ones Microsoft and the manufacturer think every matching device should have. Approving them automatically keeps devices current without someone clicking through a list every week. |
+| Settings | Make available after (days) | 7 | Recommended drivers are approved automatically but held back this many days, so the pilot ring, with 0 days, gets them a week earlier. |
+| Settings | Other drivers and firmware | Leave them in Needs review until someone tests them | Only recommended drivers are approved automatically. The rest, often firmware and optional drivers, need a decision: which is exactly where last quarter's touchpad driver came from. |
+| Data and devices | Windows data | Ticked: Enable features that require Windows diagnostic data in processor configuration (Tenant administration > Connectors and tokens > Windows data) | Driver management uses the Windows diagnostic data devices send to work out which drivers apply to them. Without the tenant setting the policy has nothing to show. |
+| Data and devices | Allow Telemetry (devices) | Required diagnostic data | Devices must send at least required diagnostic data or Windows Update cannot work out which drivers they need. |
+| Assignments | Included groups | DEV-Win11-Broad (the pilot ring has its own profile with 0 days) | Each ring gets its own profile: pilot at 0 days, broad at 7. Assigning this one to all devices puts the pilot on the same timetable as everyone. |
+
+The tests after you save it: A new recommended chipset driver is published; The touchpad driver comes back as an optional update; You open the driver update report.
+
+### Office updates
+
+_Microsoft Intune admin centre: Devices > Configuration > Create > Windows 10 and later > Settings catalog > Microsoft Office 2016 (Machine) > Updates._
+
+**The brief:** Office updates are a mess: some laptops are on Current Channel, some are a year behind, a few update from an old network share, and a feature update broke the finance add-in in the middle of month end. Put everyone on Monthly Enterprise Channel from Microsoft's CDN, keep automatic updates on and out of people's hands, and put IT and the add-in testers on Current Channel so they see changes a month early.
+
+**On the job:** Office updates matter twice: monthly security fixes, and features that change how people work. The channel decides how predictable that is, and a predictable date is what lets you test the add-ins finance cannot live without.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Updates | Enable Automatic Updates | Enabled | Automatic updates are how Office gets its monthly security fixes. Disabled freezes it on whatever version it has. |
+| Updates | Hide option to enable or disable updates | Enabled | Removes the Update Options button in the Office apps that lets people turn updates off. |
+| Updates | Hide update notifications | Disabled | Notifications warn people before Office closes to finish an update. Hiding them means apps close with no warning. |
+| Updates | Update Path | Not configured: updates come from the Office CDN | With no path, Office updates from Microsoft's CDN over the internet, which suits laptops that work from home. An old network share means laptops only update in the office, from files nobody maintains. |
+| Channel | Update Channel | Monthly Enterprise Channel | Monthly Enterprise Channel gets new features once a month, on the second Tuesday, so changes are predictable and add-ins can be tested. Current Channel can change at any time in the month. Semi-Annual Enterprise Channel holds features back for up to a year. |
+| Assignments | Testers | Ticked: Put IT and the add-in testers on Current Channel in a separate profile | Monthly Enterprise Channel gets the features Current Channel had the month before. A small group on Current Channel sees every change, and every add-in problem, a month before finance does. |
+
+The tests after you save it: Patch Tuesday: an Office security fix is released; Month end in Finance; A laptop that never comes into the office.
+
 Other ways to do it: **Windows Autopatch**, Microsoft runs the rings, deadlines and reports for Windows, drivers, Microsoft 365 Apps, Edge and Teams. Granular approval of quality updates from October 2026. **Hotpatch**, Monthly security updates that apply without a restart on eligible Windows 11 Enterprise devices. **Driver and firmware updates policy**, Approve, pause or decline drivers and firmware from Windows Update. **Windows quality and feature update reports**, Which devices are behind, and why.
 
 ## Collaboration
@@ -406,6 +748,86 @@ _Exchange admin centre: Recipients > Mailboxes > Add a shared mailbox._
 | Sent items and sign-in | Licence | No licence: under 50 GB, no archive or hold needed | A shared mailbox needs no licence up to 50 GB. It needs one for more space, an online archive or a litigation hold. |
 
 The tests after you save it: Ben replies to a supplier; Chloe opens Outlook the next morning; Someone tries to sign in as invoices@contoso.co.uk; The Finance audit: who can read it?.
+
+### Distribution list
+
+_Microsoft 365 admin centre: Teams & groups > Active teams & groups > Distribution list > Add a distribution list._
+
+**The brief:** Monitoring services and suppliers need one address, it-alerts@contoso.co.uk, that reaches the five infrastructure engineers and nobody else. The two infrastructure team leads should own it and manage who is on it. The services sending to it are outside the company.
+
+**On the job:** Group requests are daily work: a list for a team, an address for a supplier, a group for access. Choosing the right kind of group, and the one setting that lets outsiders email it, saves the follow-up ticket "nobody got my email".
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Basics | Group type | Distribution | A distribution list sends a copy to every member: exactly what alerts need. A Microsoft 365 group adds a mailbox, a SharePoint site and a calendar nobody will use. Mail-enabled security groups are for when the same group also grants access. |
+| Basics | Name | IT Alerts | The name people see in the address book. Use the same words as the address. |
+| Owners and members | Owners | Two infrastructure team leads | Owners manage the list. Team leads can change members themselves when people join and leave; a shared admin account is nobody's job, so every change becomes a ticket. |
+| Owners and members | Members | The 5 infrastructure engineers | Alerts are for the people who can act on them. Sending them to everyone trains everyone to ignore them. |
+| Settings | Email address | it-alerts@contoso.co.uk | Give suppliers an address on the company domain. The onmicrosoft.com address works, but looks like a phishing domain to anyone outside. |
+| Settings | Communication | Ticked: Allow people outside of my organization to send email to this distribution list | Distribution lists refuse email from outside the organisation by default. Monitoring services and suppliers are outside, so their alerts would bounce. |
+| Settings | Membership approval | Closed: Members can be added only by the group owners | Open lets anyone in the company add themselves and read every alert. Closed keeps membership with the owners. |
+
+The tests after you save it: A monitoring service emails an alert at 3am; Someone in Sales tries to add themselves; An engineer moves to another team.
+
+### Room mailbox
+
+_Microsoft 365 admin centre: Resources > Rooms & equipment > Add resource > Room._
+
+**The brief:** The new 12-seat boardroom on the 4th floor in London needs a room mailbox. People should book it from Outlook and get an answer in seconds, double bookings must be impossible, nobody should book it more than 90 days ahead or for more than 8 hours, and it must appear in Room Finder under "London rooms".
+
+**On the job:** Rooms are a steady trickle of requests, and when they go wrong it is visible: two meetings in one room, or a room nobody can find. A few settings decide whether the room runs itself or needs a person.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| General | Name | London 4.01 Boardroom (12) | Name rooms so people can tell them apart in Outlook: site, room number, a name and the capacity. |
+| General | Capacity | 12 | Capacity lets people filter Room Finder by size, so a 3-person meeting does not take the boardroom. |
+| Booking options | Auto accept meeting requests | Ticked: Auto accept meeting requests | With auto accept, the room answers in seconds: accepted if it is free, declined if not. Without it, every request waits for a delegate, such as reception, to approve it. |
+| Booking options | Allow conflicts | Not ticked: Allow conflicts | With conflicts allowed, two meetings can both be accepted for the same slot. Leave it off and the second request is declined automatically. |
+| Booking options | Booking window (days) | 90 | How far ahead the room can be booked. 180 days is the default; 90 stops people reserving every Monday for the next year. |
+| Booking options | Maximum duration (hours) | 8 | The longest single booking. Twenty-four hours lets someone hold the room all day and night "just in case". |
+| Room Finder | Room list | Ticked: Add the room to the "London rooms" room list | Room Finder in Outlook browses rooms by room list or, where rooms are set up in Microsoft Places, by building. A room in no list does not appear there. Room lists are added with Add-DistributionGroupMember. |
+
+The tests after you save it: A manager books it for Thursday from Outlook; Someone books the same slot a minute later; Someone searches Room Finder for a 10-seat room.
+
+### External email warning
+
+_Exchange admin centre: Mail flow > Rules > Add a rule > Apply disclaimers._
+
+**The brief:** Phishing emails pretending to be the CEO keep reaching Finance. The external warning rule has been in test mode for a week with clean results: finish it and switch it on. It should put a warning at the top of email from outside the company to people inside it, never on internal email, never lose a message it cannot change, and skip the payroll provider at fabrikam.co.uk, who emails all day.
+
+**On the job:** An external sender warning is one of the cheapest anti-phishing controls there is. Most of the skill is keeping it meaningful: if internal mail gets the banner too, people learn to ignore it within a week.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Conditions | Apply this rule if | The sender is located: Outside the organization | Only mail from outside needs the warning. A banner on everything is a banner nobody reads. |
+| Conditions | And | The recipient is located: Inside the organization | Limiting it to mail coming in to your people stops the banner being added to mail relayed back out. |
+| Conditions | Match sender address in message | Header or envelope | Header or envelope checks both the From address people see and the sender the mail system uses, so spoofed mail still counts as external. |
+| Action | Do the following: Apply a disclaimer to the message | Prepend a disclaimer | Prepend puts the warning at the top, where people read before they act. An appended warning sits below the signature, where nobody looks. |
+| Action | Disclaimer text | CAUTION: This email came from outside Contoso. Do not click links or open attachments unless you know the sender. | Short, plain and specific about what to do. Long warnings are skimmed. |
+| Action | Fallback action | Wrap | If the disclaimer cannot be inserted, such as in an encrypted message, Wrap attaches the original to a new message carrying the warning. Reject bounces it, so encrypted mail from clients never arrives. |
+| Exceptions | Except if | Ticked: The sender domain is fabrikam.co.uk (the payroll provider) | A trusted partner who emails all day can be excepted, which keeps the banner meaningful. Never except your own domain: attackers forge it. |
+| Rule settings | Rule mode | Enforce | Test modes log what the rule would do in the message trace and change nothing. After a week of clean results, Enforce switches it on. |
+
+The tests after you save it: A fake "CEO" email arrives from a look-alike domain; The real CEO emails Finance; A client sends an encrypted email.
+
+### Outbound spam and forwarding
+
+_Microsoft Defender portal: Email & collaboration > Policies & rules > Threat policies > Anti-spam > Anti-spam outbound policy (Default)._
+
+**The brief:** A compromised mailbox sent 9,000 phishing emails overnight, and an inbox rule had been forwarding the finance director's mail to a Gmail address for a month. Block automatic forwarding to outside addresses, set Microsoft's Standard sending limits so a compromised account is stopped fast and stays stopped until checked, and make sure the security team hears at once.
+
+**On the job:** Account compromise is the most common Microsoft 365 incident. The attacker's first moves are nearly always the same: a forwarding rule to read mail quietly, then a mass phishing run from a trusted address. This policy is where you stop both.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Forwarding rules | Automatic forwarding rules | Off - Forwarding is disabled | External forwarding is how attackers read a mailbox for months, and how data quietly leaves with leavers. Off blocks it for everyone; if the business needs it for a few mailboxes, allow them in a separate custom policy. Automatic - System-controlled currently blocks it too, but Off makes it your decision. |
+| Protection settings | External message limit (per hour) | 500 | The most messages one person can send outside the company in an hour. 0 means the service maximums, which let a compromised mailbox send thousands first. 500 is Microsoft's Standard recommendation. |
+| Protection settings | Internal message limit (per hour) | 1000 | Attackers also phish inside the company from a trusted address. 1,000 an hour is the Standard recommendation. |
+| Protection settings | Daily message limit | 1000 | A cap across the whole day, so a slow, steady run is caught too. |
+| Protection settings | Restriction placed on users who reach the message limit | Restrict the user from sending mail | Restricting the user until an admin releases them keeps a compromised mailbox stopped while you investigate, instead of starting again at midnight. |
+| Notifications | Notify these users and groups if a sender is blocked due to sending outbound spam | Ticked: Notify secops@contoso.co.uk | The security team needs to know at once: a blocked sender almost always means a compromised account that needs a password reset and a session revoke. |
+
+The tests after you save it: An attacker adds a rule forwarding mail to Gmail; A compromised mailbox starts a phishing run; The account has been cleaned up.
 
 ### External sharing
 
@@ -449,6 +871,25 @@ _Microsoft Teams admin centre: Meetings > Meeting policies > Global (Org-wide de
 | Recording and transcription | Transcription | Ticked: On | Transcripts make meetings searchable and accessible, and power the meeting recap. |
 
 The tests after you save it: A forwarded invite reaches a stranger; A client without Teams joins from a browser; Someone dials in ten minutes early; Six months later: the recordings.
+
+### Teams external access
+
+_Microsoft Teams admin centre: External collaboration > External access > Organization settings._
+
+**The brief:** Anyone in any organisation, and anyone with a personal Teams account, can chat with your people, and last week a fake "supplier" on a brand-new tenant talked Finance into changing bank details. Allow chat and calls only with the partner firm at fabrikam.co.uk and the auditors at tailspin-audit.co.uk, stop personal Teams accounts reaching your people, block trial-only tenants, and let the security team block domains from the Defender portal.
+
+**On the job:** Teams chat phishing has grown fast because people trust chat more than email. External access is the setting that decides who can start that chat in the first place.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| External domains | Teams and Skype for Business users in external organizations | Allow only specific external domains | Allow all means anyone with a Microsoft 365 tenant, including an attacker who made one this morning, can chat with your people. An allow list limits chat and calls to the organisations you actually work with. |
+| External domains | Domains | fabrikam.co.uk; tailspin-audit.co.uk | The domains the list applies to. Federation works only when both organisations allow each other, so tell the partner to add your domain too. |
+| Unmanaged Teams accounts | People in my organization can communicate with unmanaged Teams accounts | Off | Unmanaged accounts are personal Teams accounts with no organisation behind them, created in minutes under any name. Unless the business needs them, turn this off. |
+| Unmanaged Teams accounts | Who can start | Not ticked: External users with Teams accounts not managed by an organization can contact users in my organization | This lets strangers start the conversation. Turned off, only your people can start chats with personal accounts. |
+| Trial tenants and security | Communication with Teams trial-only tenants | Blocked | Attackers set up free trial tenants to send convincing chats. Blocking trial-only tenants closes that route. In PowerShell: Set-CsTenantFederationConfiguration -ExternalAccessWithTrialTenants Blocked. |
+| Trial tenants and security | Security team | Ticked: Allow my security team to manage blocked domains and blocked users | Lets the security team block domains and addresses for Teams from the Tenant Allow/Block List in the Microsoft Defender portal, where they already block email. |
+
+The tests after you save it: A colleague at fabrikam.co.uk starts a chat; A "supplier" on a new trial tenant messages Finance; Someone on a personal Teams account messages the CEO.
 
 Other ways to do it: **Exchange Online PowerShell**, Mailbox permissions, message trace with Get-MessageTraceV2, and mail flow. **SharePoint Online Management Shell**, Tenant and site sharing settings: Set-SPOTenant and Set-SPOSite. **Microsoft Teams PowerShell**, Meeting, messaging and calling policies: Set-CsTeamsMeetingPolicy and Grant-CsTeamsMeetingPolicy. **Retention policies**, Keep or delete content for a set time across Exchange, SharePoint, OneDrive and Teams.
 
@@ -502,6 +943,66 @@ _Microsoft Purview portal: Information protection > Sensitivity labels > Create 
 | Publish | Justification | Ticked: Users must provide a justification to remove a label or lower its classification | Downgrades are recorded with a reason, which deters casual removal and helps investigations. |
 
 The tests after you save it: A Confidential budget is emailed to a personal Gmail; Two people edit the file together; A leaver opens a downloaded copy three weeks later; Someone types a card number into a new document.
+
+### Retention policy
+
+_Microsoft Purview portal: Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy._
+
+**The brief:** Legal want all email and OneDrive files kept for 7 years from when they were created, then deleted automatically, for everyone, including shared mailboxes. Nothing may be deleted early, even if someone empties their Deleted Items. Teams chats get their own policy later: a static policy cannot mix them with mail and files.
+
+**On the job:** Retention is a legal decision that you implement. Get it wrong one way and evidence disappears; get it wrong the other way and you keep everything for ever, which is a risk and a cost of its own. Mailboxes need at least 10 MB of data before retention applies to them.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Locations | Locations to apply the policy | Exchange mailboxes; OneDrive accounts | Legal asked for email and OneDrive. Teams chats need a separate policy when you use static scopes, so they cannot be in this one. Shared and room mailboxes are covered by the Exchange mailboxes location. |
+| Locations | Exchange mailboxes: included | All mailboxes | All mailboxes includes every new mailbox automatically, shared mailboxes included. A hand-picked list goes out of date the day someone joins. |
+| Retention settings | Retention settings | Retain items for a specific period | Retaining for a period keeps everything, even if people delete it, then removes it at the end. "Only delete" removes old items but does nothing to stop people deleting things early. |
+| Retention settings | Retention period | 7 years | Legal set 7 years. Shorter breaks the legal requirement; longer keeps data the company has no reason to hold. |
+| Retention settings | Start the retention period based on | When items were created | Legal's rule counts from creation. Counting from the last change restarts the clock every time a file is edited, so some files are kept far longer than 7 years. |
+| Retention settings | At the end of the retention period | Delete items automatically | Deleting automatically at 7 years is what Legal asked for. Data kept past its time is more to search, more to hand over in a dispute, and more to lose in a breach. |
+
+The tests after you save it: Someone deletes an email and empties Deleted Items; Legal need an email from four years ago; An email turns 7 years old.
+
+### Audit search
+
+_Microsoft Purview portal: Solutions > Audit > Search._
+
+**The brief:** On Monday morning the "Year end" folder on the Finance site was gone. Get the work back first, then find out who deleted it and when. It happened some time last week. HR will need the evidence. The Finance manager is sure it was Tom Hughes.
+
+**On the job:** "Who deleted it?" and "who shared it?" are weekly questions. The audit log answers them, if you search the right window, the right activity and the right place, and do not decide the answer before you look.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| First things first | Recover the work | Ticked: Restore the folder from the site's recycle bin before investigating | SharePoint keeps deleted items in the recycle bins for 93 days. Get Finance working again first, then find out who did it. |
+| Date and time range | Date and time range | Last Monday to this Monday | Search the window when it happened, with a day either side. Too narrow misses it; too wide is slow and buries the answer. Audit (Standard) keeps records for 180 days. |
+| Activities and location | Activities - friendly names | Deleted file; Deleted folder | Search for the deletion itself. Accessed file returns thousands of records and none of them answer the question. |
+| Activities and location | File, folder, or site | https://contoso.sharepoint.com/sites/Finance | Limiting the search to the site makes it faster and more precise. |
+| Users | Users |  | Leave it empty: you do not know who did it yet. Putting the suspect in the Users box only finds evidence for what you already believe. |
+| Name and export | Search name | Finance Year end folder deletion | Named searches are kept, so you can find this one again when HR ask next month. |
+| Name and export | Export | Ticked: Export the results to CSV for HR | An export is evidence HR can keep with the case. Screenshots are not. |
+
+The tests after you save it: The results come back; HR ask for the evidence; Finance ask where their files are.
+
+### Endpoint Privilege Management
+
+_Microsoft Intune admin centre: Endpoint security > Endpoint Privilege Management > Create policy > Windows._
+
+**The brief:** Local admin rights were removed from everyone last month, and the desk is flooded with "please install this" calls. Turn on Endpoint Privilege Management: anything without a rule needs the service desk to approve it, every elevation is reported, and the 30 developers can run the approved Visual Studio installer elevated after confirming and giving a reason. Match the installer by its file hash, not its name.
+
+**On the job:** Removing local admin rights is one of the most effective security changes there is, and one of the most unpopular. Endpoint Privilege Management is what makes it stick: people get the elevation they need, on your terms, with a record.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Elevation settings policy | Endpoint Privilege Management | Enabled | Enabled installs the EPM client on the device. Without it, standard users have no way to elevate at all. |
+| Elevation settings policy | Default elevation response | Require support approval | The default applies to every file with no rule. Require user confirmation lets anyone elevate anything with a click, which is local admin by another name. Microsoft recommends Require support approval or Deny all requests. |
+| Elevation settings policy | Send elevation data for reporting | Yes | Reporting shows who elevated what, and which apps people keep asking for, which is how you write the next rules. |
+| Elevation settings policy | Reporting scope | Diagnostic data and all endpoint elevations | All endpoint elevations includes ones EPM did not handle, such as an admin using Run as administrator. That is how you find the apps people still elevate the old way. |
+| Elevation rule: Visual Studio installer | Elevation type | User confirmed | User confirmed elevates after the person confirms and, if you choose, gives a reason and signs in. Automatic elevates silently, which suits trusted tools that run all the time, not an installer. |
+| Elevation rule: Visual Studio installer | Validation | Business justification; Windows authentication | A business justification records why. Windows authentication proves the person at the keyboard is the signed-in user. |
+| Elevation rule: Visual Studio installer | File detection | File hash of the approved vs_setup.exe, with its publisher certificate | A rule that only checks the name elevates any file called vs_setup.exe, malware included. File hash rules are the strongest kind, and a hash is required for automatic rules. |
+| Assignments | Elevation rule assigned to | DEV-Developers (30 laptops) | Only the developers need Visual Studio. Assigning the rule everywhere lets anyone elevate it. |
+
+The tests after you save it: A developer runs the Visual Studio installer; Someone tries to install a game; Malware named vs_setup.exe tries to run.
 
 Other ways to do it: **Content explorer and activity explorer**, Where sensitive data is, and what people do with it. **Insider Risk Management**, Spots risky patterns, such as a leaver downloading thousands of files. **Microsoft Defender for Cloud Apps**, Session controls and app discovery, such as blocking downloads on unmanaged devices. **Data Security Posture Management**, Reports on overshared data, including what Microsoft 365 Copilot can reach.
 
@@ -562,6 +1063,73 @@ _Microsoft Azure portal: Azure Virtual Desktop > Host pools > Create a host pool
 | Profiles and scaling | Start VM on Connect | Ticked: Yes | If someone connects when every host is off, one starts for them. |
 
 The tests after you save it: 08:00: sixty agents sign in; Next day: an agent lands on a different host; 02:00: nobody is working; Patch Tuesday for the hosts.
+
+### FSLogix profiles
+
+_Microsoft Intune admin centre: Devices > Configuration > Create > Windows 10 and later > Settings catalog > FSLogix > Profile Containers._
+
+**The brief:** The call centre's pooled Azure Virtual Desktop hosts need FSLogix profile containers on the Azure Files share \\contosoprofiles.file.core.windows.net\profiles. Turn containers on with dynamic 30 GB VHDX disks, name the folders so people can be found, clear leftover local profiles, never let anyone sign in on a temporary profile, and give people permission on the share.
+
+**On the job:** In pooled virtual desktops people land on a different host every day, so the profile has to follow them. FSLogix keeps each profile in a virtual disk on a file share; most "my settings are gone" calls trace back to the container not attaching.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Profile Containers | Enabled | Enabled | Turns profile containers on. Without it, every sign-in builds a fresh local profile on whichever host people land on. |
+| Profile Containers | VHD Locations | \\contosoprofiles.file.core.windows.net\profiles | The SMB path to the Azure Files share that holds the containers. A share on a session host disappears when that host is rebuilt or deleted. |
+| Profile Containers | Flip Flop Profile Directory Name | Enabled | Names each folder username_SID instead of SID_username, so you can find someone's profile by name in the share. |
+| Container disk | Volume Type (VHD or VHDX) | VHDX | VHDX supports bigger disks and copes better with interrupted writes. VHD is the legacy format. |
+| Container disk | Is Dynamic (VHD) | Enabled | A dynamic disk only uses the space its contents need, up to the size limit, which keeps storage costs down. |
+| Container disk | Size In MBs | 30000 | The largest a container can grow. 30,000 MB is the FSLogix default and suits Outlook's cached mail and Teams. |
+| Sign-in protection | Delete Local Profile When VHD Should Apply | Enabled | If a local profile already exists on the host, the container may not attach. Deleting the local copy makes sure the container is used. It deletes that local profile, so only use it on pooled hosts. |
+| Sign-in protection | Prevent Login With Temp Profile | Enabled | If the container cannot attach, Windows can sign people in on a temporary profile that is thrown away at sign-out, with their day's work. This blocks the sign-in instead, so the problem is reported rather than work lost. |
+| Sign-in protection | Prevent Login With Failure | Enabled | Blocks sign-in when FSLogix itself hits an error, for the same reason: a clear failure is better than silent data loss. |
+| Share permissions | Azure RBAC on the file share | Ticked: Users: Storage File Data SMB Share Contributor. Admins: Storage File Data SMB Share Elevated Contributor | With identity-based access to Azure Files (Microsoft Entra Kerberos for Entra joined hosts), people need the Contributor role to create and use their own container. Admins need Elevated Contributor to set folder permissions. |
+
+The tests after you save it: An agent signs in for her first shift; Next morning she lands on a different host; The storage account is unreachable for ten minutes.
+
+### AVD autoscale
+
+_Microsoft Azure portal: Azure Virtual Desktop > Scaling plans > Create._
+
+**The brief:** The call centre's pooled host pool has 20 session hosts running 24 hours a day, and the bill is mostly nights and weekends. Create a weekday scaling plan in London time: hosts warm before the 08:00 shift, sign-ins spread out in the morning, late sessions packed onto as few hosts as possible in the evening, people warned and signed out 30 minutes before idle hosts switch off, and two hosts left running overnight for the out-of-hours team.
+
+**On the job:** Virtual desktops are paid for by the hour, so autoscale is the biggest cost lever in EUC. The trade-off is always the same: switch off as much as you can, without anyone waiting for a host or losing work.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Basics and permissions | Permissions | Ticked: Assign Desktop Virtualization Power On Off Contributor to the Azure Virtual Desktop service principal on the subscription | Autoscale switches VMs on and off on your behalf, so the Azure Virtual Desktop service principal needs this role on the subscription. Without it the plan saves happily and does nothing. |
+| Basics and permissions | Time zone | (UTC+00:00) Dublin, Edinburgh, Lisbon, London | Schedules run in this time zone. Using UTC means the schedule drifts from the working day whenever the clocks change. |
+| Ramp-up | Ramp-up: start time | 07:00 | Start ramp-up an hour before people arrive, so hosts are running when the 08:00 shift signs in. |
+| Ramp-up | Ramp-up: load balancing algorithm | Breadth-first | Breadth-first spreads the morning's sign-ins across the hosts that are on, so nobody lands on a crowded host. |
+| Ramp-up | Ramp-up: minimum percentage of hosts (%) | 20 | The share of hosts started for the beginning of the day. 100% means nothing is ever switched off; 20% warms enough for the first arrivals, and autoscale adds more as the capacity threshold is reached. |
+| Ramp-up | Ramp-up: capacity threshold (%) | 60 | When used capacity passes this percentage, autoscale starts another host. 60% leaves headroom for the morning rush; 90% starts hosts too late. |
+| Ramp-down | Ramp-down: load balancing algorithm | Depth-first | Depth-first fills the hosts that are still on, so the others empty and can be switched off. |
+| Ramp-down | Ramp-down: minimum percentage of hosts (%) | 10 | The share of hosts left running after ramp-down, through the night. 10% of 20 keeps two on for the out-of-hours team; at 0%, the first late call waits minutes for a host to start. |
+| Ramp-down | Ramp-down: force logoff users | Yes | With Yes, hosts being drained warn their users, then sign them out after the delay so the host can switch off. Forced sign-out only happens in ramp-down, and never on the last host. |
+| Ramp-down | Delay time before logging out users and shutting down VMs (min) | 30 | Time between the warning and the sign-out. Thirty minutes is enough to save and finish a call. |
+| Ramp-down | Notification message | This desktop closes in 30 minutes. Save your work and sign out. | The message people see before they are signed out. Say how long they have and what to do. |
+
+The tests after you save it: 08:00: 300 agents sign in; 18:30: twelve people are still signed in; 02:00: the out-of-hours team takes a call.
+
+### Remote Help
+
+_Microsoft Intune admin centre: Tenant administration > Remote Help > Settings._
+
+**The brief:** The service desk uses a free screen-sharing tool with no sign-in and no logs. Replace it with Remote Help: turn it on for enrolled devices only, keep chat, give the desk the Help Desk Operator role scoped to the UK devices with no unattended access, require MFA for helpers with Conditional Access, and deploy the app to every Windows laptop before anyone needs it.
+
+**On the job:** Remote support is the service desk's most-used tool and an attacker's favourite disguise: "This is IT, I just need to connect." Remote Help ties every session to a signed-in helper and a signed-in user, inside your tenant, with a log.
+
+| Page | Setting | Set it to | Why |
+|---|---|---|---|
+| Settings | Enable Remote Help | Enabled | Remote Help is off by default for every tenant. Enabled lets helpers and sharers sign in to it with their Entra accounts. |
+| Settings | Allow Remote Help to unenrolled devices | Disabled | Unenrolled devices give the helper less information and limited auditing. Keep Remote Help to devices Intune manages, where compliance is shown before the session starts. |
+| Settings | Disable chat | No | Chat lets the helper and the person type to each other during a session, which helps in a noisy office or on a call. It is on unless you disable it. |
+| Permissions | Role for the service desk | Help Desk Operator (Intune), scope tag: UK | Help Desk Operator includes every Remote Help permission. Scoped to the UK devices, the desk can help everyone in its region and nobody else. |
+| Permissions | Unattended control | Not ticked: Add a custom role with unattended control for the desk | Unattended control connects without anyone accepting, for devices nobody is sitting at. The desk helps people who are there, so leave it out. |
+| Conditional Access | Conditional Access | Ticked: Require MFA for helpers using Remote Help | Remote Help supports Conditional Access, so you can require MFA, or a compliant device, for the people who connect to other people's screens. |
+| App deployment | Remote Help app | Required: All Windows devices (Win32 app from aka.ms/downloadremotehelp) | Both the helper and the person need the app. Deploying it in advance means a session starts in seconds, not after a download and an admin prompt the person cannot answer. |
+
+The tests after you save it: Someone in London calls: Excel keeps crashing; A helper tries to connect to a laptop in another region; A helper's password is phished.
 
 Other ways to do it: **Windows App**, One client for Windows 365, Azure Virtual Desktop and Microsoft Dev Box, on Windows, Mac, iOS, Android and the web. **Windows 365 Boot and Switch**, Boot a PC straight into its Cloud PC, or switch between local and cloud from Task View. **Azure Virtual Desktop Insights**, Connection reliability, sign-in times and host performance in Azure Monitor. **Azure Compute Gallery**, Store and version golden images, then build session hosts from them.
 

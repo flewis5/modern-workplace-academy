@@ -43,7 +43,7 @@ const CON_SUB_END = 'Each screen follows the admin centre\'s own pages and setti
 const PORTALS = {
   entra: ['Microsoft Entra admin centre', 'entra.microsoft.com'], m365: ['Microsoft 365 admin centre', 'admin.microsoft.com'], intune: ['Microsoft Intune admin centre', 'intune.microsoft.com'],
   exo: ['Exchange admin centre', 'admin.exchange.microsoft.com'], spo: ['SharePoint admin centre', '{tenant}-admin.sharepoint.com'], teams: ['Microsoft Teams admin centre', 'admin.teams.microsoft.com'],
-  purview: ['Microsoft Purview portal', 'purview.microsoft.com'], azure: ['Microsoft Azure portal', 'portal.azure.com']
+  purview: ['Microsoft Purview portal', 'purview.microsoft.com'], defender: ['Microsoft Defender portal', 'security.microsoft.com'], azure: ['Microsoft Azure portal', 'portal.azure.com']
 };
 function conView(g) {
   const p = curP(); const P = CON[p]; const secs = P.secs; const i = secOf(p); const sec = secs[i][0]; const f = cForm(p); const iss = conIssues(p); const G = GROUP_TEXT[g];
