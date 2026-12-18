@@ -1,0 +1,16 @@
+Copyright (c) 2026 Pitch & Create Limited, trading as 8/24 Elite IT Services.
+All rights reserved.
+
+You may view this repository and use the academy, the documents and the scripts for your own learning
+and your own work. No other licence is granted. You may not copy, modify, redistribute, sublicense,
+rebrand or sell any part of it, including the academy page, the documents and the scripts, without
+written permission from Pitch & Create Limited.
+
+The scripts create and change real user accounts, mailboxes, group memberships, licences and
+authentication methods in Microsoft 365. They are provided "as is", without warranty of any kind.
+Read them, run them in a test tenant first, and use -WhatIf where offered. You are responsible for
+how and where you run them.
+
+Microsoft, Microsoft 365, Entra, Intune, Windows, Exchange, SharePoint, OneDrive, Teams, Defender,
+Purview and Azure are trademarks of Microsoft. This project is independent and not affiliated with
+or endorsed by Microsoft.

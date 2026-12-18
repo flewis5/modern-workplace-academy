@@ -1,0 +1,24 @@
+# Never commit keys, tokens, passwords or exported credentials
+*.pem
+*.pfx
+*.p12
+*.key
+*.cer
+.env
+*.publishsettings
+credentials.json
+*secret*
+*token*.txt
+# Reports the scripts write can hold names and email addresses
+*.csv
+
+# Working notes and tests stay out of the repository
+PLAN*.md
+tests/
+node_modules/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+# Text files are normalised; images are binary
+*.ps1 text
+*.md text
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.py text eol=lf
+*.png binary
