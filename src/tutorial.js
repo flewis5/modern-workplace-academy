@@ -20,10 +20,12 @@ function tutStages() {
   const tix = l => TICKETS.filter(x => x.level === l).map(x => mk(loc(x.title), TK_PROV[x.prov] + ' ticket', S.tickets[x.id] === 'solved', 'tutTicket', `data-t="${x.id}"`));
   const clis = l => CLI_TASKS.filter(x => x.level === l).map(x => mk(loc(x.t), 'PowerShell: ' + CLI_AREAS.find(a => a[0] === x.area)[1], S.cli.done[x.id], 'tutCli', `data-t="${x.id}"`));
   const ivs = l => IVQ.filter(q => q.level === l).map(q => mk(loc(q.q), q.topic + ': answer out loud, then mark it', S.iv[q.id] === 'know', 'tutIv', `data-i="${q.id}"`));
+  const vids = l => EXPLAINERS.filter(x => x.level === l).map(x => mk(x.title, 'Explainer video, ' + vClock(vidLen(vidById('x:' + x.id))) + ' with captions', vS().watched['x:' + x.id], 'vGo', `data-id="x:${x.id}"`));
   const G = (h, items, more) => ({ h, items, more });
   const zero = { k: 'zero', groups: [G('Learn the words', [mk('Basics: twelve short steps', 'Modern Workplace in plain English, with something to try at every step', S.done.basics, 'tab', 'data-t="basics"')]),
+    G('Watch first', vids('Beginner'), { a: 'tab', attrs: 'data-t="videos"', t: 'Open Videos' }),
     G('Follow a lesson', LESSONS.map(m => mk('Lesson ' + m.n + ': ' + loc(m.title), loc(m.story).split('. ')[0].replace(/\.?$/, '.'), S.missionsDone[m.id], 'startMission', `data-m="${m.id}"`)))] };
-  const levels = LEVELS.map(l => ({ k: l, groups: [G('Read', mods(l), { a: 'tab', attrs: 'data-t="academy"', t: 'Open the academy' }), G('Build', miss(l), { a: 'tutLevel', attrs: `data-l="${l}"`, t: 'See all in Missions' }), G('Fix', tix(l), { a: 'tutLevel', attrs: `data-l="${l}"`, t: 'See all in Missions' }), G('Type', clis(l), { a: 'tab', attrs: 'data-t="cli"', t: 'Open the PowerShell lab' })]
+  const levels = LEVELS.map(l => ({ k: l, groups: [G('Read', mods(l), { a: 'tab', attrs: 'data-t="academy"', t: 'Open the academy' }), G('Watch', l === 'Beginner' ? [] : vids(l), { a: 'tab', attrs: 'data-t="videos"', t: 'Open Videos' }), G('Build', miss(l), { a: 'tutLevel', attrs: `data-l="${l}"`, t: 'See all in Missions' }), G('Fix', tix(l), { a: 'tutLevel', attrs: `data-l="${l}"`, t: 'See all in Missions' }), G('Type', clis(l), { a: 'tab', attrs: 'data-t="cli"', t: 'Open the PowerShell lab' })]
     .concat(l === 'Engineer' ? [G('Run the day to day', RUNBOOKS.map(r => mk(r.t, r.when, rbDone(r), 'tutRb', `data-r="${r.id}"`)), { a: 'tab', attrs: 'data-t="daily"', t: 'Open Day to day' })] : [])
     .concat(l === 'Senior' ? [G('Least privilege', [mk('The admin roles lab: every job possible, no risks left', 'Admin roles tab', S.done.roles, 'tab', 'data-t="roles"')])] : [])
     .concat([G('Prove it in an interview', ivs(l), { a: 'tab', attrs: 'data-t="interview"', t: 'Open Interview prep' })])

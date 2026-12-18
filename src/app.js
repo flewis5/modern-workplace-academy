@@ -128,7 +128,7 @@ function progress() {
 }
 
 // ================= SHELL =================
-const TABS = [['start', 'Start here'], ['tutorial', 'Tutorial'], ['basics', 'Basics'], ['identity', 'Identity'], ['devices', 'Devices'], ['apps', 'Apps'], ['updates', 'Updates'], ['collab', 'Collaboration'], ['security', 'Security & data'], ['euc', 'Cloud PC & VDI'], ['roles', 'Admin roles'], ['cli', 'PowerShell lab'], ['handbook', 'Handbook'], ['daily', 'Day to day'], ['missions', 'Missions'], ['academy', 'Academy'], ['interview', 'Interview prep']];
+const TABS = [['start', 'Start here'], ['tutorial', 'Tutorial'], ['basics', 'Basics'], ['videos', 'Videos'], ['identity', 'Identity'], ['devices', 'Devices'], ['apps', 'Apps'], ['updates', 'Updates'], ['collab', 'Collaboration'], ['security', 'Security & data'], ['euc', 'Cloud PC & VDI'], ['roles', 'Admin roles'], ['cli', 'PowerShell lab'], ['handbook', 'Handbook'], ['daily', 'Day to day'], ['missions', 'Missions'], ['academy', 'Academy'], ['interview', 'Interview prep']];
 const TAB_SHORT = { start: 'Start', interview: 'Interviews', security: 'Security', euc: 'Cloud PC', cli: 'PowerShell' };
 const VIEWS = {};
 const after = [];
@@ -216,7 +216,7 @@ function ticketView(t) {
   return `<section class="block panel mbrief" id="ticket"><div class="bhead"><div><span class="muted">${esc(TK_PROV[t.prov])} ticket, ${esc(t.level)}</span><h2 style="margin-top:4px">${esc(loc(t.title))}</h2></div><button class="b ghost sm" data-a="closeTicket">Close</button></div>
     <p>${esc(loc(t.ticket))}</p><h3>Evidence</h3><div class="evidence">${esc(loc(t.evidence))}</div>
     <fieldset class="quiz" style="margin-top:12px"><legend>${esc(loc(t.q))}</legend>${t.opts.map((o, i) => `<button class="qo ${st != null ? (i === t.a ? 'right' : i === st ? 'wrong' : '') : ''}" data-a="pickTicket" data-t="${t.id}" data-i="${i}" ${st != null ? 'disabled' : ''}>${esc(loc(o))}</button>`).join('')}
-    ${st != null ? `<p class="why"><b>${st === t.a ? 'Correct.' : 'Not quite.'}</b> ${esc(loc(t.why))}</p><h3>In the admin centre</h3><p>${esc(loc(t.fix.portal))}</p><div class="codehead"><b>In PowerShell or on the device</b><button class="b sm" data-a="copy" data-c="${esc(loc(t.fix.cli))}">${icon('copy')} Copy</button></div><pre>${esc(loc(t.fix.cli))}</pre>${st !== t.a ? '<button class="b sm" data-a="retryTicket" data-t="' + t.id + '">Try again</button>' : ''}` : ''}</fieldset></section>`;
+    ${st != null ? `<p class="why"><b>${st === t.a ? 'Correct.' : 'Not quite.'}</b> ${esc(loc(t.why))}</p><p><button class="b sm" data-a="vGo" data-id="f:${t.id}">${icon('play')} Watch the fix-it video</button></p><h3>In the admin centre</h3><p>${esc(loc(t.fix.portal))}</p><div class="codehead"><b>In PowerShell or on the device</b><button class="b sm" data-a="copy" data-c="${esc(loc(t.fix.cli))}">${icon('copy')} Copy</button></div><pre>${esc(loc(t.fix.cli))}</pre>${st !== t.a ? '<button class="b sm" data-a="retryTicket" data-t="' + t.id + '">Try again</button>' : ''}` : ''}</fieldset></section>`;
 }
 // Only what a mission uses is reset, so starting one never wipes work elsewhere.
 function applyMissionState(st, m) {
@@ -236,7 +236,7 @@ VIEWS.academy = () => {
   return `<div class="page">
     <div class="bhead"><div><h1>Academy</h1><p class="sub">${MD.length} short modules, from your first day to architect level: an analogy, the points that matter at work and in interviews, and a quick quiz.</p></div><span class="pill info">${MD.filter(modDone).length} of ${MD.length} quizzes passed</span></div>
     <div class="mods">${MD.map((x, i) => `<button class="mod ${x.id === m.id ? 'on' : ''} ${modDone(x) ? 'done' : ''}" data-a="mod" data-m="${x.id}"><span class="mn">${modDone(x) ? '✓' : i + 1}</span><span><b>${esc(loc(x.title))}</b><small>${esc(x.stage)}, ${x.mins} min read</small></span></button>`).join('')}</div>
-    <section class="block panel reader" style="margin-top:16px"><small class="muted">${esc(m.stage)} module</small><h2 style="margin-top:2px">${esc(loc(m.title))}</h2><p class="lede" style="font-size:16.5px">${esc(loc(m.intro))}</p>
+    <section class="block panel reader" style="margin-top:16px"><small class="muted">${esc(m.stage)} module</small><h2 style="margin-top:2px">${esc(loc(m.title))}</h2><p class="lede" style="font-size:16.5px">${esc(loc(m.intro))}</p>${vidForModule(m.id)}
       <p class="like"><b>Think of it like this.</b> ${esc(loc(m.like))}</p>
       <ul class="points" style="margin-top:14px">${m.points.map(p => `<li>${esc(loc(p))}</li>`).join('')}</ul>
       <h3>Quick quiz</h3>${m.quiz.map((q, qi) => { const k = m.id + ':' + qi; const ans = S.quiz[k]; return `<fieldset class="quiz"><legend>${esc(loc(q.q))}</legend>${q.o.map((o, i) => `<button class="qo ${ans != null ? (i === q.a ? 'right' : i === ans ? 'wrong' : '') : ''}" data-a="quiz" data-k="${k}" data-i="${i}" ${ans != null ? 'disabled' : ''}>${esc(loc(o))}</button>`).join('')}${ans != null ? `<p class="why"><b>${ans === q.a ? 'Right.' : 'Not quite.'}</b> ${esc(loc(q.why))}</p>${ans !== q.a ? `<button class="b sm" data-a="quizReset" data-k="${k}">Try again</button>` : ''}` : ''}</fieldset>`; }).join('')}

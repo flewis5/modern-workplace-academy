@@ -6,7 +6,7 @@ Every simulated screen, setting by setting: the value the brief needs, and why. 
 
 ## Identity
 
-Microsoft Entra ID is where every sign-in starts. Create a new starter properly, close every door when someone leaves, make MFA the rule with Conditional Access, and move people to sign-in methods that cannot be phished.
+Microsoft Entra ID is where every sign-in starts. Create a new starter properly, close every door when someone leaves, make MFA the rule with Conditional Access, move people to sign-in methods that cannot be phished, and get guests, password resets, dynamic groups and licensing right.
 
 ### New starter
 
@@ -191,7 +191,7 @@ Other ways to do it: **Microsoft Graph PowerShell**, Create, update and offboard
 
 ## Devices
 
-Microsoft Intune builds, secures and supports the laptops. Set up Windows Autopilot so a laptop ships straight to someone's home, hold them on the Enrollment Status Page until it is ready, define compliance, harden the build and handle a lost device.
+Microsoft Intune builds, secures and supports the devices. Set up Windows Autopilot and device preparation, control enrolment, bring in iPhones through Apple Business Manager, define compliance, harden the build with Defender and Windows Hello, back up folders to OneDrive, target with filters and handle a lost device.
 
 ### Autopilot profile
 
@@ -465,7 +465,7 @@ Other ways to do it: **Windows Autopilot device preparation**, The newer Autopil
 
 ## Apps
 
-Package a Win32 app properly, deploy Microsoft 365 Apps, protect company data on personal phones with app protection, and let Remediations find and fix common faults before anyone calls.
+Package a Win32 app properly and upgrade it safely, deploy Microsoft 365 Apps and Store apps, lock down Edge, protect company data on personal phones with app protection, and let Remediations find and fix common faults before anyone calls.
 
 ### Win32 app
 
@@ -619,7 +619,7 @@ Other ways to do it: **Microsoft Win32 Content Prep Tool**, IntuneWinAppUtil.exe
 
 ## Updates
 
-Every month Microsoft releases security updates and every year a new Windows 11 version. Build update rings so a bad update reaches a few people first, with deadlines so nobody stays unpatched, and move the estate to the next Windows version in waves.
+Every month Microsoft releases security updates and every year a new Windows 11 version. Build update rings so a bad update reaches a few people first, expedite the urgent ones, keep drivers and Office on a timetable, and move the estate to the next Windows version in waves.
 
 ### Update ring
 
@@ -726,7 +726,7 @@ Other ways to do it: **Windows Autopatch**, Microsoft runs the rings, deadlines 
 
 ## Collaboration
 
-Exchange Online, SharePoint, OneDrive and Teams are where people work all day, and where most tickets come from. Set up a shared mailbox properly, control external sharing, and stop strangers walking into meetings.
+Exchange Online, SharePoint, OneDrive and Teams are where people work all day, and where most tickets come from. Set up mailboxes, lists and rooms properly, stop forwarding and phishing at the mail layer, control external sharing, and decide who can chat and meet with your people.
 
 ### Shared mailbox
 
@@ -895,7 +895,7 @@ Other ways to do it: **Exchange Online PowerShell**, Mailbox permissions, messag
 
 ## Security & data
 
-Microsoft Purview protects the data itself. Stop personal and card data leaving with data loss prevention, and encrypt what matters with a sensitivity label that travels with the file.
+Microsoft Purview protects the data itself. Stop personal and card data leaving with data loss prevention, encrypt what matters with sensitivity labels, keep what the law requires with retention, investigate with the audit log, and remove local admin rights with Endpoint Privilege Management.
 
 ### Data loss prevention
 
@@ -1008,7 +1008,7 @@ Other ways to do it: **Content explorer and activity explorer**, Where sensitive
 
 ## Cloud PC & VDI
 
-End-user computing is more than laptops. Give contractors a Windows 365 Cloud PC they reach from any device, and build an Azure Virtual Desktop host pool that a call centre shares in shifts.
+End-user computing is more than laptops. Give contractors a Windows 365 Cloud PC, build an Azure Virtual Desktop host pool a call centre shares in shifts, make profiles follow people with FSLogix, cut the bill with autoscale, and support it all with Remote Help.
 
 ### Windows 365 Cloud PC
 

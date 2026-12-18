@@ -61,7 +61,7 @@ function conView(g) {
   return `<div class="page">${missionBar()}
     <div class="bhead"><div><h1>${esc(G.h1)}</h1><p class="sub">${esc(loc(G.sub))} ${esc(CON_SUB_END)}</p></div></div>
     <div class="seg conpick" role="group" aria-label="Screen">${groupProds(g).map(x => `<button class="${p === x ? 'on' : ''}" data-a="cProv" data-p="${x}"><span class="pdot ${CON[x].portal}"></span> ${esc(CON[x].label)}${S.done['con:' + x] ? ' ✓' : ''}</button>`).join('')}</div>
-    <div class="status info" style="margin-top:12px"><b>The brief:</b> ${esc(loc(P.brief))}</div>
+    <div class="status info" style="margin-top:12px"><b>The brief:</b> ${esc(loc(P.brief))}<div class="row" style="margin-top:8px"><button class="b sm" data-a="vGo" data-id="w:${p}">${icon('play')} Watch the walkthrough</button></div></div>
     <div class="con"><div class="conbar"><b><span class="pdot ${P.portal}"></span> ${esc(PT[0])}</b><span class="crumb">${esc(loc(P.crumb))}</span><span class="pill info sim">Simulation: not connected</span></div>${body}</div>
     ${P.day ? `<section class="block" style="margin-top:22px"><h2>When this lands on your desk</h2><p class="sub">${esc(loc(P.day))}</p></section>` : ''}
     <section class="block" style="margin-top:22px"><h2>Other ways to do it</h2><p class="sub">The admin centre is the best way to learn. At scale, teams also use these.</p>

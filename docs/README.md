@@ -5,6 +5,7 @@ Everything in the academy, as Markdown you can read on GitHub, print, or copy in
 | Document | What is in it |
 |---|---|
 | [Tutorial](tutorial.md) | The basics, the six guided lessons, and what to do at each level up to architect |
+| [Video tutorials](videos.md) | All 110 videos with their chapters, and the transcript of every explainer |
 | [Admin centre guide](admin-centre-guide.md) | All 50 simulated screens, setting by setting, with the answer and why |
 | [Admin roles](admin-roles.md) | Least privilege: which role does which job, and a worked answer with PIM |
 | [Missions](missions.md) | 148 client briefs from service desk to architect |

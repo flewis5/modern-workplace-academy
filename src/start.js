@@ -3,13 +3,14 @@
 const START_TABS = [
   ['tutorial', 'Tutorial', 'Five stages from no experience to architect, with the next step always at the top.'],
   ['basics', 'Basics', 'Twelve plain-English steps with something to try in each.'],
-  ['identity', 'Identity', 'New starters, leavers, Conditional Access and sign-in methods in Microsoft Entra.'],
-  ['devices', 'Devices', 'Autopilot, the Enrollment Status Page, compliance, hardening and a lost laptop in Intune.'],
-  ['apps', 'Apps', 'Win32 packaging, Microsoft 365 Apps, app protection for personal phones, and remediations.'],
-  ['updates', 'Updates', 'Update rings, deadlines and the move to Windows 11 26H2.'],
-  ['collab', 'Collaboration', 'Shared mailboxes, external sharing and Teams meeting policies.'],
-  ['security', 'Security & data', 'Data loss prevention and sensitivity labels in Purview.'],
-  ['euc', 'Cloud PC & VDI', 'Windows 365 Cloud PCs and an Azure Virtual Desktop host pool.'],
+  ['videos', 'Videos', 'Video tutorials with captions and a voice-over: explainers, a walkthrough of every admin centre screen and a fix-it video for every fault ticket.'],
+  ['identity', 'Identity', 'New starters, leavers, Conditional Access, sign-in methods, guests, password reset, dynamic groups and licensing in Microsoft Entra.'],
+  ['devices', 'Devices', 'Autopilot and device preparation, enrolment, iPhones, compliance, hardening, Defender, Windows Hello, OneDrive backup and filters in Intune.'],
+  ['apps', 'Apps', 'Win32 packaging and upgrades, Microsoft 365 Apps, Store apps, Edge, app protection for personal phones, and remediations.'],
+  ['updates', 'Updates', 'Update rings, Windows 11 26H2, expedited updates and hotpatch, drivers and Office update channels.'],
+  ['collab', 'Collaboration', 'Shared mailboxes, distribution lists, rooms, mail flow rules, outbound spam, external sharing and Teams policies.'],
+  ['security', 'Security & data', 'Data loss prevention, sensitivity labels, retention, audit searches and Endpoint Privilege Management.'],
+  ['euc', 'Cloud PC & VDI', 'Windows 365, Azure Virtual Desktop, FSLogix profiles, autoscale and Remote Help.'],
   ['roles', 'Admin roles', 'Least privilege with Entra and Intune roles, administrative units and PIM.'],
   ['cli', 'PowerShell lab', 'Graph, Exchange, device and Intune commands, checked as you type them.'],
   ['handbook', 'Handbook', 'The searchable reference: portals, modules, logs, error codes, licensing, dates and more.'],
@@ -27,7 +28,7 @@ const START_LEVELS = [
 ];
 VIEWS.start = () => {
   const st = tutStages(); const nx = tutNext(st); const pc = progress();
-  const counts = [[CON_ALL.length, 'admin centre simulations'], [MISSIONS.length, 'client missions'], [TICKETS.length, 'fault tickets'], [CLI_TASKS.length, 'PowerShell tasks'], [MODULES.length, 'academy modules'], [IVQ.length, 'interview questions'], [RUNBOOKS.length, 'runbooks'], [HB.reduce((n, s) => n + s.rows.length, 0), 'handbook entries']];
+  const counts = [[CON_ALL.length, 'admin centre simulations'], [MISSIONS.length, 'client missions'], [TICKETS.length, 'fault tickets'], [CLI_TASKS.length, 'PowerShell tasks'], [MODULES.length, 'academy modules'], [vidList().length, 'video tutorials'], [IVQ.length, 'interview questions'], [RUNBOOKS.length, 'runbooks'], [HB.reduce((n, s) => n + s.rows.length, 0), 'handbook entries']];
   return `<div class="page">
     <section class="hero"><div class="herotext"><span class="kicker">8/24 Elite IT Services</span><h1>Modern Workplace Academy</h1>
       <p class="lede">Learn, practise and look up everything a Modern Workplace or EUC engineer does: from your first week on the service desk to designing the whole Microsoft 365 estate. Real setting names, real-world scenarios, and a handbook to keep open while you work.</p>

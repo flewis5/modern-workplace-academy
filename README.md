@@ -2,15 +2,17 @@
 
 An interactive academy and day-to-day handbook for **Modern Workplace and end-user computing (EUC) engineers** who run Microsoft 365: from someone with no IT experience, through the service desk, to engineer, senior and architect.
 
-Practise the real jobs in simulated admin centres with the real setting names, work through client missions and real-world fault tickets, type PowerShell that is checked as you go, and keep the searchable handbook open while you work.
+Practise the real jobs in 50 simulated admin centres with the real setting names, watch 110 video tutorials, work through client missions and real-world fault tickets, type PowerShell that is checked as you go, and keep the searchable handbook open while you work.
 
 ![The start page](docs/img/start.png)
 
 ## Open it
 
-Download or clone the repository and open `index.html` in any modern browser. It is one self-contained page: no server, no sign-in, no install. Progress is saved in your browser.
+**Use it online: [flewis5.github.io/modern-workplace-academy](https://flewis5.github.io/modern-workplace-academy/)**
 
-Nothing in the academy connects to Microsoft 365, a tenant or a device. Every admin centre, the role checker and the PowerShell terminal are simulations built from Microsoft's documentation.
+Or download or clone the repository and open `index.html` in any modern browser. It is one self-contained page: no server, no sign-in, no install. Progress is saved in your browser.
+
+Nothing in the academy connects to Microsoft 365, a tenant or a device. Every admin centre, the role checker, the PowerShell terminal and the videos are simulations built from Microsoft's documentation.
 
 ## Who it is for
 
@@ -28,6 +30,7 @@ Nothing in the academy connects to Microsoft 365, a tenant or a device. Every ad
 |---|---|
 | Tutorial | Five stages from no experience to architect, with the next step always at the top |
 | Basics | Twelve plain-English steps, each with something to try |
+| Videos | 110 video tutorials that play in the page: 10 explainers, a walkthrough of every admin centre screen and a fix-it video for every fault ticket, with chapters, captions, a transcript and an optional voice-over |
 | Identity, Devices, Apps, Updates, Collaboration, Security & data, Cloud PC & VDI | 50 simulated admin centre screens with real setting names, unsafe starting values, live checks, and real-world events to test what you built |
 | Admin roles | Least privilege with Microsoft Entra and Intune roles, administrative units, scope tags and PIM, starting from the mess a previous admin left |
 | PowerShell lab | 27 tasks with Microsoft Graph, Exchange Online, on-device tools, Intune, SharePoint and Teams, checked like a reviewer would |
@@ -53,6 +56,18 @@ Each screen starts on the kind of values a busy team leaves behind. Fix them aga
 
 ![An admin centre screen](docs/img/screen.png)
 
+## Video tutorials
+
+The Videos tab plays 110 tutorials right inside the academy, so they work offline and on GitHub Pages with nothing to stream:
+
+- **10 explainers** draw the big ideas step by step: a day in the life, how a sign-in works, joiners and leavers, Autopilot from box to desk, how an update reaches a laptop, app protection on personal phones, PIM, labels and DLP, Zero Trust, and Cloud PC or virtual desktop.
+- **50 walkthroughs**, one for every admin centre screen. Watch the cursor open the real pages, change each unsafe setting to the right one, and hear why, while the checks turn green. Then press Try it yourself.
+- **50 fix-it videos**, one for every fault ticket: the ticket, the evidence, a pause to choose the cause, the answer, and the fix in the admin centre and in PowerShell.
+
+Every video has chapters, captions you can switch off, a full transcript, speeds from 0.75x to 1.5x, and an optional voice-over read by your device's own text to speech (UK or US English to match the academy). The [video list and transcripts](docs/videos.md) are in the docs too.
+
+![A walkthrough video](docs/img/videos.png)
+
 ## Use it as your handbook
 
 Working already? Search the Handbook tab for an error code, a log path, a cmdlet or a licence question: the search also finds the fault tickets and runbooks that mention it. The handbook and the runbooks both download as Markdown.
@@ -76,7 +91,7 @@ python3 build.py
 
 ## Accuracy
 
-Product facts were checked against Microsoft's documentation on 18 December 2026, including the June 2026 retirement of "Require approved client app", Windows 11, version 26H2, the July 2026 changes to Microsoft 365 E3 and E5, Get-MessageTraceV2, and the end of December 2026 change to SMTP AUTH basic authentication. The sources are listed in the Academy tab and in [docs/sources.md](docs/sources.md). Microsoft 365 changes every month: check the current page before you rely on a detail for a client.
+Product facts were checked against Microsoft's documentation on 18 December 2026, including the June 2026 retirement of "Require approved client app", Windows 11, version 26H2, the July 2026 changes to Microsoft 365 E3 and E5, hotpatch on by default since May 2026, the 25-app limit in Autopilot device preparation, Get-MessageTraceV2, and the end of December 2026 change to SMTP AUTH basic authentication. The sources are listed in the Academy tab and in [docs/sources.md](docs/sources.md). Microsoft 365 changes every month: check the current page before you rely on a detail for a client.
 
 ## Licence
 
