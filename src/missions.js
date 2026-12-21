@@ -2,21 +2,23 @@
 // The mission engine and the six guided lessons.
 // Checks: conOk p (nothing red), conRules p (every rule green), conf p key 'a|b', conHas p key v, conNot p key v, conMin p key n, conMax p key n, conLen p key n,
 // conFld p key (no issue on that field), conMade p (saved or created), roleOk (no serious risk), roleClean (no risk at all), roleJob who, roleAll,
-// roleHas who role, roleNot who role, roleAt who role scope, roleType who role type, roleSet key value, cli taskId. The last item of each check is its text.
+// roleHas who role, roleNot who role, roleAt who role scope, roleType who role type, roleSet key value, cli taskId, ime caseId (an IME lab case closed). The last item of each check is its text.
 const mCons = m => m.cons || (m.con ? [m.con] : []);
 function missionState(m, which) {
   const s = m.setup || {}; const cons = mCons(m);
   const conForm = (p, o) => Object.assign(o && o.base === 'rec' ? conRec(p) : conDefaults(p), JSON.parse(JSON.stringify((o && o.set) || {})));
   const sc = s.cons || (m.con ? { [m.con]: s.con } : {});
-  const st = { con: Object.fromEntries(cons.map(p => [p, conForm(p, sc[p])])), made: {}, roles: null, cli: {} };
+  const st = { con: Object.fromEntries(cons.map(p => [p, conForm(p, sc[p])])), made: {}, roles: null, cli: {}, ime: {} };
   if (m.roles) st.roles = Object.assign(rolesFresh(), { b: copyB(s.b || ROLES_START), set: Object.assign({}, RSET_DEF, s.set) });
   (m.cli || []).forEach(id => { st.cli[id] = false; });
+  (m.ime || []).forEach(id => { st.ime[id] = false; });
   if (which === 'sol') {
     const o = m.sol || {}; const oc = o.cons || (m.con ? { [m.con]: o.con } : {});
     cons.forEach(p => { if (oc[p]) st.con[p] = conForm(p, oc[p]); });
     m.checks.filter(k => k[0] === 'conMade').forEach(k => { st.made[k[1]] = true; });
     if (m.roles) { st.roles.b = copyB(o.b || ROLES_SOL); st.roles.set = Object.assign({}, RSET_DEF, o.set || RSET_SOL); }
     (m.cli || []).forEach(id => { st.cli[id] = true; });
+    (m.ime || []).forEach(id => { st.ime[id] = true; });
   }
   return st;
 }
@@ -45,6 +47,7 @@ function missionEval(m, st, C) {
       case 'roleType': ok = !!RS && RS.b.some(x => x.w === k[1] && x.r === k[2] && x.t === k[3]); break;
       case 'roleSet': ok = !!RS && (typeof k[2] === 'number' ? +RS.set[k[1]] <= k[2] : !!RS.set[k[1]] === k[2]); break;
       case 'cli': ok = !!(st.cli && st.cli[k[1]]); break;
+      case 'ime': ok = !!(st.ime && st.ime[k[1]]); break;
     }
     return { ok, text: k[k.length - 1] };
   });

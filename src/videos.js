@@ -109,7 +109,21 @@ const EXPLAINERS = [
       { c: 'You pay for the machines while they run, so autoscale switches hosts off at night. It suits shift work and large numbers.', s: ['pay'], a: [['avd', 'pay']], h: ['pay'] },
       { c: 'Because people land on a different host each day, FSLogix profile containers bring their profile with them.', s: ['fsl'], a: [['fsl', 'avd']], h: ['fsl'] },
       { c: 'Both are managed by Intune like any laptop: the same compliance, apps and updates.', s: ['mgmt'], a: [['mgmt', 'w365'], ['mgmt', 'avd']], h: ['mgmt'] },
-      { c: 'One person, one desktop: Windows 365. Many people sharing in shifts: Azure Virtual Desktop.', ok: ['w365', 'avd'] }] }
+      { c: 'One person, one desktop: Windows 365. Many people sharing in shifts: Azure Virtual Desktop.', ok: ['w365', 'avd'] }] },
+  { id: 'ime', area: 'apps', level: 'Engineer', mods: ['m51'], title: 'How the IME installs a Win32 app', desc: 'From the assignment in Intune to Installed or Failed: every step the Intune Management Extension takes, and where each one is logged.',
+    nodes: { intune: [165, 120, 'Intune', 'the app and its rules', 'apps'], ime: [500, 120, 'The IME', 'checks in every hour', 'laptop'], req: [835, 120, 'Requirements', 'or Not applicable', 'check'],
+      dl: [835, 290, 'Download', 'Delivery Optimization', 'globe'], run: [500, 290, 'Install command', 'silent, as System', 'play'], codes: [165, 290, 'Exit code', 'return codes', 'key'],
+      det: [165, 460, 'Detection rule', 'the real test', 'eye'], rep: [500, 460, 'Status', 'AppWorkload.log', 'doc'], grs: [835, 460, 'Failed?', 'wait 24 hours', 'clock'] },
+    beats: [{ c: 'A Win32 app is assigned in Intune. Its install command, return codes, requirements and detection rule travel with it.', s: ['intune'], h: ['intune'] },
+      { c: 'On the laptop, the Intune Management Extension checks in every hour, and when its service or the laptop restarts. A sync from Settings starts an MDM check-in, not this one.', s: ['ime'], a: [['intune', 'ime']], h: ['ime'] },
+      { c: 'First it checks the requirements. If one is not met, the app is Not applicable: nothing downloads, and it is not a failure.', s: ['req'], a: [['ime', 'req']], h: ['req'] },
+      { c: 'The content downloads with Delivery Optimization, then is decrypted and unzipped into C:\\Windows\\IMECache. Proxies must let it through without asking for a sign-in.', s: ['dl'], a: [['req', 'dl']], h: ['dl'] },
+      { c: 'The install command runs, as System unless the app says User. Nobody can click anything, so it must be silent.', s: ['run'], a: [['dl', 'run']], h: ['run'] },
+      { c: 'The exit code is matched against the return codes: 0 and 1707 succeed, 3010 and 1641 restart, 1618 retries. A code with no mapping counts as a failure.', s: ['codes'], a: [['run', 'codes']], h: ['codes'] },
+      { c: 'Then the detection rule decides. Exit code 0 but not detected is still a failure: 0x87D1041C.', s: ['det'], a: [['codes', 'det']], h: ['det'] },
+      { c: 'The result goes back to Intune, and every step is written to AppWorkload.log in the IME logs folder.', s: ['rep'], a: [['det', 'rep']], h: ['rep'], ok: ['rep'] },
+      { c: 'If it failed, the app waits in the global re-evaluation schedule for 24 hours before the IME tries again. Fix the cause first, then clear the wait if you must.', s: ['grs'], a: [['rep', 'grs']], h: ['grs'], bad: ['grs'] },
+      { c: 'To troubleshoot, follow the same steps in the logs and find the first one that went wrong. The IME lab lets you practise on a simulated laptop.', h: ['ime', 'rep'] }] }
 ];
 
 // ---------- the catalogue ----------
@@ -119,7 +133,8 @@ function vidList() {
   const lvOf = p => { const ls = MISSIONS.filter(m => mCons(m).includes(p)).map(m => LEVELS.indexOf(m.level)).filter(i => i >= 0); return LEVELS[ls.length ? Math.min(...ls) : 1]; };
   VID_CACHE = EXPLAINERS.map(x => ({ id: 'x:' + x.id, kind: 'explain', title: x.title, area: x.area, level: x.level, desc: x.desc, x }))
     .concat(CON_ALL.map(p => ({ id: 'w:' + p, kind: 'walk', title: CON[p].label, area: conGroupOf(p), level: lvOf(p), desc: CON[p].brief, p })))
-    .concat(TICKETS.map(t => ({ id: 'f:' + t.id, kind: 'fix', title: t.title, area: t.prov, level: t.level, desc: t.ticket, t })));
+    .concat(TICKETS.map(t => ({ id: 'f:' + t.id, kind: 'fix', title: t.title, area: t.prov, level: t.level, desc: t.ticket, t })))
+    .concat(IME_CASES.map(c => ({ id: 'f:' + c.id, kind: 'fix', title: c.title, area: 'ime', level: c.level, desc: c.ticket, t: imeTicket(c) })));
   return VID_CACHE;
 }
 const vidById = id => vidList().find(v => v.id === id);
@@ -163,7 +178,7 @@ function vidWalk(p) {
 }
 function vidFix(t) {
   const B = []; const ev = loc(t.evidence).split('\n');
-  B.push({ k: 'title', chap: 'The ticket', cap: 'Fix it: ' + loc(t.title) + '. A ' + TK_PROV[t.prov] + ' ticket at ' + t.level + ' level.', dur: 4 });
+  B.push({ k: 'title', chap: 'The ticket', cap: 'Fix it: ' + loc(t.title) + (t.ime ? '. An IME lab case at ' : '. A ' + TK_PROV[t.prov] + ' ticket at ') + t.level + ' level.', dur: 4 });
   B.push({ k: 'ticket', cap: 'The ticket says: ' + loc(t.ticket).replace(/^"|"$/g, '') });
   B.push({ k: 'evidence', chap: 'The evidence', lines: ev, cap: 'Before changing anything, read the evidence. Look for the pattern, the error code and the time.', dur: Math.max(5, 2 + ev.length * 0.9) });
   B.push({ k: 'q', chap: 'What is wrong?', cap: loc(t.q) + ' Pause the video and choose before the answer appears.', dur: 7 });
@@ -172,7 +187,8 @@ function vidFix(t) {
   sentences(loc(t.fix.portal)).forEach((s, i) => B.push({ k: 'portal', chap: i ? '' : 'Fix it in the admin centre', i, cap: s }));
   const code = loc(t.fix.cli);
   B.push({ k: 'cli', chap: 'Or in PowerShell', code, cap: 'The same in PowerShell, or on the device. You can copy it from the ticket.', dur: Math.max(6, 2.5 + code.length / 45) });
-  B.push({ k: 'end', chap: 'Your turn', cap: 'Now open the ticket yourself and work through it: the evidence and the fix are waiting.', try: { a: 'tutTicket', t: t.id }, dur: 5 });
+  B.push(t.ime ? { k: 'end', chap: 'Your turn', cap: 'Now open the case in the IME lab and work through it on the laptop: the logs, the registry and the fix are waiting.', try: { a: 'imeOpen', c: t.ime }, dur: 5 }
+    : { k: 'end', chap: 'Your turn', cap: 'Now open the ticket yourself and work through it: the evidence and the fix are waiting.', try: { a: 'tutTicket', t: t.id }, dur: 5 });
   return B;
 }
 function vidExplain(x) {
@@ -217,11 +233,11 @@ function vDrawWalk(b, v) {
 }
 function vSide(p, f) { return `<aside class="vs-side"><h4>${esc(loc(CON[p].ruleTitle))}</h4><ul>${CON[p].rule(f).map(([n, ok]) => `<li class="${ok === 'ok' || ok === true ? 'ok' : ok === 'part' ? 'part' : 'no'}">${esc(loc(n))}</li>`).join('')}</ul></aside>`; }
 function vEndCard(b) {
-  const t = b.try || {}; const btn = t.a === 'vTry' ? `<button class="b primary" data-a="vTry" data-p="${t.id}">${icon('play')} Try it yourself</button>` : t.a === 'tutTicket' ? `<button class="b primary" data-a="tutTicket" data-t="${t.t}">${icon('play')} Open the ticket</button>` : t.m ? `<button class="b primary" data-a="vMod" data-m="${t.m}">${icon('academy')} Read the module</button>` : '';
+  const t = b.try || {}; const btn = t.a === 'vTry' ? `<button class="b primary" data-a="vTry" data-p="${t.id}">${icon('play')} Try it yourself</button>` : t.a === 'imeOpen' ? `<button class="b primary" data-a="imeOpen" data-c="${t.c}">${icon('ime')} Open the case</button>` : t.a === 'tutTicket' ? `<button class="b primary" data-a="tutTicket" data-t="${t.t}">${icon('play')} Open the ticket</button>` : t.m ? `<button class="b primary" data-a="vMod" data-m="${t.m}">${icon('academy')} Read the module</button>` : '';
   const nx = vNextId(); return `<div class="vs-card vs-end"><h2>Your turn</h2><p>${esc(b.cap)}</p><div class="row" style="justify-content:center">${btn}${nx ? `<button class="b" data-a="vPick" data-id="${nx}">Next video</button>` : ''}<button class="b ghost" data-a="vReplay">Watch again</button></div></div>`;
 }
 function vDrawFix(b, v) {
-  const t = v.t; const head = `<div class="vs-top"><span class="pdot fixdot"></span><b>Fault ticket</b><span class="vs-url">${esc(TK_PROV[t.prov])} · ${esc(t.level)}</span></div>`;
+  const t = v.t; const head = `<div class="vs-top"><span class="pdot fixdot"></span><b>${t.ime ? 'IME lab case' : 'Fault ticket'}</b><span class="vs-url">${esc(TK_PROV[t.prov] || 'Intune Management Extension')} · ${esc(t.level)}</span></div>`;
   if (b.k === 'title' || b.k === 'ticket') return head + `<div class="vs-card"><small>${esc(VID_KIND1.fix)}</small><h2>${esc(loc(t.title))}</h2>${b.k === 'ticket' ? `<p class="vs-quote"><span class="vv" data-full="${esc(loc(t.ticket))}"></span><i class="vcaret"></i></p>` : ''}</div>`;
   if (b.k === 'evidence') return head + `<div class="vs-term"><div class="vs-termhead">Evidence</div><pre>${b.lines.map((l, i) => `<span data-i="${i}">${esc(l)}\n</span>`).join('')}</pre></div>`;
   if (b.k === 'q' || b.k === 'answer') return head + `<div class="vs-card vs-qcard"><h3>${esc(loc(t.q))}</h3>${t.opts.map((o, i) => `<div class="vs-qo ${b.k === 'answer' ? (i === t.a ? 'right' : 'dim') : ''}"><b>${'ABCD'[i]}</b> ${esc(loc(o))}</div>`).join('')}${b.k === 'q' ? '<div class="vs-think"><i></i></div>' : ''}</div>`;

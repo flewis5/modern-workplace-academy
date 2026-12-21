@@ -364,3 +364,35 @@ Start with the risk in business terms, pilot with friendly teams, make the secur
 
 Mention: business risk, pilot, easy secure way, communication, sponsorship.
 
+## IME troubleshooting
+
+**A Win32 app shows Failed in Intune, but the user says it is installed. How do you troubleshoot it?** _(Engineer)_
+
+I look at the error first: 0x87D1041C means it installed but detection did not find it. On the laptop I read AppWorkload.log for the app ID: the exit code, then the detection result. Then I compare the detection rule with what the installer really wrote, usually the Uninstall key, and fix the rule. Restarting the IME service makes it check again straight away.
+
+Mention: 0x87D1041C, AppWorkload.log, detection rule, Uninstall key, restart the IME.
+
+**Where are the Intune Management Extension logs, and which do you open first?** _(Engineer)_
+
+In C:\ProgramData\Microsoft\IntuneManagementExtension\Logs. IntuneManagementExtension.log shows whether the IME is checking in at all; AppWorkload.log has each app step by step; AgentExecutor.log has platform scripts, and HealthScripts.log remediations. I open them in CMTrace and search for the app or policy ID.
+
+Mention: ProgramData path, AppWorkload.log, HealthScripts.log, CMTrace, search by ID.
+
+**A user fixed the cause of a failed install, but Intune will not try again. Why, and what do you do?** _(Engineer)_
+
+After a failure the IME waits 24 hours before it retries: the global re-evaluation schedule, or GRS. If the user cannot wait, I delete the app's key and its GRS key under Win32Apps in the IME registry key, then restart the IME service. A sync from the admin centre will not do it, because that is an MDM check-in, not an IME one.
+
+Mention: GRS, 24 hours, Win32Apps registry key, restart the service, a sync is MDM only.
+
+**An MSI fails with 1603 on some laptops and not others. Talk me through it.** _(Senior)_
+
+1603 is a generic fatal error, so the exit code alone does not say why. I make sure the install command writes a verbose log with /l*v, then search it for "Return value 3" and read the lines above it. Typical causes are a missing prerequisite, an install context without admin rights, or an older version in the way. Then I fix the package: a dependency, System install behaviour, or supersedence.
+
+Mention: generic error, /l*v, Return value 3, dependency, install behaviour.
+
+**A remediation runs every day but never fixes anything. What do you check?** _(Senior)_
+
+Three things. The detection exit code: exit 1 means issue found, and it is the only thing that triggers the remediation. The context: System or the signed-in user. And the host: scripts run in 32-bit PowerShell unless set to 64-bit, so reads under HKLM\SOFTWARE are redirected to WOW6432Node. HealthScripts.log shows the output, the exit codes and which host ran it.
+
+Mention: exit 1, System or user, 64-bit PowerShell, WOW6432Node, HealthScripts.log.
+

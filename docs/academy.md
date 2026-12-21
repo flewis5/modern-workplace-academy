@@ -2,7 +2,7 @@
 
 Names follow the UK version of the academy (contoso.co.uk, London and Manchester). Switch the academy to the US for contoso.com.
 
-50 short modules, in the order of the tutorial's stages. [Back to the documents](README.md).
+52 short modules, in the order of the tutorial's stages. [Back to the documents](README.md).
 
 ## Beginner
 
@@ -588,6 +588,34 @@ Check yourself:
 2. How far back can message trace search?
    <details><summary>Answer</summary>90 days. Message trace covers the last 90 days, up to 10 days per query.</details>
 
+### Troubleshooting Win32 apps with the IME
+
+When a Win32 app fails, the answer is on the laptop. The Intune Management Extension installs the app and writes down every step: learn the steps and you can find any fault.
+
+> **Think of it like this.** A parcel tracker: collected, at the depot, out for delivery, delivered. When a parcel goes missing you look for the last good scan. With an app you look for the first step that went wrong.
+
+- The Intune Management Extension (IME) installs Win32 apps and runs platform scripts and remediations. Intune installs it automatically when one of them is assigned. Its service is IntuneManagementExtension.
+- Every Win32 app goes through the same steps: requirements, download, install command, exit code, detection, status. AppWorkload.log records each one, so search it for the app ID and find the first step that went wrong.
+- Not applicable means a requirement said no. Nothing downloads and it is not a failure: compare the requirement with what the app really needs.
+- The exit code is matched against the return codes. Keep the five defaults: 0 and 1707 Success, 3010 Soft reboot, 1641 Hard reboot, 1618 Retry. Any code without a mapping counts as a failure.
+- Exit code 0 is not success yet: the detection rule decides. Installed but not detected is 0x87D1041C. An MSI upgrade usually changes the product code, so update the rule with the package.
+- 1603 only says an MSI failed. Install with /l*v and a log path, then search the log for "Return value 3" and read the lines above it.
+- After a failure the IME waits 24 hours before it retries: the global re-evaluation schedule (GRS). Fix the cause, then delete the app's key and its GRS key under HKLM\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps and restart the service.
+- Downloads use Delivery Optimization without a user's credentials. Proxies must let the Intune and Delivery Optimization endpoints through without authentication or TLS inspection.
+- A sync from Settings or the admin centre starts an MDM check-in, not an IME one. Restarting the IME service makes it check in now.
+- The registry stores error codes as negative decimals: -2016345060 is 0x87D1041C. Convert them before you search.
+
+Check yourself:
+
+1. An app installs with exit code 0, yet Intune reports 0x87D1041C. What do you check first?
+   <details><summary>Answer</summary>The detection rule, against what the installer wrote. 0x87D1041C means installed but not detected: the detection rule does not match what is on the laptop.</details>
+2. An app's status is Not applicable. What does that mean?
+   <details><summary>Answer</summary>A requirement rule was not met, so nothing was installed. Requirements are checked first. Not applicable is a filter, not a failure.</details>
+3. The cause of a failed install is fixed, but the app does not retry. How do you make it try now?
+   <details><summary>Answer</summary>Delete its app key and GRS key under Win32Apps, then restart the IME service. The GRS key holds the 24-hour wait. A sync is an MDM check-in and does not clear it.</details>
+4. Which return code tells Intune "installed, but restart the device"?
+   <details><summary>Answer</summary>3010. 3010 maps to Soft reboot by default. 1618 is Retry; 1603 is a fatal error.</details>
+
 ## Senior
 
 ### Hardening Windows
@@ -829,6 +857,32 @@ Check yourself:
    <details><summary>Answer</summary>Platform SSO. Platform SSO uses the Microsoft Enterprise SSO extension to sign in with Entra ID.</details>
 2. A user is locked out of an encrypted Mac. What can the desk use?
    <details><summary>Answer</summary>The FileVault personal recovery key escrowed in Intune. Intune keeps the FileVault personal recovery key for exactly this.</details>
+
+### Scripts and remediations: exit codes, context and 64-bit
+
+Platform scripts, remediations and detection scripts all run through the IME. Most of their faults come down to three things: how often they run, what their exit code means, and which PowerShell they run in.
+
+> **Think of it like this.** A note left for a house-sitter, and a daily checklist. The note is read once; the checklist is worked through every morning. Platform scripts are the note, remediations the checklist.
+
+- A platform script runs once per device or user, and again only if the script or its policy changes. If it fails, the IME retries it at the next three check-ins. It is not a schedule.
+- A remediation runs on a schedule: once, hourly or daily. Its detection script decides with its exit code: exit 1 means issue found and runs the remediation script; exit 0 means no issue.
+- The output of a detection script is for reports only. Intune never reads the words to decide.
+- A Win32 app's custom detection script means detected only when it exits 0 and writes something to standard output.
+- Platform scripts and remediations run in 32-bit PowerShell unless you set them to 64-bit. A 32-bit process reading HKLM\SOFTWARE is redirected to HKLM\SOFTWARE\WOW6432Node.
+- Scripts run as System unless you choose the signed-in user. System can change the machine but cannot see the user's profile; the user cannot change the machine.
+- Logs: AgentExecutor.log for platform scripts, HealthScripts.log for remediations, AppWorkload.log for detection scripts. Platform script results are under HKLM\SOFTWARE\Microsoft\IntuneManagementExtension\Policies.
+- Test scripts the way Intune runs them: as System with PsExec -s, in the same 32-bit or 64-bit host, and check the exit code with $LASTEXITCODE.
+
+Check yourself:
+
+1. A remediation reports Without issues everywhere, but the problem is still there. What is the most likely fault?
+   <details><summary>Answer</summary>The detection script exits 0 even when it finds the problem. Only exit 1 triggers the remediation script.</details>
+2. A platform script ran successfully last month. Its setting has since been changed back. When will the script run again?
+   <details><summary>Answer</summary>Only if the script or its policy changes. Platform scripts run once. To keep a setting in place, use a remediation.</details>
+3. A remediation reads HKLM:\SOFTWARE\Contoso and cannot find the key, although it exists. What should you check?
+   <details><summary>Answer</summary>Run script in 64-bit PowerShell. In a 32-bit host the read is redirected to WOW6432Node.</details>
+4. A custom detection script exits 0 and writes nothing. What does Intune decide?
+   <details><summary>Answer</summary>Not detected. Detected needs exit code 0 and some output.</details>
 
 ## Architect
 

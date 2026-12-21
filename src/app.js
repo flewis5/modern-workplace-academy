@@ -123,13 +123,13 @@ function progress() {
   const part = (n, d) => d ? n / d : 0;
   const items = [S.done.basics, S.done.roles, CLI_TASKS.every(t => S.cli.done[t.id])].concat(CON_ALL.map(p => S.done['con:' + p]), MODULES.map(modDone));
   const lsd = LESSONS.filter(m => S.missionsDone[m.id]).length, md = MISSIONS.filter(m => S.missionsDone[m.id]).length, tsd = TICKETS.filter(t => S.tickets[t.id] === 'solved').length;
-  const rbd = RUNBOOKS.filter(rbDone).length;
-  return Math.round(100 * (items.filter(Boolean).length + 4 * part(lsd, LESSONS.length) + 10 * part(md, MISSIONS.length) + 8 * part(tsd, TICKETS.length) + 4 * part(rbd, RUNBOOKS.length)) / (items.length + 26));
+  const rbd = RUNBOOKS.filter(rbDone).length, imd = IME_CASES.filter(c => imeDoneId(c.id)).length;
+  return Math.round(100 * (items.filter(Boolean).length + 4 * part(lsd, LESSONS.length) + 10 * part(md, MISSIONS.length) + 8 * part(tsd, TICKETS.length) + 4 * part(rbd, RUNBOOKS.length) + 6 * part(imd, IME_CASES.length)) / (items.length + 32));
 }
 
 // ================= SHELL =================
-const TABS = [['start', 'Start here'], ['tutorial', 'Tutorial'], ['basics', 'Basics'], ['videos', 'Videos'], ['identity', 'Identity'], ['devices', 'Devices'], ['apps', 'Apps'], ['updates', 'Updates'], ['collab', 'Collaboration'], ['security', 'Security & data'], ['euc', 'Cloud PC & VDI'], ['roles', 'Admin roles'], ['cli', 'PowerShell lab'], ['handbook', 'Handbook'], ['daily', 'Day to day'], ['missions', 'Missions'], ['academy', 'Academy'], ['interview', 'Interview prep']];
-const TAB_SHORT = { start: 'Start', interview: 'Interviews', security: 'Security', euc: 'Cloud PC', cli: 'PowerShell' };
+const TABS = [['start', 'Start here'], ['tutorial', 'Tutorial'], ['basics', 'Basics'], ['videos', 'Videos'], ['identity', 'Identity'], ['devices', 'Devices'], ['apps', 'Apps'], ['updates', 'Updates'], ['collab', 'Collaboration'], ['security', 'Security & data'], ['euc', 'Cloud PC & VDI'], ['roles', 'Admin roles'], ['cli', 'PowerShell lab'], ['ime', 'IME lab'], ['handbook', 'Handbook'], ['daily', 'Day to day'], ['missions', 'Missions'], ['academy', 'Academy'], ['interview', 'Interview prep']];
+const TAB_SHORT = { start: 'Start', interview: 'Interviews', security: 'Security', euc: 'Cloud PC', cli: 'PowerShell', ime: 'IME lab' };
 const VIEWS = {};
 const after = [];
 // Input handlers registered by each view: each returns true when it handled the event.
@@ -169,7 +169,7 @@ function codeBox(title, code, file) { return `<div class="codehead"><b>${esc(tit
 
 // ================= MISSIONS =================
 function curMission() { return S.mission && (MISSIONS.find(x => x.id === S.mission) || LESSONS.find(x => x.id === S.mission)); }
-function liveState() { const m = curMission(); const cons = m ? mCons(m) : []; return { con: Object.fromEntries(cons.map(p => [p, cForm(p)])), made: Object.fromEntries(cons.map(p => [p, S.con.phase[p] === 'done'])), roles: S.roles, cli: S.cli.fresh || {} }; }
+function liveState() { const m = curMission(); const cons = m ? mCons(m) : []; return { con: Object.fromEntries(cons.map(p => [p, cForm(p)])), made: Object.fromEntries(cons.map(p => [p, S.con.phase[p] === 'done'])), roles: S.roles, cli: S.cli.fresh || {}, ime: imeS().fresh }; }
 function missionChecks(m) { return missionEval(m, liveState(), CTRY()).map(x => ({ ok: x.ok, text: loc(x.text) })); }
 function evalMission() {
   const m = curMission(); if (!m || S.missionsDone[m.id]) return;
@@ -182,7 +182,7 @@ function missionBar() {
   const res = missionChecks(m); const n = res.filter(x => x.ok).length;
   return `<div class="mbar"><span>${icon('missions')} <b>Mission:</b> ${esc(loc(m.title))}</span><span class="pill ${n === res.length ? 'ok' : 'info'}">${n} of ${res.length} checks</span><button class="b sm" data-a="tab" data-t="missions">Open the brief</button></div>`;
 }
-const M_AREAS = [['all', 'All areas']].concat(TABS.filter(t => ['identity', 'devices', 'apps', 'updates', 'collab', 'security', 'euc', 'roles', 'cli'].includes(t[0])));
+const M_AREAS = [['all', 'All areas']].concat(TABS.filter(t => ['identity', 'devices', 'apps', 'updates', 'collab', 'security', 'euc', 'roles', 'cli', 'ime'].includes(t[0])));
 VIEWS.missions = () => {
   const m = curMission(); const tk = S.openTicket && TICKETS.find(t => t.id === S.openTicket);
   const MS = MISSIONS, TS = TICKETS; const md = MS.filter(x => S.missionsDone[x.id]).length; const ts = TS.filter(t => S.tickets[t.id] === 'solved').length;
@@ -228,6 +228,9 @@ function applyMissionState(st, m) {
     ids.forEach(id => { if (st.cli[id]) { S.cli.fresh[id] = true; S.cli.done[id] = true; const t = CLI_TASKS.find(x => x.id === id); if (t) { S.cli.cmd[id] = cliRef(t); S.cli.ran[id] = true; } } else { delete S.cli.fresh[id]; delete S.cli.ran[id]; S.cli.cmd[id] = ''; } });
     S.cli.task = ids[0];
   }
+  const ims = Object.keys(st.ime || {});
+  ims.forEach(id => { if (st.ime[id]) imeSolveCase(id, true); else imeResetCase(id); });
+  if (ims.length) imeGoCase(ims[0]);
 }
 
 // ================= ACADEMY =================

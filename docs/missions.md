@@ -2,16 +2,16 @@
 
 Names follow the UK version of the academy (contoso.co.uk, London and Manchester). Switch the academy to the US for contoso.com.
 
-148 client briefs, from service desk to architect. Start a mission in the Missions tab, work in the tab it names, and the checklist ticks itself. Hints and worked solutions are in the academy. [Back to the documents](README.md).
+154 client briefs, from service desk to architect. Start a mission in the Missions tab, work in the tab it names, and the checklist ticks itself. Hints and worked solutions are in the academy. [Back to the documents](README.md).
 
 | Level | Missions |
 |---|---|
-| Beginner | 34 |
-| Engineer | 60 |
-| Senior | 40 |
-| Architect | 14 |
+| Beginner | 35 |
+| Engineer | 63 |
+| Senior | 41 |
+| Architect | 15 |
 
-## Beginner (34)
+## Beginner (35)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -49,6 +49,7 @@ Names follow the UK version of the academy (contoso.co.uk, London and Manchester
 | 32 | A boardroom that books itself | Collaboration | Professional services firm, London, 300 staff |
 | 33 | Who deleted the folder? | Security & data | Engineering firm, London, 260 staff |
 | 34 | Remote support with a log | Cloud PC & VDI | Retail chain, London, 2,500 staff |
+| 35 | First line on app tickets | IME lab | Accountancy practice, London, 45 staff |
 
 ### A new starter on Monday
 
@@ -540,7 +541,21 @@ The brief:
 
 > Every Remote Help session has a signed-in helper and a signed-in person, and leaves a record.
 
-## Engineer (60)
+### First line on app tickets
+
+_Beginner, IME lab. Accountancy practice, London, 45 staff._
+
+Two tickets landed before nine: an app that "failed" but works, and a laptop where nothing installs at all. Close both on the laptop.
+
+The brief:
+
+- For each case: find the evidence on the laptop
+- Name the cause
+- Fix it, and let the laptop prove it
+
+> Check the agent before the app, and remember that Intune decides success with the detection rule, not the exit code.
+
+## Engineer (63)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -604,6 +619,9 @@ The brief:
 | 58 | Profiles that follow people | Cloud PC & VDI | Contact centre, London, 400 seats |
 | 59 | The scaling plan that does nothing | Cloud PC & VDI | Travel company, Manchester, 250 agents |
 | 60 | Global Administrator to share a screen | Cloud PC & VDI | Building society, Manchester, 800 staff |
+| 61 | A bad week for app packaging | IME lab | Retail group, Manchester, 600 staff |
+| 62 | It worked for IT | IME lab | Law firm, London, 120 staff |
+| 63 | IME first aid from PowerShell | PowerShell lab | Charity, London, 200 staff |
 
 ### Fix a copy-and-paste joiner
 
@@ -1519,7 +1537,49 @@ The brief:
 
 > Remote access tools are what attackers want most. Give the desk exactly what it needs, scoped to its region.
 
-## Senior (40)
+### A bad week for app packaging
+
+_Engineer, IME lab. Retail group, Manchester, 600 staff._
+
+Three rollouts went wrong this week: a VPN update that "failed", an app that fails only on new laptops, and an upgrade blocked on half the sales team. Fix each one at the source, in the package.
+
+The brief:
+
+- Read the exit code, then the installer's own log
+- Fix the app in Intune, not laptop by laptop
+- Close all three cases
+
+> The exit code says that it failed; the installer's log says why. Fix the package once and every laptop benefits.
+
+### It worked for IT
+
+_Engineer, IME lab. Law firm, London, 120 staff._
+
+An app that only installs for admins, an app that will not retry after a fix, and a script the team thinks runs every day. Put all three right.
+
+The brief:
+
+- Install context: System or user
+- The 24-hour GRS wait
+- What a platform script really does
+
+> Test as a standard user and as System; know the GRS wait and how to clear it; and use remediations, not platform scripts, for anything that must stay true.
+
+### IME first aid from PowerShell
+
+_Engineer, PowerShell lab. Charity, London, 200 staff._
+
+You are connected to a laptop where an app failed. Check the agent, pull the app's lines out of its log, and make the IME check in again.
+
+The brief:
+
+- Check the IME service
+- Search AppWorkload.log for the app ID
+- Restart the IME service
+
+> Three commands answer most first questions about a failed app.
+
+## Senior (41)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -1563,6 +1623,7 @@ The brief:
 | 38 | Local admin by another name | Security & data | Games studio, Manchester, 180 staff |
 | 39 | A day's work at sign-out | Cloud PC & VDI | Outsourcer, Manchester, 900 seats |
 | 40 | Stop paying for empty desktops | Cloud PC & VDI | Utilities call centre, London, 300 agents |
+| 41 | Scripts that lie | IME lab | Housing association, London, 900 laptops |
 
 ### A leaver going to a competitor
 
@@ -2133,7 +2194,21 @@ The brief:
 
 > Breadth-first to spread the morning, depth-first to empty hosts at night.
 
-## Architect (14)
+### Scripts that lie
+
+_Senior, IME lab. Housing association, London, 900 laptops._
+
+The reports say everything is fine, or that everything is broken, and neither is true. Find out why three scripts report the wrong thing, and fix them.
+
+The brief:
+
+- Exit codes in remediations
+- 32-bit and 64-bit PowerShell
+- What a detection script must output
+
+> Intune reads exit codes and output, never intentions. Test scripts as System, in the same host Intune uses.
+
+## Architect (15)
 
 | # | Mission | Where | Client |
 |---|---|---|---|
@@ -2151,6 +2226,7 @@ The brief:
 | 12 | Run the call centre for less | Cloud PC & VDI | Outsourced contact centre, Manchester, 1,000 seats |
 | 13 | Every update under control | Updates | NHS supplier, London, 2,500 staff |
 | 14 | Identity hygiene before the audit | Identity | Public body, Manchester, 3,000 staff |
+| 15 | App delivery that works on day one | IME lab | Engineering consultancy, London and Manchester, 1,400 staff |
 
 ### A Zero Trust baseline
 
@@ -2351,4 +2427,18 @@ The brief:
 - Every rule green on all three
 
 > Auditors look for a rule you can state and evidence it is followed.
+
+### App delivery that works on day one
+
+_Architect, IME lab. Engineering consultancy, London and Manchester, 1,400 staff._
+
+A new office cannot download any app, and new starters fail Autopilot at random. Both need a design fix, not a workaround on each laptop.
+
+The brief:
+
+- The network path for app content
+- One installer during Autopilot
+- Close both cases
+
+> App delivery depends on the network (unauthenticated access for the Intune and Delivery Optimization endpoints) and on one installer at a time during Autopilot.
 

@@ -2,9 +2,9 @@
 
 Names follow the UK version of the academy (contoso.co.uk, London and Manchester). Switch the academy to the US for contoso.com.
 
-The 110 video tutorials play inside the academy (the Videos tab), drawn from the academy's own data: nothing is downloaded or streamed. Each has chapters, captions, a transcript and an optional voice-over read by your device's text to speech. This page lists them all, with the full transcript of every explainer. Walkthrough transcripts follow the [admin centre guide](admin-centre-guide.md) and fix-it transcripts follow the [fault tickets](fault-tickets.md). [Back to the documents](README.md).
+The 126 video tutorials play inside the academy (the Videos tab), drawn from the academy's own data: nothing is downloaded or streamed. Each has chapters, captions, a transcript and an optional voice-over read by your device's text to speech. This page lists them all, with the full transcript of every explainer. Walkthrough transcripts follow the [admin centre guide](admin-centre-guide.md) and fix-it transcripts follow the [fault tickets](fault-tickets.md). [Back to the documents](README.md).
 
-## Explainers (10)
+## Explainers (11)
 
 | Video | Area | Level | Length | Chapters |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@ The 110 video tutorials play inside the academy (the Videos tab), drawn from the
 | Sensitivity labels and data loss prevention | Security and data | Senior | 1:04 | Introduction, Contract.docx, Sensitivity label, DLP policy, Email to Gmail, Teams chat, Alerts, DLP policy, Next |
 | Zero Trust in Microsoft 365 | Security and data | Architect | 1:18 | Introduction, Verify explicitly, Entra ID, Intune, Least privilege, Assume breach, Purview, Next |
 | Cloud PC or virtual desktop? | Cloud PC and VDI | Architect | 1:15 | Introduction, The idea, Windows 365, Fixed price, Virtual Desktop, Pay as you run, FSLogix, Intune, Next |
+| How the IME installs a Win32 app | Apps | Engineer | 1:52 | Introduction, Intune, The IME, Requirements, Download, Install command, Exit code, Detection rule, Status, Failed?, The IME, Next |
 
 ## Walkthroughs (50)
 
@@ -74,7 +75,7 @@ The 110 video tutorials play inside the academy (the Videos tab), drawn from the
 | AVD autoscale | Cloud PC and VDI | Engineer | 5:23 | The brief, Where it lives, Basics and permissions, Ramp-up, Ramp-down, Review, Put it to the test, Your turn |
 | Remote Help | Cloud PC and VDI | Beginner | 3:56 | The brief, Where it lives, Settings, Permissions, Conditional Access, App deployment, Review, Put it to the test, Your turn |
 
-## Fix-it videos (50)
+## Fix-it videos (65)
 
 | Video | Area | Level | Length | Chapters |
 |---|---|---|---|---|
@@ -128,6 +129,21 @@ The 110 video tutorials play inside the academy (the Videos tab), drawn from the
 | "My Cloud PC is slow" | Cloud PC and VDI | Beginner | 1:00 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
 | An Outlook add-in vanished | Office apps | Engineer | 1:06 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
 | No Teams meeting button in Outlook | Office apps | Beginner | 1:00 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Installed, but Intune says it failed | IME lab | Beginner | 1:40 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Everyone has the app except me | IME lab | Beginner | 1:30 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Nothing installs any more | IME lab | Beginner | 1:42 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| The VPN update failed, but installed | IME lab | Engineer | 2:05 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Fails with 1603, only on new laptops | IME lab | Engineer | 1:33 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| The upgrade fails on half the team | IME lab | Engineer | 1:31 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| It only installs for admins | IME lab | Engineer | 1:26 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Fixed, but it will not try again | IME lab | Engineer | 1:45 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| The script that should keep the printer | IME lab | Engineer | 1:34 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| The remediation that never remediates | IME lab | Engineer | 1:27 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Every download fails at one office | IME lab | Senior | 1:48 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Installing for an hour, then failed | IME lab | Senior | 1:28 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| Fixing healthy laptops every morning | IME lab | Senior | 1:44 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| The detection script works, but not in Intune | IME lab | Senior | 1:24 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
+| New starters stuck at the apps step | IME lab | Architect | 1:57 | The ticket, The evidence, What is wrong?, Why, Fix it in the admin centre, Or in PowerShell, Your turn |
 
 ## Explainer transcripts
 
@@ -275,5 +291,22 @@ _Architect, 1:15._ When to choose Windows 365, when to choose Azure Virtual Desk
 - **0:55** Both are managed by Intune like any laptop: the same compliance, apps and updates.
 - **1:02** One person, one desktop: Windows 365. Many people sharing in shifts: Azure Virtual Desktop.
 - **1:10** To go further, read the academy module, then try a mission on the same topic.
+
+### How the IME installs a Win32 app
+
+_Engineer, 1:52._ From the assignment in Intune to Installed or Failed: every step the Intune Management Extension takes, and where each one is logged.
+
+- **0:00** How the IME installs a Win32 app. From the assignment in Intune to Installed or Failed: every step the Intune Management Extension takes, and where each one is logged.
+- **0:05** A Win32 app is assigned in Intune. Its install command, return codes, requirements and detection rule travel with it.
+- **0:14** On the laptop, the Intune Management Extension checks in every hour, and when its service or the laptop restarts. A sync from Settings starts an MDM check-in, not this one.
+- **0:27** First it checks the requirements. If one is not met, the app is Not applicable: nothing downloads, and it is not a failure.
+- **0:36** The content downloads with Delivery Optimization, then is decrypted and unzipped into C:\Windows\IMECache. Proxies must let it through without asking for a sign-in.
+- **0:49** The install command runs, as System unless the app says User. Nobody can click anything, so it must be silent.
+- **0:57** The exit code is matched against the return codes: 0 and 1707 succeed, 3010 and 1641 restart, 1618 retries. A code with no mapping counts as a failure.
+- **1:09** Then the detection rule decides. Exit code 0 but not detected is still a failure: 0x87D1041C.
+- **1:16** The result goes back to Intune, and every step is written to AppWorkload.log in the IME logs folder.
+- **1:24** If it failed, the app waits in the global re-evaluation schedule for 24 hours before the IME tries again. Fix the cause first, then clear the wait if you must.
+- **1:36** To troubleshoot, follow the same steps in the logs and find the first one that went wrong. The IME lab lets you practise on a simulated laptop.
+- **1:47** To go further, read the academy module, then try a mission on the same topic.
 
 [Back to the documents](README.md).

@@ -2,7 +2,7 @@
 
 Names follow the UK version of the academy (contoso.co.uk, London and Manchester). Switch the academy to the US for contoso.com.
 
-27 tasks with Microsoft Graph, Exchange Online, on-device tools, Intune, SharePoint and Teams. In the academy each one is checked like a reviewer would. Try them there before reading the answers. [Back to the documents](README.md).
+33 tasks with Microsoft Graph, Exchange Online, on-device tools, Intune, SharePoint and Teams. In the academy each one is checked like a reviewer would. Try them there before reading the answers. [Back to the documents](README.md).
 
 ## Microsoft Graph: users and sign-ins
 
@@ -373,6 +373,112 @@ Autopilot hash:
 
 ```powershell
 Get-WindowsAutopilotInfo -OutputFile C:\Temp\hash.csv
+```
+
+## Intune Management Extension
+
+### Is the IME running? (Beginner)
+
+No app from Company Portal ever installs on this laptop. Check the Intune Management Extension service before anything else.
+
+```powershell
+Get-Service -Name IntuneManagementExtension
+```
+
+> Running is healthy. Stopped, or a startup type of Disabled, means no Win32 app, platform script or remediation will run until it is fixed. Add | Select-Object Status, StartType to see both.
+
+### Find the IME logs (Beginner)
+
+List the Intune Management Extension's log files, so you can see which ones were written today.
+
+```powershell
+Get-ChildItem -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs
+```
+
+> Read LastWriteTime first: a log that stopped days ago tells you more than any line in it. Open the files in CMTrace, which colours errors red and warnings yellow.
+
+### Pull one app out of AppWorkload.log (Engineer)
+
+Contoso Expenses (app ID a1c7e2b4-5f3d-4e8a-9b61-2d7c0f9e4a13) failed on this laptop. Show every line about it in AppWorkload.log.
+
+```powershell
+Select-String -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload.log -Pattern a1c7e2b4-5f3d-4e8a-9b61-2d7c0f9e4a13
+```
+
+> The app ID is in the Intune admin centre's address bar when you open the app. Searching for it skips every other app in the log.
+
+### Make the IME check in now (Engineer)
+
+You have fixed an app's detection rule in Intune and want the laptop to pick it up straight away, not within the hour. Restart the IME service.
+
+```powershell
+Restart-Service -Name IntuneManagementExtension
+```
+
+> A restart makes the IME check in with Intune at once. A sync from Settings or the admin centre only starts an MDM check-in, which does not do this.
+
+### Find an app's keys and its GRS entry (Senior)
+
+An app is stuck in its 24-hour GRS wait. List everything under the IME's Win32Apps registry key, subkeys included.
+
+```powershell
+Get-ChildItem -Path HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps -Recurse
+```
+
+> Each user ID (all zeros for the device) holds one key per app, named app ID_revision, and a GRS key. The GRS subkey with a value named after the app is the one holding the wait.
+
+### Clear the GRS wait (Senior)
+
+The cause is fixed. Delete the GRS key you found: HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps\3a7e9b24-c1f5-4d06-9e82-7b40c5d1a6e9\GRS\bH3pW8qL1zN6vT4kR9mC2xF7sD0jG5yA8eU3iK6oP1c=
+
+```powershell
+Remove-Item -Path HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps\3a7e9b24-c1f5-4d06-9e82-7b40c5d1a6e9\GRS\bH3pW8qL1zN6vT4kR9mC2xF7sD0jG5yA8eU3iK6oP1c=
+```
+
+> Delete the app's own key too (app ID_revision), then restart the IME service so it evaluates the app at once. Never delete the whole IntuneManagementExtension key: it resets every app and script on the laptop.
+
+**Cheat sheet**
+
+Is the IME running?:
+
+```powershell
+Get-Service -Name IntuneManagementExtension
+```
+
+Make it check in now:
+
+```powershell
+Restart-Service -Name IntuneManagementExtension
+```
+
+The logs:
+
+```powershell
+C:\ProgramData\Microsoft\IntuneManagementExtension\Logs
+```
+
+Search a log for an app:
+
+```powershell
+Select-String -Path <log> -Pattern '<app ID>'
+```
+
+Win32 app results and GRS:
+
+```powershell
+Get-ChildItem HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps -Recurse
+```
+
+Platform script results:
+
+```powershell
+Get-ChildItem HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Policies -Recurse
+```
+
+Which PowerShell host am I in?:
+
+```powershell
+[Environment]::Is64BitProcess
 ```
 
 ## SharePoint and Teams

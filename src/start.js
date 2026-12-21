@@ -13,6 +13,7 @@ const START_TABS = [
   ['euc', 'Cloud PC & VDI', 'Windows 365, Azure Virtual Desktop, FSLogix profiles, autoscale and Remote Help.'],
   ['roles', 'Admin roles', 'Least privilege with Entra and Intune roles, administrative units and PIM.'],
   ['cli', 'PowerShell lab', 'Graph, Exchange, device and Intune commands, checked as you type them.'],
+  ['ime', 'IME lab', 'Fix broken app installs, scripts and remediations on a simulated laptop: real IME logs, registry keys and services.'],
   ['handbook', 'Handbook', 'The searchable reference: portals, modules, logs, error codes, licensing, dates and more.'],
   ['daily', 'Day to day', 'Runbooks for the requests that fill the week, and the rhythm of checks.'],
   ['missions', 'Missions', 'Client briefs at four levels, and real-world fault tickets to diagnose.'],
@@ -28,7 +29,7 @@ const START_LEVELS = [
 ];
 VIEWS.start = () => {
   const st = tutStages(); const nx = tutNext(st); const pc = progress();
-  const counts = [[CON_ALL.length, 'admin centre simulations'], [MISSIONS.length, 'client missions'], [TICKETS.length, 'fault tickets'], [CLI_TASKS.length, 'PowerShell tasks'], [MODULES.length, 'academy modules'], [vidList().length, 'video tutorials'], [IVQ.length, 'interview questions'], [RUNBOOKS.length, 'runbooks'], [HB.reduce((n, s) => n + s.rows.length, 0), 'handbook entries']];
+  const counts = [[CON_ALL.length, 'admin centre simulations'], [MISSIONS.length, 'client missions'], [TICKETS.length, 'fault tickets'], [CLI_TASKS.length, 'PowerShell tasks'], [MODULES.length, 'academy modules'], [vidList().length, 'video tutorials'], [IVQ.length, 'interview questions'], [RUNBOOKS.length, 'runbooks'], [HB.reduce((n, s) => n + s.rows.length, 0), 'handbook entries'], [IME_CASES.length, 'IME troubleshooting cases'], [LESSONS.length, 'guided lessons'], [IME_CODES.length, 'error codes explained']];
   return `<div class="page">
     <section class="hero"><div class="herotext"><span class="kicker">8/24 Elite IT Services</span><h1>Modern Workplace Academy</h1>
       <p class="lede">Learn, practise and look up everything a Modern Workplace or EUC engineer does: from your first week on the service desk to designing the whole Microsoft 365 estate. Real setting names, real-world scenarios, and a handbook to keep open while you work.</p>

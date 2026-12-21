@@ -1,6 +1,6 @@
 # 8/24 Elite Modern Workplace Academy: day-to-day runbooks
 
-Set for United Kingdom (contoso.co.uk). Replace the example names with your own. Checked against Microsoft documentation on 18 December 2026.
+Set for United Kingdom (contoso.co.uk). Replace the example names with your own. Checked against Microsoft documentation on 21 December 2026.
 
 ## 1. New starter
 
@@ -359,6 +359,77 @@ Get-MgIdentityConditionalAccessPolicy | Select-Object DisplayName, State | Sort-
 # Export every policy as JSON before you change anything:
 Get-MgIdentityConditionalAccessPolicy | ForEach-Object { $_ | ConvertTo-Json -Depth 10 |
   Out-File ".\CA-backup-$($_.DisplayName).json" }
+```
+
+## 17. A Win32 app failed to install
+
+_Several times a week_
+
+### In the admin centres
+
+1. Intune admin centre > Apps > the app > Device install status: note the error code and look it up.
+2. Troubleshoot + support > the user > the device: see the app and when it last tried. Collect diagnostics if you cannot reach the laptop.
+3. On the laptop: is the IntuneManagementExtension service running? Then open AppWorkload.log in CMTrace and search for the app ID (it is in the address bar when you open the app in Intune).
+4. Find the first step that went wrong: requirements, download, install command, exit code, detection. For an MSI failure, read its own log and search for "Return value 3".
+5. Fix the cause in the app: detection rule, return codes, install command, install behaviour, requirements, dependency or supersedence. Then let it retry, or clear the GRS wait.
+
+### In PowerShell
+
+```powershell
+Get-Service -Name IntuneManagementExtension
+
+# Every line about one app (the app ID from Intune)
+Select-String -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\AppWorkload.log -Pattern 'a1c7e2b4-5f3d-4e8a-9b61-2d7c0f9e4a13'
+
+# The product code and version the installer registered
+Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\* |
+  Where-Object DisplayName -like 'Contoso Expenses*' | Select-Object DisplayName, DisplayVersion, PSChildName
+```
+
+## 18. Make a failed Win32 app retry now
+
+_A few times a month_
+
+### In the admin centres
+
+1. Confirm the cause is fixed first: retrying an unfixed failure just fails again, and starts another 24-hour wait.
+2. On the laptop, find the user ID in AppWorkload.log (all zeros for a device assignment) and the app ID.
+3. In the registry, under HKLM\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps\{user ID}, delete the app's key (app ID_revision).
+4. Under GRS in the same place, delete the subkey that has a value named after the app.
+5. Restart the IntuneManagementExtension service and watch AppWorkload.log. Never delete the whole IntuneManagementExtension key.
+
+### In PowerShell
+
+```powershell
+$user = '3a7e9b24-c1f5-4d06-9e82-7b40c5d1a6e9'   # from AppWorkload.log
+$app  = 'a1c7e2b4-5f3d-4e8a-9b61-2d7c0f9e4a13'
+$base = "HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Win32Apps\$user"
+Get-ChildItem $base | Where-Object PSChildName -like "$app*" | Remove-Item -Recurse
+Get-ChildItem "$base\GRS" | Where-Object { $_.Property -like "$app*" } | Remove-Item -Recurse
+Restart-Service -Name IntuneManagementExtension
+```
+
+## 19. A script or remediation did not do its job
+
+_Weekly_
+
+### In the admin centres
+
+1. Platform script: Intune > Devices > Scripts and remediations > Platform scripts > the script > Device status. Remember that it runs once, and again only if the script or the policy changes.
+2. Remediation: Scripts and remediations > Remediations > the package > Device status. Read the detection output, the detection status and the remediation status.
+3. On the laptop: AgentExecutor.log for platform scripts, HealthScripts.log for remediations. Check the exit code, the context (System or user) and whether the host was 32-bit or 64-bit.
+4. To run a platform script once more on one laptop, delete its key under HKLM\SOFTWARE\Microsoft\IntuneManagementExtension\Policies\{user ID}\{policy ID} and restart the IME service.
+5. Anything that must stay true belongs in a remediation on a schedule, not in a platform script.
+
+### In PowerShell
+
+```powershell
+# Platform script results on this laptop
+Get-ChildItem HKLM:\SOFTWARE\Microsoft\IntuneManagementExtension\Policies -Recurse |
+  ForEach-Object { [pscustomobject]@{ Key = $_.PSChildName; Result = $_.GetValue('Result') } }
+
+# The last remediation runs
+Select-String -Path C:\ProgramData\Microsoft\IntuneManagementExtension\Logs\HealthScripts.log -Pattern 'exit code' | Select-Object -Last 20
 ```
 
 ## The rhythm

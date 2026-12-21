@@ -1,6 +1,6 @@
 // ---- data.js ----
 // Country settings, levels and the sources every fact was checked against.
-const META = { checked: '18 December 2026' };
+const META = { checked: '21 December 2026' };
 // Country words used in briefs, commands and tickets: {dom}, {city}, {co}, {ul}, {m:500/650} and so on.
 // Phone numbers are from the ranges set aside for drama and examples, so they never ring a real line.
 const COUNTRIES = {
@@ -62,5 +62,19 @@ const SOURCES = [
   ['Autoscale needs Desktop Virtualization Power On Off Contributor on the subscription; forced sign-out only happens in ramp-down', 'Azure Virtual Desktop: Create an autoscale scaling plan', 'https://learn.microsoft.com/azure/virtual-desktop/autoscale-scaling-plan'],
   ['Setup Assistant with modern authentication and Await final configuration are recommended for iPhones enrolled through Apple Business Manager', 'Intune: Set up automated device enrollment for iOS/iPadOS', 'https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios'],
   ['Turn off the Store application still lets Intune install Microsoft Store apps', 'Windows: Configure access to the Microsoft Store app', 'https://learn.microsoft.com/windows/configuration/store/'],
-  ['Retention locations, and mailboxes need 10 MB of data before retention applies', 'Microsoft Purview: Common settings for retention policies', 'https://learn.microsoft.com/purview/retention-settings']
+  ['Retention locations, and mailboxes need 10 MB of data before retention applies', 'Microsoft Purview: Common settings for retention policies', 'https://learn.microsoft.com/purview/retention-settings'],
+  ['IME log files and what each records; antivirus exclusions for the IME Content folder and C:\\Windows\\IMECache', 'Microsoft Intune: Troubleshoot Win32 app issues', 'https://learn.microsoft.com/intune/intune-service/apps/apps-win32-troubleshoot'],
+  ['The IME installs automatically when a PowerShell script, a Win32 app or a Microsoft Store app is assigned; it checks for new Win32 app assignments every hour and at restart', 'Microsoft Intune: Intune management extension', 'https://learn.microsoft.com/mem/intune/apps/intune-management-extension'],
+  ['Restarting the IntuneManagementExtension service starts an IME check-in', 'Microsoft Intune: Management extension for Windows', 'https://learn.microsoft.com/intune/device-management/tools/management-extension-windows'],
+  ['Platform scripts run once, again only if the script or policy changes, are retried three times if they fail, and run in a 32-bit host unless set to 64-bit', 'Microsoft Intune: Use PowerShell scripts on Windows devices', 'https://learn.microsoft.com/intune/intune-service/apps/powershell-scripts'],
+  ['Remediations: a detection script exit code of 1 means the issue was found and runs the remediation script', 'Microsoft Intune: Remediations', 'https://learn.microsoft.com/mem/analytics/remediations'],
+  ['Custom detection scripts: exit code 0 plus output on STDOUT means detected', 'Peter van der Woude: Working with custom detection rules for Win32 apps', 'https://petervanderwoude.nl/post/working-with-custom-detection-rules-for-win32-apps/'],
+  ['Win32 app content addresses; no SSL inspection for *.manage.microsoft.com; Delivery Optimization endpoints and byte-range requests; unauthenticated proxy access for Intune', 'Microsoft Intune: Network endpoints', 'https://learn.microsoft.com/intune/fundamentals/endpoints'],
+  ['Delivery Optimization reaches an authenticating proxy as NetworkService, and TLS inspection must be off for its endpoints', 'Windows: Using a proxy with Delivery Optimization', 'https://learn.microsoft.com/windows/deployment/do/delivery-optimization-proxy'],
+  ['The global re-evaluation schedule: a failed Win32 app retries at the first evaluation after 24 hours, so 24 to 32 hours; required apps are evaluated about every 8 hours', 'MSEndpointMgr: How Intune GRS retries required and failed apps (22 November 2026)', 'https://msendpointmgr.com/2026/11/22/deep-dive-how-intune-grs-retries-required-and-failed-apps/'],
+  ['Clearing the GRS wait: delete the app key and the GRS key with a value named after the app, then restart the service', 'Advanced Installer: Fix failed Intune app installs: retry, GRS and IME', 'https://www.advancedinstaller.com/intune-application-installation-retries-grs.html'],
+  ['Retry return codes are tried three times, five minutes apart', 'Call4Cloud: Retry a failed Win32 app installation', 'https://call4cloud.nl/retry-failed-win32app-installation/'],
+  ['Sync from Settings or the admin centre starts an MDM check-in, not an IME check-in', 'MMS 2026: Troubleshooting devices in Microsoft Intune, tips from the trenches', 'https://hosted-files.sched.co/mms2026atmoa/e2/Troubleshooting%20Devices%20in%20Microsoft%20Intune%20Tips%20From%20the%20Trenches.pdf'],
+  ['Apps deployed through Intune must install silently; mixing Win32 and line-of-business apps is supported in Windows Autopilot device preparation', 'Microsoft Intune: Win32 app management and troubleshooting', 'https://learn.microsoft.com/intune/app-management/deployment/win32'],
+  ['AppWorkload.log and ClientCertCheck.log arrived with Intune service release 2408', 'Prajwal Desai: Microsoft Intune Management Extension logs', 'https://www.prajwaldesai.com/microsoft-intune-management-extension-logs/']
 ];

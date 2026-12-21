@@ -269,7 +269,32 @@ const MISSIONS3 = [
     story: 'An external audit is in six weeks. Guests, password resets and licensing have all grown by accident. Put each on a footing you can explain to an auditor.',
     setup: { cons: { 'id-guest': { base: 'def' }, 'id-sspr': { base: 'def' }, 'id-lic': { base: 'def' } } }, sol: { cons: { 'id-guest': { base: 'rec' }, 'id-sspr': { base: 'rec' }, 'id-lic': { base: 'rec' } } },
     reqs: ['Guests: allow list and restricted access', 'Self-service reset: everyone, two methods, writeback', 'Licensing: one group, people only', 'Every rule green on all three'], hint: 'Identity tab: Guest access, Password reset, Group licensing.', learn: 'Auditors look for a rule you can state and evidence it is followed.',
-    checks: [['conRules', 'id-guest', 'Guests: every rule green'], ['conRules', 'id-sspr', 'Password reset: every rule green'], ['conRules', 'id-lic', 'Licensing: every rule green']] }
+    checks: [['conRules', 'id-guest', 'Guests: every rule green'], ['conRules', 'id-sspr', 'Password reset: every rule green'], ['conRules', 'id-lic', 'Licensing: every rule green']] },
+  // ---------- the IME lab ----------
+  { id: 'm-ime-1', level: 'Beginner', go: ['ime'], ime: ['ime1', 'ime3'], client: 'Accountancy practice, {city}, 45 staff', title: 'First line on app tickets',
+    story: 'Two tickets landed before nine: an app that "failed" but works, and a laptop where nothing installs at all. Close both on the laptop.', reqs: ['For each case: find the evidence on the laptop', 'Name the cause', 'Fix it, and let the laptop prove it'],
+    hint: 'IME lab: the two Beginner cases. Start with IntuneManagementExtension.log, then follow the app.', learn: 'Check the agent before the app, and remember that Intune decides success with the detection rule, not the exit code.',
+    checks: [['ime', 'ime1', 'Installed, but Intune says it failed: case closed'], ['ime', 'ime3', 'Nothing installs any more: case closed']] },
+  { id: 'm-ime-2', level: 'Engineer', go: ['ime'], ime: ['ime4', 'ime5', 'ime6'], client: 'Retail group, {city2}, 600 staff', title: 'A bad week for app packaging',
+    story: 'Three rollouts went wrong this week: a VPN update that "failed", an app that fails only on new laptops, and an upgrade blocked on half the sales team. Fix each one at the source, in the package.', reqs: ['Read the exit code, then the installer\'s own log', 'Fix the app in Intune, not laptop by laptop', 'Close all three cases'],
+    hint: 'IME lab: the return codes, 1603 and 1638 cases. The Error lookup tool decodes each code.', learn: 'The exit code says that it failed; the installer\'s log says why. Fix the package once and every laptop benefits.',
+    checks: [['ime', 'ime4', 'The VPN update failed, but installed: case closed'], ['ime', 'ime5', 'Fails with 1603, only on new laptops: case closed'], ['ime', 'ime6', 'The upgrade fails on half the team: case closed']] },
+  { id: 'm-ime-3', level: 'Engineer', go: ['ime'], ime: ['ime7', 'ime8', 'ime9'], client: 'Law firm, {city}, 120 staff', title: 'It worked for IT',
+    story: 'An app that only installs for admins, an app that will not retry after a fix, and a script the team thinks runs every day. Put all three right.', reqs: ['Install context: System or user', 'The 24-hour GRS wait', 'What a platform script really does'],
+    hint: 'IME lab: the install behaviour, GRS and platform script cases. The registry tool shows Win32Apps and Policies.', learn: 'Test as a standard user and as System; know the GRS wait and how to clear it; and use remediations, not platform scripts, for anything that must stay true.',
+    checks: [['ime', 'ime7', 'It only installs for admins: case closed'], ['ime', 'ime8', 'Fixed, but it will not try again: case closed'], ['ime', 'ime9', 'The script that should keep the printer: case closed']] },
+  { id: 'm-ime-4', level: 'Senior', go: ['ime'], ime: ['ime10', 'ime13', 'ime14'], client: 'Housing association, {city}, 900 laptops', title: 'Scripts that lie',
+    story: 'The reports say everything is fine, or that everything is broken, and neither is true. Find out why three scripts report the wrong thing, and fix them.', reqs: ['Exit codes in remediations', '32-bit and 64-bit PowerShell', 'What a detection script must output'],
+    hint: 'IME lab: the remediation, 64-bit and detection script cases. Read HealthScripts.log and the scripts themselves in Files.', learn: 'Intune reads exit codes and output, never intentions. Test scripts as System, in the same host Intune uses.',
+    checks: [['ime', 'ime10', 'The remediation that never remediates: case closed'], ['ime', 'ime13', 'Fixing healthy laptops every morning: case closed'], ['ime', 'ime14', 'The detection script works, but not in Intune: case closed']] },
+  { id: 'm-ime-5', level: 'Architect', go: ['ime'], ime: ['ime11', 'ime15'], client: 'Engineering consultancy, {city} and {city2}, 1,400 staff', title: 'App delivery that works on day one',
+    story: 'A new office cannot download any app, and new starters fail Autopilot at random. Both need a design fix, not a workaround on each laptop.', reqs: ['The network path for app content', 'One installer during Autopilot', 'Close both cases'],
+    hint: 'IME lab: the proxy and Autopilot cases. Compare what works with what fails.', learn: 'App delivery depends on the network (unauthenticated access for the Intune and Delivery Optimization endpoints) and on one installer at a time during Autopilot.',
+    checks: [['ime', 'ime11', 'Every download fails at one office: case closed'], ['ime', 'ime15', 'New starters stuck at the apps step: case closed']] },
+  { id: 'm-ps-ime', level: 'Engineer', go: ['cli'], cli: ['im1', 'im3', 'im4'], client: 'Charity, {city}, 200 staff', title: 'IME first aid from PowerShell',
+    story: 'You are connected to a laptop where an app failed. Check the agent, pull the app\'s lines out of its log, and make the IME check in again.', reqs: ['Check the IME service', 'Search AppWorkload.log for the app ID', 'Restart the IME service'],
+    hint: 'PowerShell lab: the Intune Management Extension tasks.', learn: 'Three commands answer most first questions about a failed app.',
+    checks: [['cli', 'im1', 'IME service checked'], ['cli', 'im3', 'App lines found'], ['cli', 'im4', 'IME restarted']] }
 ];
 MISSIONS3.forEach(m => { if (m.con && !m.cons) { m.setup = m.setup || DEF; m.sol = m.sol || { con: { base: 'rec' } }; } });
 MISSIONS.push(...MISSIONS3);
