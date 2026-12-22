@@ -303,7 +303,7 @@ function vDraw(force) {
   if (i !== VP.bi || sub !== VP.sub || force) {
     const changed = i !== VP.bi; VP.bi = i; VP.sub = sub;
     const html = v.kind === 'walk' ? vDrawWalk(b, v) : v.kind === 'fix' ? vDrawFix(b, v) : vDrawExplain(b, v);
-    const c = st.querySelector('.vs-content'); c.innerHTML = html; c.dataset.k = b.k;
+    const c = st.querySelector('.vs-content'); c.innerHTML = html; c.dataset.k = b.k; st.classList.toggle('atend', b.k === 'end');
     const cap = st.querySelector('.vs-cap'); cap.textContent = b.cap; cap.hidden = !vS().cc;
     if (changed && VP.playing && !force) vSay(b.cap);
     if (changed && sub === 0 && b.set) { const cur = st.querySelector('.vs-cursor'); if (cur) cur.classList.remove('click'); }
